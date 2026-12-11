@@ -50,6 +50,7 @@ def run():
         # links between pages
         for a, (b, _, _) in PAGES.items():
             body = body.replace(f'href="{a}', f'href="{b}')
+            body = body.replace(f'action="{a}', f'action="{b}')
         # images
         def blob(m):
             f = BLOBS[m.group(1)]; used.add(f); return f'assets/{f}'

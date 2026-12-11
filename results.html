@@ -227,7 +227,13 @@ class Component extends DCLogic {
       const i = CG_RESULTS.races.findIndex((r) => r.key === h);
       if (i >= 0) race = i;
     } catch (e) {}
-    this.state = { query: '', shown: '', sel: null, race: race, dist: 0, gender: 'all', page: 0 };
+    let q = '';
+    try { q = (new URLSearchParams(window.location.search).get('q') || '').trim(); } catch (e) {}
+    this.state = { query: q, shown: q, sel: null, race: race, dist: 0, gender: 'all', page: 0 };
+    if (q) {
+      const g = this.search(q);
+      if (g.length === 1) this.state.sel = g[0][0].rid >= 0 ? g[0][0].rid : 'x' + g[0][0].id;
+    }
   }
   rows() {
     if (!this._rows) {
