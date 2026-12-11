@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenges – Chasers Group</title>
+<meta name="description" content="30, 50 and 100-day challenges from 1 January with Chasers Group.">
+<meta property="og:title" content="Challenges – Chasers Group">
+<meta property="og:description" content="30, 50 and 100-day challenges from 1 January with Chasers Group.">
+<meta property="og:image" content="assets/poster-season-2027.jpg">
+<link rel="icon" type="image/png" href="assets/cg-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:inherit}a:hover{opacity:.85}
+</style>
+<style>.cg-slot{position:relative;overflow:hidden;color:transparent!important;font-size:0!important;background-color:#141416!important;background-image:radial-gradient(500px 260px at 80% 0%,rgba(227,6,19,.35),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px)!important}
+.cg-slot::after{content:"";position:absolute;inset:0;background:url(assets/cg-mark.png) center/min(96px,40%) no-repeat;opacity:.22}
+.cg-slot-logo{display:flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700;color:#8A8A90!important;background:#EDEDEA!important;border:1.5px dashed #C9C9C4}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B0B0C; background: #F5F5F3">
+
+<header style="background: #0B0B0C; color: #F5F5F3">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
+<a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
+<a href="index.html#races" style="text-decoration: none; padding: 12px 0">Races</a>
+<a href="results.html" style="text-decoration: none; padding: 12px 0">Results</a>
+<a href="challenges.html" style="text-decoration: none; padding: 12px 0; color: #FF4D5A">Challenges</a>
+<a href="index.html#club" style="text-decoration: none; padding: 12px 0">Chasers Club</a>
+</div>
+<a href="#join" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-weight: 700; font-size: 15px">Join a challenge</a>
+</nav>
+<section style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 18px; font-size: 15px; font-weight: 600; color: #A8A8AE">Chasers Challenge · starts Friday, 1 January 2027</p>
+<h1 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(48px, 7.5vw, 111px); line-height: 0.92; text-transform: uppercase">Show up.<br><span style="color: {{accent}}">Every day.</span></h1>
+<p style="margin: 24px 0 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #D8D8DC">Pick 30, 50 or 100 days. Do your daily minimum. Tick it off. Miss a day and your streak starts again, so don't.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; border: 1px solid #2A2A2E; border-radius: 22px; padding: 28px; box-sizing: border-box">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #A8A8AE">Day 1 starts in</p>
+<p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 72px; line-height: 1; color: {{accent}}">{{startsIn}}</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #C4C4C9">days · join any time before</p>
+</div>
+</section>
+</header>
+
+<section id="join" style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 40px; box-sizing: border-box">
+<h2 style="margin: 0 0 28px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 48px); line-height: 1; text-transform: uppercase">1. Pick your length</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<template data-sc="for" list="{{lengths}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="flex: 1 1 260px; text-align: left; cursor: pointer; font: inherit; border-radius: 22px; padding: 28px; border: 2px solid #0B0B0C; background: {{o.bg}}; color: {{o.fg}}">
+<span style="display: block; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 54px; line-height: 1">{{o.days}}</span>
+<span style="display: block; margin-top: 4px; font-size: 18px; font-weight: 800">{{o.title}}</span>
+<span style="display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; opacity: 0.85">{{o.blurb}}</span>
+</button>
+</template>
+</div>
+
+<h2 style="margin: 64px 0 24px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 48px); line-height: 1; text-transform: uppercase">2. Set your daily minimum</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<template data-sc="for" list="{{goals}}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="min-height: 52px; padding: 0 24px; border-radius: 999px; border: 2px solid #0B0B0C; background: {{g.bg}}; color: {{g.fg}}; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer">{{g.label}}</button>
+</template>
+</div>
+
+<h2 style="margin: 64px 0 24px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 48px); line-height: 1; text-transform: uppercase">3. Sign up</h2>
+<template data-sc="if" value="{{atForm}}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 16px; max-width: 980px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="c-name" style="font-size: 14px; font-weight: 700">Full name</label><input id="c-name" type="text" autocomplete="name" required value="{{name}}" onChange="{{onName}}" style="min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="c-email" style="font-size: 14px; font-weight: 700">Email</label><input id="c-email" type="email" autocomplete="email" required placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}" style="min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="c-phone" style="font-size: 14px; font-weight: 700">WhatsApp number</label><input id="c-phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210" value="{{phone}}" onChange="{{onPhone}}" style="min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><label for="c-dob" style="font-size: 14px; font-weight: 700">Date of birth</label><input id="c-dob" type="date" autocomplete="bday" required value="{{dob}}" onChange="{{onDob}}" style="min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><label for="c-gender" style="font-size: 14px; font-weight: 700">Gender</label><select id="c-gender" required value="{{gender}}" onChange="{{onGender}}" style="min-height: 54px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"><option value="">Select</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="na">Prefer not to say</option></select></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><label for="c-size" style="font-size: 14px; font-weight: 700">T-shirt size</label><select id="c-size" required value="{{size}}" onChange="{{onSize}}" style="min-height: 54px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px"><option value="">Select</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="c-address" style="font-size: 14px; font-weight: 700">Address <span style="font-weight: 500; color: #5C5C62">(for T-shirt delivery)</span></label><textarea id="c-address" rows="3" autocomplete="street-address" required value="{{address}}" onChange="{{onAddress}}" placeholder="House or flat, street, area, city, PIN code" style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #D0D0CC; background: #FFFFFF; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<button type="button" onClick="{{onJoin}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 12px; background: #0B0B0C; color: #F5F5F3; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Join the {{len}}-day challenge</button>
+<p style="margin: 0; font-size: 15px; color: #5C5C62">We'll email you a confirmation straight away.</p>
+</div>
+<template data-sc="if" value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; font-weight: 700; color: #C2001D">{{err}}</p></template>
+</form>
+</template>
+<template data-sc="if" value="{{joined}}" hint-placeholder-val="{{ false }}">
+<div style="background: #0B0B0C; color: #F5F5F3; border-radius: 18px; padding: 24px 28px; max-width: 980px; box-sizing: border-box">
+<p style="margin: 0; font-size: 20px; font-weight: 800">You're in, {{displayName}}. {{len}} days of {{goalLabel}}.</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #C4C4C9">Your email app has opened with your details: press Send to confirm your spot. We'll send a WhatsApp nudge every morning from 1 January. Your board is below.</p>
+</div>
+</template>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 64px; box-sizing: border-box">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 36px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px">
+<div>
+<h2 style="margin: 0; font-size: 30px; font-weight: 800">Your {{len}}-day board</h2>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5C5C62">Tap a day once you've done {{goalLabel}}.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #5C5C62">Done</p><p style="margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 36px">{{doneCount}}/{{len}}</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #5C5C62">Current streak</p><p style="margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 36px">{{streak}}</p></div>
+<div><p style="margin: 0; font-size: 13px; font-weight: 700; color: #5C5C62">Complete</p><p style="margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 36px">{{pct}}%</p></div>
+</div>
+</div>
+<div style="height: 12px; border-radius: 6px; background: #EDEDEA; margin-bottom: 28px"><div style="height: 12px; border-radius: 6px; width: {{pct}}%; background: #0B0B0C"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc="for" list="{{days}}" as="d" hint-placeholder-count="30">
+<button type="button" onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" aria-label="Day {{d.n}}" style="width: 54px; height: 54px; border-radius: 12px; border: 1.5px solid {{d.border}}; background: {{d.bg}}; color: {{d.fg}}; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; cursor: pointer">{{d.n}}</button>
+</template>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 360px; min-width: 0; background: {{accent}}; border-radius: 22px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #FFFFFF">
+<p style="margin: 0; font-size: 14px; font-weight: 800">Coming soon</p>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800">Auto-tick with Strava</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">Connect once. Every run you log ticks your board by itself.</p>
+<button type="button" disabled style="margin-top: auto; align-self: flex-start; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; font: inherit; font-weight: 700; color: #FFFFFF">Connect Strava · soon</button>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; background: #0B0B0C; color: #F5F5F3; border-radius: 22px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 800; color: #FF4D5A">Finish it</p>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800">Earn your finisher reward</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C4C4C9">Complete every day and get [finisher medal / e-certificate / race discount].</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; border: 2px solid #0B0B0C; border-radius: 22px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 800; color: #5C5C62">Leaderboard</p>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800">Goes live on 1 January</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #47474D">Longest streaks and most days done, updated every evening.</p>
+</div>
+</section>
+
+<footer style="background: #0B0B0C; color: #A8A8AE">
+<div style="max-width: 1280px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px">
+<img src="assets/cg-lockup.png" alt="Chasers · #ChasersGroup" style="width: 170px; height: auto; display: block">
+<p style="margin: 0; align-self: center">© 2026 Chasers Group</p>
+</div>
+</footer>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { len: 100, goal: 'run', done: { 1: true, 2: true, 3: true, 5: true, 6: true }, stage: 'form', name: '', email: '', phone: '', dob: '', gender: '', size: '', address: '', err: '' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E30613';
+    const s = this.state;
+    const lengthDefs = [
+      { days: 30, title: 'Kick-start', blurb: 'One month to build the habit. Great first challenge.' },
+      { days: 50, title: 'Build-up', blurb: 'Seven weeks. Long enough to feel the change.' },
+      { days: 100, title: 'The full chase', blurb: '1 Jan to 10 Apr. For the stubborn ones.' }
+    ];
+    const lengths = lengthDefs.map((o) => {
+      const on = s.len === o.days;
+      return { ...o, pressed: on ? 'true' : 'false', bg: on ? accent : '#FFFFFF', fg: on ? '#FFFFFF' : '#0B0B0C',
+        pick: () => this.setState({ len: o.days }) };
+    });
+    const goalDefs = [
+      { id: 'run', label: 'Run 2 km', long: 'a 2 km run' },
+      { id: 'move', label: 'Move 30 min', long: '30 minutes of movement' },
+      { id: 'steps', label: '10,000 steps', long: '10,000 steps' },
+      { id: 'strength', label: '20 min strength', long: '20 minutes of strength' }
+    ];
+    const goals = goalDefs.map((g) => {
+      const on = s.goal === g.id;
+      return { ...g, pressed: on ? 'true' : 'false', bg: on ? '#0B0B0C' : 'transparent', fg: on ? '#F5F5F3' : '#0B0B0C',
+        pick: () => this.setState({ goal: g.id }) };
+    });
+    const goalLabel = (goalDefs.find((g) => g.id === s.goal) || goalDefs[0]).long;
+    const days = [];
+    let doneCount = 0;
+    let last = 0;
+    for (let i = 1; i <= s.len; i++) {
+      const isDone = !!s.done[i];
+      if (isDone) { doneCount++; last = i; }
+      days.push({ n: i, pressed: isDone ? 'true' : 'false',
+        bg: isDone ? accent : '#F5F5F3', fg: isDone ? '#FFFFFF' : '#0B0B0C', border: isDone ? '#0B0B0C' : '#E4E4E2',
+        toggle: () => this.setState({ done: { ...this.state.done, [i]: !this.state.done[i] } }) });
+    }
+    let streak = 0;
+    for (let i = last; i >= 1 && s.done[i]; i--) streak++;
+    const start = new Date('2027-01-01T00:00:00+05:30').getTime();
+    const startsIn = Math.max(0, Math.ceil((start - Date.now()) / 86400000));
+    return {
+      accent, lengths, goals, goalLabel, days, doneCount, streak,
+      len: s.len, pct: Math.round((doneCount / s.len) * 100), startsIn,
+      name: s.name, displayName: s.name.trim() || 'Chaser',
+      email: s.email.trim(), phone: s.phone, dob: s.dob, gender: s.gender, size: s.size, address: s.address,
+      err: s.err, hasErr: !!s.err,
+      atForm: s.stage !== 'joined', joined: s.stage === 'joined',
+      onName: (e) => this.setState({ name: e.target.value }),
+      onEmail: (e) => this.setState({ email: e.target.value, err: '' }),
+      onPhone: (e) => this.setState({ phone: e.target.value, err: '' }),
+      onDob: (e) => this.setState({ dob: e.target.value, err: '' }),
+      onGender: (e) => this.setState({ gender: e.target.value, err: '' }),
+      onSize: (e) => this.setState({ size: e.target.value, err: '' }),
+      onAddress: (e) => this.setState({ address: e.target.value, err: '' }),
+      onJoin: () => {
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.email.trim());
+        const digits = this.state.phone.replace(/\D/g, '');
+        const phoneOk = digits.length >= 10 && digits.length <= 13;
+        if (!emailOk && !phoneOk) return this.setState({ err: 'Add your email and WhatsApp number to continue.' });
+        if (!emailOk) return this.setState({ err: 'Please enter a valid email address.' });
+        if (!phoneOk) return this.setState({ err: 'Please enter a valid WhatsApp number.' });
+        const st = this.state;
+        const missing = [];
+        if (!st.name.trim()) missing.push('full name');
+        if (!st.dob) missing.push('date of birth');
+        if (!st.gender) missing.push('gender');
+        if (!st.size) missing.push('T-shirt size');
+        if (!st.address.trim()) missing.push('address');
+        if (missing.length) return this.setState({ err: 'Please add your ' + missing.join(', ') + '.' });
+        window.location.href = 'mailto:groupchasers@gmail.com?subject=' + encodeURIComponent('Challenge sign-up: ' + st.name.trim() + ' (' + st.len + ' days)') + '&body=' + encodeURIComponent(['Name: ' + st.name, 'Email: ' + st.email, 'WhatsApp: ' + st.phone, 'Date of birth: ' + st.dob, 'Gender: ' + st.gender, 'T-shirt size: ' + st.size, 'Address: ' + st.address, 'Challenge: ' + st.len + ' days', 'Daily minimum: ' + st.goal].join('\n')); this.setState({ stage: 'joined', err: '' });
+      }
+    };
+  }
+}
+DCMount(Component, {"accent": "#E30613"});
+</script>
+</body>
+</html>
