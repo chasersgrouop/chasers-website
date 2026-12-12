@@ -125,7 +125,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;max-he
 
 <div class="stage">
   <div class="frame"><canvas id="c" width="1080" height="1350" aria-label="Your poster preview"></canvas></div>
-  <p class="sample" id="sampleNote">Showing a sample photo. Upload yours in step 1.</p>
+  <p class="sample" id="sampleNote">Your photo will appear here. Add it in step 1.</p>
   <div class="bar">
     <label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
     <button type="button" class="sb ghost" id="reset">Reset</button>
@@ -231,7 +231,15 @@ function fit(t,size,maxW,weight='900',fam="'League Spartan'"){let s=size;do{x.fo
 function draw(){
   const W=c.width,H=c.height,story=H>1500,M=72;
   x.fillStyle='#0B0B0C';x.fillRect(0,0,W,H);
-  const im=S.img||L.sample;
+  const im=S.img;
+  if(!im){
+    const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#232327');bg.addColorStop(1,'#0B0B0C');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const cx=W/2,cy=story?H*.36:430,r=story?W*.13:W*.09;
+    x.fillStyle='#34343A';x.beginPath();x.arc(cx,cy-r*.9,r,0,Math.PI*2);x.fill();
+    x.beginPath();x.ellipse(cx,cy+r*1.75,r*2.1,r*1.55,0,Math.PI,0);x.fill();
+    x.setLineDash([22,16]);x.lineWidth=5;x.strokeStyle='#4A4A50';x.beginPath();x.roundRect(M,story?280:200,W-2*M,story?H*.5:570,36);x.stroke();x.setLineDash([]);
+    x.textAlign='center';x.fillStyle='#8A8A92';x.font="900 46px 'League Spartan',sans-serif";x.fillText('YOUR PHOTO HERE',cx,cy+r*1.75+70);x.textAlign='left';
+  }
   if(im){const sc=Math.max(W/im.width,H/im.height)*S.zoom,w=im.width*sc,h=im.height*sc;
     const mx=Math.max(0,(w-W)/2),my=Math.max(0,(h-H)/2);S.ox=Math.max(-mx,Math.min(mx,S.ox));S.oy=Math.max(-my,Math.min(my,S.oy));
     x.drawImage(im,(W-w)/2+S.ox,(H-h)/2+S.oy,w,h)}
@@ -270,18 +278,18 @@ function caption(){const done=S.mode==='done',t=$('time').value.trim();
 const fname=ext=>`i-am-chaser-green-noida-${S.dist.toLowerCase()}-${S.fmt}.${ext}`;
 const blob=(type,q)=>new Promise(r=>c.toBlob(r,type,q));
 let dl=null;
-async function save(ext){const b=await blob(ext==='png'?'image/png':'image/jpeg',.92);const st=$('status');
+async function save(ext){if(!S.img){$('status').textContent='Add your photo first (step 1), then download.';return}const b=await blob(ext==='png'?'image/png':'image/jpeg',.92);const st=$('status');
   try{ if(dl){await dl.save({filename:fname(ext),data:b});st.textContent='Saved. Now post it on Instagram and collab with @chasersgroup.';return}
   }catch(e){if(e&&e.code==='declined'){st.textContent='Download cancelled.';return}}
   const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fname(ext);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   st.textContent='Downloaded. Now post it on Instagram and collab with @chasersgroup.'}
 $('dlPng').onclick=()=>save('png');$('dlJpg').onclick=()=>save('jpg');
-$('share').onclick=async()=>{try{const b=await blob('image/png');const f=new File([b],fname('png'),{type:'image/png'});await navigator.share({files:[f],text:caption()})}catch(e){}};
+$('share').onclick=async()=>{if(!S.img){$('status').textContent='Add your photo first (step 1).';return}try{const b=await blob('image/png');const f=new File([b],fname('png'),{type:'image/png'});await navigator.share({files:[f],text:caption()})}catch(e){}};
 try{const probe=new File([new Blob(['x'])],'p.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[probe]})&&!window.claude)$('share').hidden=false}catch(e){}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(caption());$('copy').textContent='Copied ✓'}catch(e){$('copy').textContent='Select the text above to copy'}setTimeout(()=>$('copy').textContent='Copy caption',2500)};
 
 (async()=>{
-  [L.lock,L.gn,L.sample]=await Promise.all(['../../assets/cg-lockup.png','../../assets/logo-green-noida.png','../../assets/photos/poster-sample.jpg'].map(s=>load(s).catch(()=>null)));
+  [L.lock,L.gn]=await Promise.all(['../../assets/cg-lockup.png','../../assets/logo-green-noida.png'].map(s=>load(s).catch(()=>null)));
   try{await Promise.all(['900 100px "League Spartan"','800 40px "League Spartan"','700 28px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
   draw();
 })();
