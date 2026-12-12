@@ -103,6 +103,17 @@ a{color:inherit}a:hover{opacity:.85}
 <style>.cg-slot{position:relative;overflow:hidden;color:transparent!important;font-size:0!important;background-color:#141416!important;background-image:radial-gradient(500px 260px at 80% 0%,rgba(227,6,19,.35),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px)!important}
 .cg-slot::after{content:"";position:absolute;inset:0;background:url(assets/cg-mark.png) center/min(96px,40%) no-repeat;opacity:.22}
 .cg-slot-logo{display:flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700;color:#8A8A90!important;background:#EDEDEA!important;border:1.5px dashed #C9C9C4}</style>
+<style id="cg-type">
+@media (max-width: 860px){.cg-nav .cg-reg{font-size:14px!important;letter-spacing:0!important;padding:0 14px!important;min-height:42px!important}.cg-nav{gap:10px!important}}
+[style*="League Spartan"]:not(.cg-logo-word):not(.cg-ghost){font-weight:900!important}
+h1[style*="League Spartan"],h2[style*="League Spartan"]{letter-spacing:-.025em!important}
+.cg-stripe{position:relative;display:inline-block;white-space:nowrap}
+.cg-stripe::after{content:"";position:absolute;left:1%;right:-4%;bottom:-.05em;height:.085em;border-radius:.05em;background:linear-gradient(90deg,currentColor 0%,currentColor 55%,transparent 100%);transform:skewX(-30deg);pointer-events:none}
+.cg-outline{color:transparent!important;-webkit-text-stroke:.022em #F5F5F3;text-shadow:none!important}
+a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.03em}
+.cg-cd b{font-family:'League Spartan',sans-serif!important;font-weight:900!important}
+[style*="JetBrains Mono"]{font-family:'League Spartan',sans-serif!important;font-weight:900!important}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B0B0C; background: #F5F5F3">
@@ -146,8 +157,8 @@ a{color:inherit}a:hover{opacity:.85}
 <section id="top" class="cg-hero-pad" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start">
 <div style="flex: 999 1 560px; min-width: 0">
 <p class="cg-in" style="margin: 8px 0 18px; font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #D8D8DC">#CHASERSGROUP · DELHI NCR</p>
-<h1 class="cg-in cg-in2" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(50px, 6.8vw, 104px); line-height: 0.9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.45)">What are<br>you <span style="color: #E30613">chasing?</span></h1>
-<p class="cg-in cg-in3" aria-hidden="true" style="margin: 20px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.05; text-transform: uppercase; color: #F5F5F3">→ <span id="cg-rot-word" style="color: #FF4D5A">A first 5K.</span></p>
+<h1 class="cg-in cg-in2" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(50px, 6.8vw, 104px); line-height: 0.9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.45)">What are<br><span class="cg-outline">you</span> <span class="cg-stripe" style="color: #E30613">chasing?</span></h1>
+<p class="cg-in cg-in3" aria-hidden="true" style="margin: 26px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: clamp(34px, 4.3vw, 62px); line-height: 1; text-transform: uppercase; color: #F5F5F3; white-space: nowrap">→ <span id="cg-rot-word" style="color: #D4F213; text-shadow: 0 0 28px rgba(212,242,19,.35)">A first 5K.</span></p>
 <p class="cg-in cg-in3" style="margin: 24px 0 0; max-width: 600px; font-size: 20px; line-height: 1.55; color: #E4E4E7">Everyone is chasing something. Chasers go after it. Pick your race, show up at 5 AM, and find out what you're capable of.</p>
 <div class="cg-in cg-in4" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#calendar" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 700; font-size: 16px">Find your race</a>
@@ -226,7 +237,7 @@ a{color:inherit}a:hover{opacity:.85}
 </section>
 
 <section id="races" style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 72px; box-sizing: border-box">
-<h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Pick your <span style="color: #E30613">chase.</span></h2>
+<h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Pick your <span class="cg-stripe" style="color: #E30613">chase.</span></h2>
 <p style="margin: 0 0 40px; max-width: 640px; font-size: 18px; line-height: 1.55; color: #47474D">From a 2K with the family to a half marathon PB. Three races on the road already, three more coming in 2027: a stadium run, a triathlon and a hybrid race.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 
@@ -417,7 +428,7 @@ a{color:inherit}a:hover{opacity:.85}
 </section>
 
 <section id="club" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box">
-<h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Every Chaser starts <span style="color: #E30613">somewhere.</span></h2>
+<h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Every Chaser starts <span class="cg-stripe" style="color: #E30613">somewhere.</span></h2>
 <p style="margin: 0 0 40px; max-width: 640px; font-size: 18px; line-height: 1.55; color: #47474D">You don't need to call yourself a runner to start. You need a first step. Being a Chaser is free.</p>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
 <li class="cg-step" style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; color: #0B0B0C; border-radius: 22px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
@@ -449,7 +460,7 @@ a{color:inherit}a:hover{opacity:.85}
 
 <section id="record" class="cg-streaks-bg" style="background-color: #0B0B0C; color: #F5F5F3">
 <div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box">
-<h2 style="margin: 0 0 44px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Done &amp; <span style="color: #E30613">dusted.</span></h2>
+<h2 style="margin: 0 0 44px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Done &amp; <span class="cg-stripe" style="color: #E30613">dusted.</span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 1 1 300px; border-top: 3px solid #E30613; padding-top: 20px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A8A8AE">24 AUG 2025</p>
@@ -515,7 +526,7 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
 <div>
-<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Caught <span style="color: #E30613">mid-stride.</span></h2>
+<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Caught <span class="cg-stripe" style="color: #E30613">mid-stride.</span></h2>
 <p style="margin: 12px 0 0; font-size: 17px; color: #C4C4C9">Chase 10K Noida 2.0, 11 October 2026.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -579,7 +590,7 @@ a{color:inherit}a:hover{opacity:.85}
 <div class="cg-streaks-bg" style="background-color: #0B0B0C; color: #F5F5F3; border-radius: 28px; padding: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 999 1 460px; min-width: 0">
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 800; letter-spacing: 4px; color: #FF4D5A">CHASER STORIES</p>
-<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 54px); line-height: 1; text-transform: uppercase">Every Chaser has a story. <span style="color: #E30613">Tell us yours.</span></h2>
+<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 54px); line-height: 1; text-transform: uppercase">Every Chaser has a story. <span class="cg-stripe" style="color: #E30613">Tell us yours.</span></h2>
 <p style="margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #C4C4C9">A first 5K at 50. A comeback after an injury. 2K last year, 21K this year. Send us your chase and a photo, and we'll share the best ones with the whole community.</p>
 <a href="https://wa.me/message/7CLF2CGXNVAXG1" style="margin-top: 26px; text-decoration: none; display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 800; font-size: 16px">Share my story on WhatsApp</a>
 </div>
@@ -619,7 +630,7 @@ a{color:inherit}a:hover{opacity:.85}
 <section id="join" class="cg-streaks-bg" style="background-color: #0B0B0C; color: #F5F5F3">
 <div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 999 1 480px; min-width: 0">
-<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(39px, 5.2vw, 72px); line-height: 0.95; text-transform: uppercase">Join the <span style="color: #E30613">Chasers.</span></h2>
+<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(39px, 5.2vw, 72px); line-height: 0.95; text-transform: uppercase">Join the <span class="cg-stripe" style="color: #E30613">Chasers.</span></h2>
 <p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #C4C4C9">Everyone is chasing something. Chase yours with 10,000+ runners: race alerts, early-bird prices and challenge reminders on WhatsApp.</p>
 <p style="margin: 18px 0 0; font-size: 15px; font-weight: 800; letter-spacing: 6px; color: #FFFFFF">#CHASERSGROUP</p>
 </div>
