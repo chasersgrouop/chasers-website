@@ -43,11 +43,21 @@ a{color:inherit}a:hover{opacity:.85}
 #cg-rot-word{display:inline-block;transition:opacity .35s ease,transform .35s ease}
 #cg-rot-word.out{opacity:0;transform:translateY(-14px)}
 .cg-cd{display:flex;gap:8px}
-.cg-cd div{flex:1;text-align:center;background:rgba(5,12,28,.75);border-radius:12px;padding:12px 4px}
-.cg-cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:34px;line-height:1;color:#D4F213}
+.cg-cd div{flex:1;text-align:center;background:rgba(5,12,28,.75);border-radius:10px;padding:9px 4px}
+.cg-cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:26px;line-height:1;color:#D4F213}
 .cg-cd span{display:block;margin-top:6px;font-size:10px;letter-spacing:2px;color:#A8A8AE}
 @media (max-width: 860px){.cg-hero-bg{background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.7) 45%,#0B0B0C 70%),url(assets/photos/hero-start-duotone.jpg) 30% top/auto 820px no-repeat,#0B0B0C!important}}
 @media (prefers-reduced-motion: reduce){.cg-in{animation:none}#cg-rot-word{transition:none}}
+
+.cg-sticky{display:none}
+@media (max-width: 860px){
+ .cg-sticky{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(11,23,48,.96);border:1px solid #2A3D66;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;color:#fff}
+ .cg-sticky small{display:block;font-size:11px;color:#A9B6CF;font-weight:600}
+ .cg-sticky strong{display:block;font-size:14px}
+ .cg-sticky em{font-style:normal;flex:0 0 auto;padding:12px 14px;border-radius:12px;background:#D4F213;color:#0B1730;font-weight:800;font-size:14px}
+ .cg-wa{bottom:84px!important}
+ body{padding-bottom:76px}
+}
 .cg-step{transition:transform .2s ease}.cg-step:hover{transform:translateY(-4px)}
 .cg-mosaic{display:flex;gap:12px;height:400px}
 .cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:1 1 0;min-width:0}
@@ -101,15 +111,15 @@ a{color:inherit}a:hover{opacity:.85}
 <span class="cg-streak" style="top: 48%; width: 18%; animation-delay: -2.2s; opacity: 0.7"></span>
 <span class="cg-streak" style="top: 70%; width: 32%; animation-delay: -4.1s; opacity: 0.55"></span>
 </div>
-<div style="background: rgba(255,255,255,0.04); border-bottom: 1px solid #26262A">
-<div style="max-width: 1280px; margin: 0 auto; padding: 9px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: #C4C4C9">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E30613"></span><strong style="color: #F5F5F3; font-weight: 700">The 2027 season is here.</strong></span>
-<span class="cg-ann-mid">Green Noida Half Marathon, Sun 31 Jan · Chase Delhi Half Marathon, Sun 14 Mar · <strong style="color: #F5F5F3; font-weight: 700">40% off entries for a limited time</strong></span>
-<a href="#calendar" style="color: #FF4D5A; font-weight: 700; padding: 6px 0">Book your bib →</a>
-<a href="https://kwikpic-in.app.link/jAsUYEH8N8b?groupCode=I0G8SD" target="_blank" rel="noopener" style="color: #F5F5F3; font-weight: 700; padding: 6px 0">📸 Chase 10K 2.0 photos →</a>
+<div style="background: rgba(11,11,12,0.88); border-bottom: 1px solid #26262A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 6px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 500; color: #C4C4C9">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E30613"></span><strong style="color: #F5F5F3; font-weight: 700">2027 season is here.</strong></span>
+<span class="cg-ann-mid">Green Noida HM 31 Jan · Chase Delhi HM 14 Mar · <strong style="color: #F5F5F3; font-weight: 700">40% off entries</strong></span>
+<a href="#calendar" style="color: #FF4D5A; font-weight: 700; padding: 4px 0">Book your bib →</a>
+<a href="https://kwikpic-in.app.link/jAsUYEH8N8b?groupCode=I0G8SD" target="_blank" rel="noopener" style="color: #F5F5F3; font-weight: 700; padding: 4px 0">📸 Chase 10K 2.0 photos →</a>
 </div>
 </div>
-<nav class="cg-nav" style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
+<nav class="cg-nav" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img class="cg-logo-img" src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="cg-logo-word" style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span></a>
 <div id="cg-links" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
 <a href="#races" style="text-decoration: none; padding: 12px 0">Races</a>
@@ -126,10 +136,10 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 </nav>
 
-<section id="top" class="cg-hero-pad" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<section id="top" class="cg-hero-pad" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start">
 <div style="flex: 999 1 560px; min-width: 0">
-<p class="cg-in" style="margin: 0 0 22px; font-size: 15px; font-weight: 700; letter-spacing: 3px; color: #D8D8DC">#CHASERSGROUP · DELHI NCR</p>
-<h1 class="cg-in cg-in2" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(54px, 7.4vw, 112px); line-height: 0.9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.45)">What are<br>you <span style="color: #E30613">chasing?</span></h1>
+<p class="cg-in" style="margin: 8px 0 18px; font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #D8D8DC">#CHASERSGROUP · DELHI NCR</p>
+<h1 class="cg-in cg-in2" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(50px, 6.8vw, 104px); line-height: 0.9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.45)">What are<br>you <span style="color: #E30613">chasing?</span></h1>
 <p class="cg-in cg-in3" aria-hidden="true" style="margin: 20px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.05; text-transform: uppercase; color: #F5F5F3">→ <span id="cg-rot-word" style="color: #FF4D5A">A first 5K.</span></p>
 <p class="cg-in cg-in3" style="margin: 24px 0 0; max-width: 600px; font-size: 20px; line-height: 1.55; color: #E4E4E7">Everyone is chasing something. Chasers go after it. Pick your race, show up at 5 AM, and find out what you're capable of.</p>
 <div class="cg-in cg-in4" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
@@ -148,15 +158,16 @@ a{color:inherit}a:hover{opacity:.85}
 <p id="cg-chase-out" aria-live="polite" style="margin: 16px 0 0; min-height: 26px; font-size: 17px; line-height: 1.5; color: #F5F5F3"></p>
 </div>
 </div>
-<aside class="cg-in cg-in3" style="flex: 1 1 340px; min-width: 0; background: linear-gradient(170deg, rgba(27,53,102,.92), rgba(11,23,48,.96) 70%); backdrop-filter: blur(6px); box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid #2A3D66; border-radius: 22px; padding: 28px; box-sizing: border-box">
-<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #D4F213"><span style="width: 9px; height: 9px; border-radius: 50%; background: #D4F213"></span>Next flag-off</p>
-<img src="assets/logo-green-noida.png" alt="" style="margin-top: 18px; width: 100%; height: auto; display: block">
-<h2 style="margin: 16px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 800">Green Noida Half Marathon, Edition 2</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B6CF">Sun, 31 Jan 2027 · 5:30 AM<br>NPX Tower, Sector 153, Noida</p>
-<div class="cg-cd" data-to="2027-01-31T05:30:00+05:30" style="margin: 22px 0" aria-label="Time to flag-off">
-<div><b class="cg-cd-d">50</b><span>DAYS</span></div><div><b class="cg-cd-h">00</b><span>HRS</span></div><div><b class="cg-cd-m">00</b><span>MIN</span></div><div><b class="cg-cd-s">00</b><span>SEC</span></div>
+<aside class="cg-in cg-in3" style="flex: 1 1 340px; max-width: 420px; min-width: 0; background: linear-gradient(170deg, rgba(27,53,102,.94), rgba(11,23,48,.97) 70%); backdrop-filter: blur(6px); box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid #2A3D66; border-radius: 22px; padding: 22px; box-sizing: border-box">
+<p style="margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800; color: #D4F213"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D4F213"></span>Next flag-off</span><span style="padding: 4px 10px; border-radius: 999px; background: #D4F213; color: #0B1730; font-size: 12px">40% OFF</span></p>
+<img src="assets/logo-green-noida.png" alt="Green Noida Half Marathon, 2nd edition" style="margin-top: 14px; width: 100%; max-height: 92px; object-fit: contain; object-position: left center; display: block">
+<h2 style="margin: 12px 0 4px; font-size: 18px; line-height: 1.2; font-weight: 800">Green Noida Half Marathon · Edition 2</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A9B6CF">Sun, 31 Jan 2027 · 5:30 AM · NPX Tower, Sector 153, Noida</p>
+<a href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" style="margin-top: 16px; text-decoration: none; display: flex; justify-content: center; align-items: center; min-height: 54px; border-radius: 12px; background: #D4F213; color: #0B1730; font-weight: 800; font-size: 17px">Register · 40% off · from ₹480</a>
+<div class="cg-cd" data-to="2027-01-31T05:30:00+05:30" style="margin: 14px 0 0" aria-label="Time to flag-off">
+<div><b class="cg-cd-d">49</b><span>DAYS</span></div><div><b class="cg-cd-h">00</b><span>HRS</span></div><div><b class="cg-cd-m">00</b><span>MIN</span></div><div><b class="cg-cd-s">00</b><span>SEC</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" style="flex: 1 1 160px; text-decoration: none; display: flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; background: #D4F213; color: #0B1730; font-weight: 800">Register · 40% off</a><a href="green-noida-half-marathon.html" style="flex: 1 1 120px; text-decoration: none; display: flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; border: 1.5px solid #2A3D66; color: #FFFFFF; font-weight: 700">Race page</a></div>
+<a href="green-noida-half-marathon.html" style="margin-top: 12px; display: block; text-align: center; font-size: 14px; font-weight: 700; color: #FFFFFF; padding: 6px 0">See the race page →</a>
 </aside>
 </section>
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box">
@@ -612,6 +623,7 @@ a{color:inherit}a:hover{opacity:.85}
 </footer>
 </section>
 
+<a class="cg-sticky" href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" aria-label="Register for Green Noida Half Marathon, 40% off"><span><small>Green Noida HM · Sun 31 Jan</small><strong class="cg-mini-sticky">Next flag-off</strong></span><em>Register · 40% off</em></a>
 <a class="cg-wa" href="https://wa.me/message/7CLF2CGXNVAXG1" aria-label="Chat with Chasers Group on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 10; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; border: 2px solid #E30613; font-weight: 700; font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><span>WhatsApp us</span></a>
 
 </div>
@@ -652,6 +664,11 @@ if(w&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var words=
 function tick(){els.forEach(function(e){var t=Math.max(0,new Date(e.dataset.to).getTime()-Date.now());
 e.textContent=Math.floor(t/864e5)+'d '+p(Math.floor(t%864e5/36e5))+'h '+p(Math.floor(t%36e5/6e4))+'m '+p(Math.floor(t%6e4/1e3))+'s to go';});}
 tick();setInterval(tick,1000);})();
+</script>
+<script>
+(function(){var e=document.querySelector('.cg-mini-sticky'),to=new Date('2027-01-31T05:30:00+05:30').getTime(),bar=document.querySelector('.cg-sticky');
+if(Date.now()>to&&bar){bar.remove();return;}
+function t(){var x=Math.max(0,to-Date.now());if(e)e.textContent=Math.floor(x/864e5)+' days '+Math.floor(x%864e5/36e5)+' hrs to go';}t();setInterval(t,30000);})();
 </script>
 </body>
 </html>
