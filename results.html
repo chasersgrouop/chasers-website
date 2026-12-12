@@ -7,7 +7,9 @@
 <meta name="description" content="Find your Chasers Group race results across every edition.">
 <meta property="og:title" content="Results – Chasers Group">
 <meta property="og:description" content="Find your Chasers Group race results across every edition.">
-<meta property="og:image" content="assets/poster-season-2027.jpg">
+<meta property="og:image" content="https://chasersgroup.com/assets/poster-season-2027.jpg">
+<meta property="og:url" content="https://chasersgroup.com/results.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -22,6 +24,7 @@ a{color:inherit}a:hover{opacity:.85}
 <style>.cg-slot{position:relative;overflow:hidden;color:transparent!important;font-size:0!important;background-color:#141416!important;background-image:radial-gradient(500px 260px at 80% 0%,rgba(227,6,19,.35),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px)!important}
 .cg-slot::after{content:"";position:absolute;inset:0;background:url(assets/cg-mark.png) center/min(96px,40%) no-repeat;opacity:.22}
 .cg-slot-logo{display:flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700;color:#8A8A90!important;background:#EDEDEA!important;border:1.5px dashed #C9C9C4}</style>
+<style>@media (max-width: 700px){.cg-sublinks{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important;-webkit-overflow-scrolling:touch}}</style>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -31,11 +34,12 @@ a{color:inherit}a:hover{opacity:.85}
 <header style="background: #0B0B0C; color: #F5F5F3">
 <nav style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
+<div class="cg-sublinks" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
 <a href="index.html#races" style="text-decoration: none; padding: 12px 0">Races</a>
 <a href="results.html" style="text-decoration: none; padding: 12px 0; color: #FF4D5A">Results</a>
 <a href="challenges.html" style="text-decoration: none; padding: 12px 0">Challenges</a>
-<a href="index.html#club" style="text-decoration: none; padding: 12px 0">Chasers Club</a>
+<a href="index.html#club" style="text-decoration: none; padding: 12px 0">Be a Chaser</a>
+<a href="partners.html" style="text-decoration: none; padding: 12px 0">Partners</a>
 </div>
 <a href="index.html#calendar" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-weight: 700; font-size: 15px">Register</a>
 </nav>

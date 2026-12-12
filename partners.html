@@ -7,7 +7,9 @@
 <meta name="description" content="Partner with Chasers Group races in Delhi NCR: title, timing, hydration, medical, sampling and media partnerships.">
 <meta property="og:title" content="Partners & sponsors – Chasers Group">
 <meta property="og:description" content="Partner with Chasers Group races in Delhi NCR: title, timing, hydration, medical, sampling and media partnerships.">
-<meta property="og:image" content="assets/poster-season-2027.jpg">
+<meta property="og:image" content="https://chasersgroup.com/assets/poster-season-2027.jpg">
+<meta property="og:url" content="https://chasersgroup.com/partners.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -22,6 +24,7 @@ a{color:inherit}a:hover{opacity:.85}
 <style>.cg-slot{position:relative;overflow:hidden;color:transparent!important;font-size:0!important;background-color:#141416!important;background-image:radial-gradient(500px 260px at 80% 0%,rgba(227,6,19,.35),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px)!important}
 .cg-slot::after{content:"";position:absolute;inset:0;background:url(assets/cg-mark.png) center/min(96px,40%) no-repeat;opacity:.22}
 .cg-slot-logo{display:flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700;color:#8A8A90!important;background:#EDEDEA!important;border:1.5px dashed #C9C9C4}</style>
+<style>@media (max-width: 700px){.cg-sublinks{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important;-webkit-overflow-scrolling:touch}}</style>
 </head>
 <body>
 <div id="dc-root"></div>
@@ -31,10 +34,11 @@ a{color:inherit}a:hover{opacity:.85}
 <header style="background: #0B0B0C; color: #F5F5F3">
 <nav style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
+<div class="cg-sublinks" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
 <a href="index.html#races" style="text-decoration: none; padding: 12px 0">Races</a>
 <a href="results.html" style="text-decoration: none; padding: 12px 0">Results</a>
 <a href="challenges.html" style="text-decoration: none; padding: 12px 0">Challenges</a>
+<a href="index.html#club" style="text-decoration: none; padding: 12px 0">Be a Chaser</a>
 <a href="partners.html" style="text-decoration: none; padding: 12px 0; color: #FF4D5A">Partners</a>
 </div>
 <a href="#enquire" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-weight: 700; font-size: 15px">Become a partner</a>
@@ -132,6 +136,7 @@ a{color:inherit}a:hover{opacity:.85}
 
 <template data-sc="if" value="{{isPast}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 40px">
+<template data-sc="if" value="{{hasPastPartners}}" hint-placeholder-val="{{ false }}">
 <div>
 <h4 style="margin: 0; font-size: 26px; font-weight: 800">Partners who backed this edition</h4>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 16px">
@@ -144,6 +149,7 @@ a{color:inherit}a:hover{opacity:.85}
 </template>
 </div>
 </div>
+</template>
 <div style="background: #0B0B0C; color: #F5F5F3; border-radius: 18px; padding: 24px 28px">
 <h4 style="margin: 0; font-size: 20px; font-weight: 800">Highlights</h4>
 <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #D8D8DC">{{highlight}}</p>
@@ -158,7 +164,6 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
 <div style="flex: 1 1 260px; border: 2px solid #0B0B0C; border-radius: 18px; padding: 20px 22px; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">{{expected}}</p><p style="margin: 6px 0 0; font-size: 15px; color: #47474D">Runners expected on race day, plus families and supporters</p></div>
 <div style="flex: 1 1 260px; border: 2px solid #0B0B0C; border-radius: 18px; padding: 20px 22px; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">10,000+</p><p style="margin: 6px 0 0; font-size: 15px; color: #47474D">Runners in the Chasers community, reached by email and WhatsApp</p></div>
-<div style="flex: 1 1 260px; border: 2px solid #0B0B0C; border-radius: 18px; padding: 20px 22px; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">[FOLLOWERS]</p><p style="margin: 6px 0 0; font-size: 15px; color: #47474D">Followers on Instagram @chasersgroup</p></div>
 </div>
 </div>
 <div>
@@ -195,13 +200,13 @@ a{color:inherit}a:hover{opacity:.85}
 <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #FF4D5A">01</span>
 <h3 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase">Title Partner</h3>
 <p style="margin: 0; font-size: 16px; font-weight: 700; color: #D8D8DC">The race carries your name.</p>
-<ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #C4C4C9"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Your brand in the race name: “[Brand] Green Noida Half Marathon”</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Logo on bibs, T-shirts, medals and the start/finish arch</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Top billing in every email, post and press mention</li></ul>
+<ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #C4C4C9"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Your brand in the race name: “YourBrand Green Noida Half Marathon”</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Logo on bibs, T-shirts, medals and the start/finish arch</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Top billing in every email, post and press mention</li></ul>
 </div>
 <div style="background: #0B0B0C; color: #F5F5F3; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
 <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #FF4D5A">02</span>
 <h3 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase">Powered-by Partner</h3>
 <p style="margin: 0; font-size: 16px; font-weight: 700; color: #D8D8DC">Right beside the Chasers name.</p>
-<ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #C4C4C9"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>“Powered by [Brand]” on all race creatives</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Logo on the arch, bibs and T-shirts</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Prime stall in the race village and stage mentions</li></ul>
+<ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #C4C4C9"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>“Powered by YourBrand” on all race creatives</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Logo on the arch, bibs and T-shirts</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: {{accent}}"></span>Prime stall in the race village and stage mentions</li></ul>
 </div>
 <div style="background: #0B0B0C; color: #F5F5F3; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
 <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #FF4D5A">03</span>
@@ -229,53 +234,6 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 </div>
 <a href="#enquire" style="margin-top: 24px; text-decoration: none; display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-weight: 800; font-size: 16px">Ask for the partner deck →</a>
-</section>
-
-<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
-<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1; text-transform: uppercase">Partners who backed us</h2>
-<p style="margin: 10px 0 0; font-size: 17px; color: #47474D">Brands that have run with Chasers so far.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 28px">
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
-<div class="cg-slot-logo" data-picture-slot="contain" style="width: 100%; height: 80px; border-radius: 12px; background: #F5F5F3; color: #5C5C62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Partner spot open</div>
-<span style="font-size: 16px; font-weight: 800">[PARTNER NAME]</span>
-<span style="font-size: 13px; line-height: 1.45; color: #5C5C62">[ROLE] · [RACE &amp; EDITION]</span>
-</div>
-</div>
 </section>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
@@ -326,7 +284,7 @@ a{color:inherit}a:hover{opacity:.85}
 <div role="status" style="border: 1.5px solid #47474D; border-radius: 20px; padding: 28px">
 <p style="margin: 0; font-size: 24px; font-weight: 800">Thanks, {{sentName}}.</p>
 <p style="margin: 6px 0 0; font-size: 15px; font-weight: 600">Your email app has opened with your enquiry: press Send so it reaches us.</p>
-<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #D8D8DC">We'll send the partner deck for {{fRace}} to {{fEmail}} within [RESPONSE TIME].</p>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #D8D8DC">We'll send the partner deck for {{fRace}} to {{fEmail}}.</p>
 </div>
 </template>
 </div>
@@ -349,31 +307,24 @@ class Component extends DCLogic {
     this.state = { race: "", ed: 0, fName: "", fCompany: "", fEmail: "", fPhone: "", fRace: "Green Noida Half Marathon · Edition 2", fMsg: "", err: "", sent: false };
   }
   raceData() {
-    const partners = [
-      { name: "[PARTNER NAME]", role: "Title partner" },
-      { name: "[PARTNER NAME]", role: "Timing partner" },
-      { name: "[PARTNER NAME]", role: "Hydration partner" },
-      { name: "[PARTNER NAME]", role: "Medical & physio partner" },
-      { name: "[PARTNER NAME]", role: "Photo partner" },
-      { name: "[PARTNER NAME]", role: "Nutrition partner" }
-    ];
+    const partners = [];
     const podium = (cats) => cats.flatMap((c) => [
-      { cat: c + " · Men", name: "[WINNER NAME]", time: "[TIME]" },
-      { cat: c + " · Women", name: "[WINNER NAME]", time: "[TIME]" }
+      { cat: c + " · Men", name: "", time: "" },
+      { cat: c + " · Women", name: "", time: "" }
     ]);
     return [
       { id: "gnhm", name: "Green Noida Half Marathon", kind: "Half marathon", badge: "Green Noida", place: "Noida", accent: "#D4F213", fg: "#0B1730", dark: "#0B1730", page: "GreenNoida.dc.html",
         editions: [
           { num: 1, short: "11 Jan 2026", date: "Sun, 11 Jan 2026", past: true, venue: "NPX Tower, Sector 153, Noida", runners: "700+", distances: "21.1K · 10.5K · 5K",
-            results: [{"cat": "21.1K · Men", "name": "Ankit Kumar", "time": "1:19:36"}, {"cat": "21.1K · Women", "name": "Devinder Jeet Kaur", "time": "2:10:08"}, {"cat": "10.5K · Men", "name": "Naitik Yadav", "time": "42:09"}, {"cat": "10.5K · Women", "name": "Mahee", "time": "43:17"}, {"cat": "5K · Men", "name": "Nitesh", "time": "17:39"}, {"cat": "5K · Women", "name": "Anushka", "time": "22:38"}], partners, highlight: "The first Green Noida Half Marathon started and finished at NPX Tower, with 700+ runners on one green start line. [ADD 2–3 HIGHLIGHTS: e.g. trees planted, families at the 2K, partner moments]" },
+            results: [{"cat": "21.1K · Men", "name": "Ankit Kumar", "time": "1:19:36"}, {"cat": "21.1K · Women", "name": "Devinder Jeet Kaur", "time": "2:10:08"}, {"cat": "10.5K · Men", "name": "Naitik Yadav", "time": "42:09"}, {"cat": "10.5K · Women", "name": "Mahee", "time": "43:17"}, {"cat": "5K · Men", "name": "Nitesh", "time": "17:39"}, {"cat": "5K · Women", "name": "Anushka", "time": "22:38"}], partners, highlight: "The first Green Noida Half Marathon started and finished at NPX Tower, with 700+ runners on one green start line." },
           { num: 2, short: "31 Jan 2027", date: "Sun, 31 Jan 2027 · 5:30 AM", past: false, venue: "NPX Tower, Sector 153, Noida", distances: "21K · 10.5K · 5K · 2K", expected: "1,200+" }
         ] },
       { id: "c10k", name: "Chase 10K Noida", kind: "10K road race", badge: "Chase 10K", place: "Noida", accent: "#19C6F5", fg: "#060708", dark: "#060708", page: "Chase10K.dc.html",
         editions: [
           { num: 1, short: "24 Aug 2025", date: "Sun, 24 Aug 2025", past: true, venue: "Noida Stadium, Sector 21A", runners: "700+", distances: "10K · 5K",
-            results: [{"cat": "10K · Men", "name": "Suraj Kumar", "time": "36:34"}, {"cat": "10K · Women", "name": "Mahee Rathaur", "time": "39:36"}, {"cat": "5K · Men", "name": "Pandi Raj", "time": "16:31"}, {"cat": "5K · Women", "name": "Anushka Pal", "time": "23:43"}], partners, highlight: "Our very first race: 700+ runners on flat, fast roads around Noida Stadium. [ADD 2–3 HIGHLIGHTS]" },
+            results: [{"cat": "10K · Men", "name": "Suraj Kumar", "time": "36:34"}, {"cat": "10K · Women", "name": "Mahee Rathaur", "time": "39:36"}, {"cat": "5K · Men", "name": "Pandi Raj", "time": "16:31"}, {"cat": "5K · Women", "name": "Anushka Pal", "time": "23:43"}], partners, highlight: "Our very first race: 700+ runners on flat, fast roads around Noida Stadium." },
           { num: 2, short: "11 Oct 2026", date: "Sun, 11 Oct 2026", past: true, venue: "Noida Stadium, Sector 21A", runners: "1,200+", distances: "10K · 5K · 2K",
-            results: [{"cat": "10K · Men", "name": "Gautam", "time": "34:28"}, {"cat": "10K · Women", "name": "Riya Upadhyay", "time": "48:33"}, {"cat": "5K · Men", "name": "Sahil Khan", "time": "15:48"}, {"cat": "5K · Women", "name": "Anushka", "time": "21:59"}], partners, highlight: "[ADD 2–3 HIGHLIGHTS FROM EDITION 2]" },
+            results: [{"cat": "10K · Men", "name": "Gautam", "time": "34:28"}, {"cat": "10K · Women", "name": "Riya Upadhyay", "time": "48:33"}, {"cat": "5K · Men", "name": "Sahil Khan", "time": "15:48"}, {"cat": "5K · Women", "name": "Anushka", "time": "21:59"}], partners, highlight: "1,200+ runners, up from 700+ at the first edition, with chip-timed 10K and 5K races and a new 2K for families." },
           { num: 3, short: "19 Sep 2027", date: "Sun, 19 Sep 2027", past: false, venue: "Noida Stadium, Sector 21A", distances: "10K · 5K · 2K", expected: "2,500+" }
         ] },
       { id: "delhi", name: "Chase Delhi Half Marathon", kind: "Half marathon", badge: "Chase Delhi", place: "Dwarka", accent: "#FF8A00", fg: "#0A1640", dark: "#0A1640", page: "ChaseDelhi.dc.html",
@@ -382,15 +333,15 @@ class Component extends DCLogic {
         ] },
       { id: "oclock", name: "Chase O'Clock Stadium Run", kind: "Stadium run", badge: "Chase O'Clock", place: "Gurugram", accent: "#FFC23D", fg: "#140504", dark: "#140504", page: "",
         editions: [
-          { num: 1, short: "Jul 2027", date: "July 2027 · [DATE]", past: false, venue: "[STADIUM], Gurugram", distances: "Stadium laps", expected: "600+" }
+          { num: 1, short: "Jul 2027", date: "July 2027 · date TBA", past: false, venue: "Gurugram · venue TBA", distances: "Stadium laps", expected: "600+" }
         ] },
       { id: "hychase", name: "HyChase", kind: "Coming soon", badge: "HyChase", place: "Hybrid fitness race", accent: "#FF3D2E", fg: "#0E0E10", dark: "#0E0E10", page: "", soon: true,
         editions: [
-          { num: 1, short: "2027", date: "Coming 2027 · [DATE]", past: false, venue: "[VENUE]", distances: "Running legs + strength stations", expected: "To be announced" }
+          { num: 1, short: "2027", date: "Coming 2027 · date TBA", past: false, venue: "To be announced", distances: "Running legs + strength stations", expected: "To be announced" }
         ] },
       { id: "trichase", name: "TriChase", kind: "Coming soon", badge: "TriChase", place: "Triathlon", accent: "#22D3EE", fg: "#03202B", dark: "#03202B", page: "", soon: true,
         editions: [
-          { num: 1, short: "2027", date: "Coming 2027 · [DATE]", past: false, venue: "[VENUE]", distances: "Swim · Bike · Run · [DISTANCES]", expected: "To be announced" }
+          { num: 1, short: "2027", date: "Coming 2027 · date TBA", past: false, venue: "To be announced", distances: "Swim · Bike · Run", expected: "To be announced" }
         ] }
     ];
   }
@@ -422,14 +373,14 @@ class Component extends DCLogic {
       : [{ k: "Date", v: ed.date }, { k: "Venue", v: ed.venue }, { k: race.soon ? "Format" : "Distances", v: ed.distances }, { k: "Expected runners", v: ed.expected }];
 
     const oppDefs = [
-      { title: "Title Partner", needs: "Lead sponsorship of [AMOUNT], your logo files and brand guidelines, and a brand team at the race village.", gets: "Your brand in the race name, on every bib, T-shirt and medal, the arch, and every email and post." },
-      { title: "Powered-by Partner", needs: "Sponsorship of [AMOUNT], logo files, and staff for your stall on race morning.", gets: "Logo beside ours on the arch, bibs and T-shirts, a prime stall and stage mentions." },
+      { title: "Title Partner", needs: "Lead sponsorship (amount shared in the partner deck), your logo files and brand guidelines, and a brand team at the race village.", gets: "Your brand in the race name, on every bib, T-shirt and medal, the arch, and every email and post." },
+      { title: "Powered-by Partner", needs: "Sponsorship (amount shared in the partner deck), logo files, and staff for your stall on race morning.", gets: "Logo beside ours on the arch, bibs and T-shirts, a prime stall and stage mentions." },
       { title: "Venue Partner", needs: "The venue for race morning and set-up the night before, with power, parking and security support.", gets: "Host race morning: branding across the start, finish and race village." },
-      { title: "Sampling Partner", needs: "[QUANTITY] units of your product for finisher kits or the finish, and staff for the sampling counter.", gets: "Your product in every finisher's hand and a sampling counter in the race village." },
-      { title: "Hydration & Nutrition Partner", needs: "Drinks and snacks for [QUANTITY] runners across every aid station and the finish.", gets: "Your drinks and snacks at every aid station and the finish, with course-side branding." },
+      { title: "Sampling Partner", needs: "Enough of your product for finisher kits or the finish, and staff for the sampling counter.", gets: "Your product in every finisher's hand and a sampling counter in the race village." },
+      { title: "Hydration & Nutrition Partner", needs: "Drinks and snacks for every runner across every aid station and the finish.", gets: "Your drinks and snacks at every aid station and the finish, with course-side branding." },
       { title: "Timing Partner", needs: "Chip timing for every timed runner, live results and finisher certificates.", gets: "Your name on every result, certificate and the live results page." },
       { title: "Medical & Physio Partner", needs: "Ambulance, doctors and physios on the course and at the finish for the whole race.", gets: "Your team runs the branded medical and recovery zones all morning." },
-      { title: "Photo & Media Partner", needs: "Photographers on the course and at the finish, with photos ready within [DAYS] days.", gets: "Your logo on every race photo and video runners download and share." }
+      { title: "Photo & Media Partner", needs: "Photographers on the course and at the finish, with photos ready for runners soon after race day.", gets: "Your logo on every race photo and video runners download and share." }
     ];
     const opps = oppDefs.map((o) => ({ ...o, status: "Open", chipBg: "#E7F5EC", chipFg: "#11612F", bg: "#FFFFFF" }));
 
@@ -441,7 +392,7 @@ class Component extends DCLogic {
       racePage: race.page, hasRacePage: !!race.page,
       edLabel, statusLong: ed.past ? "Completed · " + ed.date : race.soon ? "Coming soon · founding partners wanted" : "Open for partners",
       isPast: !!ed.past, isUpcoming: !ed.past,
-      pastPartners: ed.past ? ed.partners : [], highlight: ed.highlight || "",
+      pastPartners: ed.past ? ed.partners : [], hasPastPartners: !!(ed.past && ed.partners && ed.partners.length), highlight: ed.highlight || "",
       expected: ed.expected || "", oppCount: opps.length, openCount: opps.filter((o) => o.status === "Open").length,
       enquireThis: () => this.setState({ fRace: race.name + " · " + edLabel }),
       fName: s.fName, fCompany: s.fCompany, fEmail: s.fEmail, fPhone: s.fPhone, fRace: s.fRace, fMsg: s.fMsg,
