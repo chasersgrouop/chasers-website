@@ -308,6 +308,7 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #D4F213"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D4F213"></span>Entries open · 40% off, from ₹480</span>
+<span class="cg-mini" data-to="2027-01-31T05:30:00+05:30" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #D4F213">— d — h — m — s</span>
 <a href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #D4F213; color: #0B1730; font-weight: 800">Register</a>
 </div>
 </article>
@@ -321,6 +322,7 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #FF8A00"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF8A00"></span>Entries open · 40% off, from ₹480</span>
+<span class="cg-mini" data-to="2027-03-14T05:30:00+05:30" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #FF8A00">— d — h — m — s</span>
 <a href="https://www.district.in/events/chase-delhi-half-marathon-2027-mar14-2027-buy-tickets" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #FF8A00; color: #0A1640; font-weight: 800">Register</a>
 </div>
 </article>
@@ -347,6 +349,7 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #AEB7C0"><span style="width: 8px; height: 8px; border-radius: 50%; background: #AEB7C0"></span>Coming soon</span>
+<span class="cg-mini" data-to="2027-09-19T05:30:00+05:30" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #19C6F5">— d — h — m — s</span>
 <a href="#join" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #19C6F5; color: #19C6F5; font-weight: 800">Notify me</a>
 </div>
 </article>
@@ -643,6 +646,12 @@ var w=document.getElementById('cg-rot-word');
 if(w&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var words=['A first 5K.','A sub-2 half.','A new PB.','A fitter me.','My first medal.','Last year’s me.'],i=0;
  setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');},350);},2200);}
 })();
+</script>
+<script>
+(function(){var els=document.querySelectorAll('.cg-mini');function p(n){return ('0'+n).slice(-2)}
+function tick(){els.forEach(function(e){var t=Math.max(0,new Date(e.dataset.to).getTime()-Date.now());
+e.textContent=Math.floor(t/864e5)+'d '+p(Math.floor(t%864e5/36e5))+'h '+p(Math.floor(t%36e5/6e4))+'m '+p(Math.floor(t%6e4/1e3))+'s to go';});}
+tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
