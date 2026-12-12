@@ -35,6 +35,19 @@ a{color:inherit}a:hover{opacity:.85}
 .cg-chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #4A4A50;background:rgba(255,255,255,.04);color:#F5F5F3;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .cg-chip:hover{border-color:#E30613}
 .cg-chip[aria-pressed="true"]{background:#E30613;border-color:#E30613;color:#fff}
+
+.cg-hero-bg{background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.5) 38%,#0B0B0C 66%),linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 46%,rgba(11,11,12,.12) 100%),url(assets/photos/hero-start-duotone.jpg) center top/100% auto no-repeat,#0B0B0C!important}
+@keyframes cg-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.cg-in{animation:cg-up .8s cubic-bezier(.2,.7,.2,1) both}
+.cg-in2{animation-delay:.15s}.cg-in3{animation-delay:.3s}.cg-in4{animation-delay:.45s}
+#cg-rot-word{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+#cg-rot-word.out{opacity:0;transform:translateY(-14px)}
+.cg-cd{display:flex;gap:8px}
+.cg-cd div{flex:1;text-align:center;background:rgba(5,12,28,.75);border-radius:12px;padding:12px 4px}
+.cg-cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:34px;line-height:1;color:#D4F213}
+.cg-cd span{display:block;margin-top:6px;font-size:10px;letter-spacing:2px;color:#A8A8AE}
+@media (max-width: 860px){.cg-hero-bg{background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.7) 45%,#0B0B0C 70%),url(assets/photos/hero-start-duotone.jpg) 30% top/auto 820px no-repeat,#0B0B0C!important}}
+@media (prefers-reduced-motion: reduce){.cg-in{animation:none}#cg-rot-word{transition:none}}
 .cg-step{transition:transform .2s ease}.cg-step:hover{transform:translateY(-4px)}
 .cg-mosaic{display:flex;gap:12px;height:400px}
 .cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:1 1 0;min-width:0}
@@ -79,7 +92,7 @@ a{color:inherit}a:hover{opacity:.85}
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B0B0C; background: #F5F5F3">
 
-<header class="cg-thrill" style="background: #0B0B0C; color: #F5F5F3">
+<header class="cg-thrill cg-hero-bg" style="background: #0B0B0C; color: #F5F5F3">
 <div aria-hidden="true">
 <span class="cg-ghost">CHASE</span>
 <span class="cg-slash" style="width: 560px; right: -120px; top: 210px; opacity: 0.55"></span>
@@ -113,12 +126,13 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 </nav>
 
-<section id="top" class="cg-hero-pad" style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+<section id="top" class="cg-hero-pad" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0">
-<p style="margin: 0 0 22px; font-size: 15px; font-weight: 700; letter-spacing: 3px; color: #A8A8AE">#CHASERSGROUP · DELHI NCR</p>
-<h1 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(54px, 7.6vw, 112px); line-height: 0.92; text-transform: uppercase; letter-spacing: -1px">What are<br>you <span style="color: #E30613">chasing?</span></h1>
-<p style="margin: 28px 0 0; max-width: 620px; font-size: 20px; line-height: 1.55; color: #D8D8DC">A first 5K. A sub-2 half. The person you were last year. Everyone is chasing something, and Chasers go after it. Pick your race, show up at 5 AM, and find out what you're capable of.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+<p class="cg-in" style="margin: 0 0 22px; font-size: 15px; font-weight: 700; letter-spacing: 3px; color: #D8D8DC">#CHASERSGROUP · DELHI NCR</p>
+<h1 class="cg-in cg-in2" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(54px, 7.4vw, 112px); line-height: 0.9; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 4px 30px rgba(0,0,0,.45)">What are<br>you <span style="color: #E30613">chasing?</span></h1>
+<p class="cg-in cg-in3" aria-hidden="true" style="margin: 20px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.05; text-transform: uppercase; color: #F5F5F3">→ <span id="cg-rot-word" style="color: #FF4D5A">A first 5K.</span></p>
+<p class="cg-in cg-in3" style="margin: 24px 0 0; max-width: 600px; font-size: 20px; line-height: 1.55; color: #E4E4E7">Everyone is chasing something. Chasers go after it. Pick your race, show up at 5 AM, and find out what you're capable of.</p>
+<div class="cg-in cg-in4" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#calendar" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 700; font-size: 16px">Find your race</a>
 <a href="challenges.html" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #4A4A50; color: #F5F5F3; font-weight: 600; font-size: 16px">Take the 1 Jan challenge</a>
 </div>
@@ -134,14 +148,13 @@ a{color:inherit}a:hover{opacity:.85}
 <p id="cg-chase-out" aria-live="polite" style="margin: 16px 0 0; min-height: 26px; font-size: 17px; line-height: 1.5; color: #F5F5F3"></p>
 </div>
 </div>
-<aside style="flex: 1 1 340px; min-width: 0; background: linear-gradient(170deg, #1B3566, #0B1730 70%); border: 1px solid #2A3D66; border-radius: 22px; padding: 28px; box-sizing: border-box">
+<aside class="cg-in cg-in3" style="flex: 1 1 340px; min-width: 0; background: linear-gradient(170deg, rgba(27,53,102,.92), rgba(11,23,48,.96) 70%); backdrop-filter: blur(6px); box-shadow: 0 30px 80px rgba(0,0,0,.45); border: 1px solid #2A3D66; border-radius: 22px; padding: 28px; box-sizing: border-box">
 <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #D4F213"><span style="width: 9px; height: 9px; border-radius: 50%; background: #D4F213"></span>Next flag-off</p>
 <img src="assets/logo-green-noida.png" alt="" style="margin-top: 18px; width: 100%; height: auto; display: block">
 <h2 style="margin: 16px 0 6px; font-size: 20px; line-height: 1.2; font-weight: 800">Green Noida Half Marathon, Edition 2</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B6CF">Sun, 31 Jan 2027 · 5:30 AM<br>NPX Tower, Sector 153, Noida</p>
-<div style="margin: 22px 0; padding: 18px 20px; border-radius: 14px; background: rgba(5,12,28,0.7); display: flex; align-items: baseline; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 64px; line-height: 1; color: #D4F213"><span class="cg-days" data-to="2027-01-31T05:30:00+05:30">51</span></span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 2px; color: #A8A8AE">DAYS TO<br>GO</span>
+<div class="cg-cd" data-to="2027-01-31T05:30:00+05:30" style="margin: 22px 0" aria-label="Time to flag-off">
+<div><b class="cg-cd-d">50</b><span>DAYS</span></div><div><b class="cg-cd-h">00</b><span>HRS</span></div><div><b class="cg-cd-m">00</b><span>MIN</span></div><div><b class="cg-cd-s">00</b><span>SEC</span></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" style="flex: 1 1 160px; text-decoration: none; display: flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; background: #D4F213; color: #0B1730; font-weight: 800">Register · 40% off</a><a href="green-noida-half-marathon.html" style="flex: 1 1 120px; text-decoration: none; display: flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; border: 1.5px solid #2A3D66; color: #FFFFFF; font-weight: 700">Race page</a></div>
 </aside>
@@ -617,6 +630,18 @@ document.querySelectorAll('.cg-chip').forEach(function(b){b.addEventListener('cl
  out.innerHTML='';var t=document.createElement('span');t.textContent=p[0]+' ';var a=document.createElement('a');a.href=p[1];a.textContent=p[2]+' →';a.style.cssText='color:#FF4D5A;font-weight:800';out.appendChild(t);out.appendChild(a);
 });});
 document.querySelectorAll('#cg-links a').forEach(function(a){a.addEventListener('click',function(){var l=document.getElementById('cg-links');l.classList.remove('open');var b=document.querySelector('.cg-menu-btn');if(b){b.setAttribute('aria-expanded','false');}});});
+})();
+</script>
+<script>
+(function(){
+var cd=document.querySelector('.cg-cd');
+if(cd){var to=new Date(cd.dataset.to).getTime();var q=function(c){return cd.querySelector(c)};
+ var tick=function(){var t=Math.max(0,to-Date.now());var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+ q('.cg-cd-d').textContent=d;q('.cg-cd-h').textContent=('0'+h).slice(-2);q('.cg-cd-m').textContent=('0'+m).slice(-2);q('.cg-cd-s').textContent=('0'+s).slice(-2);};
+ tick();setInterval(tick,1000);}
+var w=document.getElementById('cg-rot-word');
+if(w&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var words=['A first 5K.','A sub-2 half.','A new PB.','A fitter me.','My first medal.','Last year’s me.'],i=0;
+ setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');},350);},2200);}
 })();
 </script>
 </body>
