@@ -50,6 +50,11 @@ a{color:inherit}a:hover{opacity:.85}
 @media (prefers-reduced-motion: reduce){.cg-in{animation:none}#cg-rot-word{transition:none}}
 
 .cg-sticky{display:none}
+.cg-evt-m{display:none}
+.cg-evt-bar{display:none}
+.cg-evt:hover{background:#FFC23D!important;color:#0B0B0C!important;opacity:1}
+@media (max-width: 860px){.cg-evt-m{display:block}.cg-evt-bar{display:inline}}
+@media (max-width: 700px){.cg-ann{font-size:13px!important;gap:2px 14px!important;padding:6px 14px!important}}
 @media (max-width: 860px){
  .cg-sticky{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(11,23,48,.96);border:1px solid #2A3D66;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;color:#fff}
  .cg-sticky small{display:block;font-size:11px;color:#A9B6CF;font-weight:600}
@@ -112,16 +117,18 @@ a{color:inherit}a:hover{opacity:.85}
 <span class="cg-streak" style="top: 70%; width: 32%; animation-delay: -4.1s; opacity: 0.55"></span>
 </div>
 <div style="background: rgba(11,11,12,0.88); border-bottom: 1px solid #26262A">
-<div style="max-width: 1280px; margin: 0 auto; padding: 6px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 500; color: #C4C4C9">
+<div class="cg-ann" style="max-width: 1280px; margin: 0 auto; padding: 6px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 500; color: #C4C4C9">
 <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E30613"></span><strong style="color: #F5F5F3; font-weight: 700">2027 season is here.</strong></span>
 <span class="cg-ann-mid">Green Noida HM 31 Jan · Chase Delhi HM 14 Mar · <strong style="color: #F5F5F3; font-weight: 700">40% off entries</strong></span>
 <a href="#calendar" style="color: #FF4D5A; font-weight: 700; padding: 4px 0">Book your bib →</a>
-<a href="https://kwikpic-in.app.link/jAsUYEH8N8b?groupCode=I0G8SD" target="_blank" rel="noopener" style="color: #F5F5F3; font-weight: 700; padding: 4px 0">📸 Chase 10K 2.0 photos →</a>
+<a href="https://kwikpic-in.app.link/jAsUYEH8N8b?groupCode=I0G8SD" target="_blank" rel="noopener" style="color: #F5F5F3; font-weight: 700; padding: 4px 0">📸 Race photos →</a>
+<a class="cg-evt-bar" href="event-management.html" style="color: #FFC23D; font-weight: 800; padding: 4px 0">Organise your event →</a>
 </div>
 </div>
 <nav class="cg-nav" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img class="cg-logo-img" src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="cg-logo-word" style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span></a>
 <div id="cg-links" style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500">
+<a class="cg-evt-m" href="event-management.html" style="text-decoration: none; padding: 12px 0; color: #FFC23D; font-weight: 800">Organise your event →</a>
 <a href="#races" style="text-decoration: none; padding: 12px 0">Races</a>
 <a href="results.html" style="text-decoration: none; padding: 12px 0">Results</a>
 <a href="challenges.html" style="text-decoration: none; padding: 12px 0">Challenges</a>
@@ -130,7 +137,7 @@ a{color:inherit}a:hover{opacity:.85}
 <a href="partners.html" style="text-decoration: none; padding: 12px 0">Partners</a>
 </div>
 <div style="display: flex; gap: 10px; align-items: center">
-<a class="cg-myres" href="results.html" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #4A4A50; font-weight: 600; font-size: 15px">My results</a>
+<a class="cg-myres cg-evt" href="event-management.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #FFC23D; background: rgba(255,194,61,0.1); color: #FFC23D; font-weight: 700; font-size: 15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Organise your event</a>
 <a class="cg-reg" href="#calendar" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 700; font-size: 15px">Register</a>
 <button type="button" class="cg-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="cg-links" onclick="var l=document.getElementById('cg-links');var o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Close menu':'Open menu')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
@@ -394,6 +401,21 @@ a{color:inherit}a:hover{opacity:.85}
 </div>
 </section>
 
+<section id="event-services" style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box">
+<a href="event-management.html" style="text-decoration: none; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; justify-content: space-between; background: linear-gradient(120deg, #E30613, #8E0410); border-radius: 26px; padding: 36px 44px; box-sizing: border-box; overflow: hidden; position: relative">
+<div style="flex: 999 1 460px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: #FFD3D6">CHASERS EVENT SERVICES</p>
+<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); line-height: 1; text-transform: uppercase">Organising a race for your company, township or cause?</h2>
+<p style="margin: 12px 0 0; max-width: 620px; font-size: 17px; line-height: 1.55; color: #FFE5E7">We plan and run it end to end: concept, permissions, course, timing, production and runners. See what we've delivered.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center">
+<div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">10+</p><p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #FFD3D6">events delivered</p></div>
+<div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">2,600+</p><p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #FFD3D6">runners at our races</p></div>
+<span style="flex: 1 0 100%; display: inline-flex; justify-content: center; align-items: center; min-height: 54px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; font-weight: 800; font-size: 16px">See our event portfolio →</span>
+</div>
+</a>
+</section>
+
 <section id="club" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box">
 <h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Every Chaser starts <span style="color: #E30613">somewhere.</span></h2>
 <p style="margin: 0 0 40px; max-width: 640px; font-size: 18px; line-height: 1.55; color: #47474D">You don't need to call yourself a runner to start. You need a first step. Being a Chaser is free.</p>
@@ -591,13 +613,6 @@ a{color:inherit}a:hover{opacity:.85}
 <summary style="cursor: pointer; padding: 20px 0; font-size: 19px; font-weight: 800; list-style-position: outside">How do I find my results?</summary>
 <p style="margin: 0 0 22px; max-width: 760px; font-size: 16px; line-height: 1.6; color: #47474D">Search your name or bib number on the Results page, or use the search box on the home page. Every Chasers race you've run shows up in one profile. Race-day photo albums go up on our Instagram after each race. For Chase 10K Noida 2.0, <a href="https://kwikpic-in.app.link/jAsUYEH8N8b?groupCode=I0G8SD" target="_blank" rel="noopener" style="color: #C8102E; font-weight: 700">find your photos with a selfie on Kwikpic</a>.</p>
 </details>
-</div>
-</section>
-
-<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box">
-<div style="background: #E30613; border-radius: 24px; padding: 36px 44px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; color: #FFFFFF">
-<div style="flex: 1 1 480px; min-width: 0"><h2 style="margin: 0; font-size: 28px; font-weight: 800">Organising a race for your company, township or cause?</h2><p style="margin: 8px 0 0; font-size: 16px">Our event-management team plans and runs it end to end.</p></div>
-<a href="event-management.html" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0B0B0C; color: #F5F5F3; font-weight: 700">Visit our events portal →</a>
 </div>
 </section>
 
