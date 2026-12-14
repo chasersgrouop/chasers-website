@@ -1,201 +1,442 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event management – Chasers Group</title>
-<meta name="description" content="Chasers Group plans and runs races for companies, townships and causes: production, branding, timing and runner mobilisation.">
-<meta property="og:title" content="Event management – Chasers Group">
-<meta property="og:description" content="Chasers Group plans and runs races for companies, townships and causes: production, branding, timing and runner mobilisation.">
-<meta property="og:image" content="https://chasersgroup.com/assets/poster-season-2027.jpg">
+<title>Event services – Chasers Group</title>
+<meta name="description" content="Chasers Event Services plans and runs sports events for companies, communities and race organisers: runs, walkathons, cycling, triathlons and corporate sports days.">
+<meta property="og:title" content="Chasers Event Services – Your event. Our crew.">
+<meta property="og:description" content="Runs, walkathons, rides, triathlons and corporate sports days, planned, built and run by the Chasers crew.">
+<meta property="og:image" content="https://chasersgroup.com/assets/photos/hero-start.jpg">
 <meta property="og:url" content="https://chasersgroup.com/event-management.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0B0B0C}
-a{color:inherit}a:hover{opacity:.85}
-</style>
-<style>.cg-slot{position:relative;overflow:hidden;color:transparent!important;font-size:0!important;background-color:#141416!important;background-image:radial-gradient(500px 260px at 80% 0%,rgba(227,6,19,.35),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px)!important}
-.cg-slot::after{content:"";position:absolute;inset:0;background:url(assets/cg-mark.png) center/min(96px,40%) no-repeat;opacity:.22}
-.cg-slot-logo{display:flex!important;align-items:center;justify-content:center;font-size:12px!important;font-weight:700;color:#8A8A90!important;background:#EDEDEA!important;border:1.5px dashed #C9C9C4}</style>
-<style>@media (max-width: 700px){.cg-sublinks{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important;-webkit-overflow-scrolling:touch}}</style>
-<style id="cg-type">
-[style*="League Spartan"]:not(.cg-logo-word):not(.cg-ghost){font-weight:900!important}
-h1[style*="League Spartan"],h2[style*="League Spartan"]{letter-spacing:-.025em!important}
-.cg-stripe{position:relative;display:inline-block;white-space:nowrap}
-.cg-stripe::after{content:"";position:absolute;left:1%;right:-4%;bottom:-.05em;height:.085em;border-radius:.05em;background:linear-gradient(90deg,currentColor 0%,currentColor 55%,transparent 100%);transform:skewX(-30deg);pointer-events:none}
-.cg-outline{color:transparent!important;-webkit-text-stroke:.022em #F5F5F3;text-shadow:none!important}
-a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.03em}
-.cg-cd b{font-family:'League Spartan',sans-serif!important;font-weight:900!important}
-[style*="JetBrains Mono"]{font-family:'League Spartan',sans-serif!important;font-weight:900!important}
+:root{--asph:#15171A;--asph2:#202328;--ink:#15171A;--mut:#5A5F66;--line:#E2E3E5;--bg:#FFFFFF;--bg2:#F2F2EF;--hv:#FF5B14;--hv2:#FFB01F;--wh:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:850;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-inline:32px}
+@media(max-width:700px){.w{padding-inline:16px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:10px;font-weight:800;font-stretch:112%;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer}
+.b-hv{background:var(--hv);color:#fff}.b-ghost{border-color:currentColor}
+.ey{font-weight:800;font-size:14px;color:var(--hv);margin:0 0 12px}
+.h2{font-size:clamp(30px,4.4vw,54px);line-height:1}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0B0C; background: #F5F5F3">
 
-<header style="background: #0B0B0C; color: #F5F5F3">
-<nav style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
-<a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><img src="assets/cg-mark.png" alt="" style="height: 40px; width: auto; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 1px; color: #F5F5F3">CHASERS</span><span style="font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: 3.1px; color: #F5F5F3">#CHASERSGROUP</span></span><span style="font-size: 12px; font-weight: 800; letter-spacing: 3px; color: #FF4D5A">EVENT SERVICES</span></a>
-<div class="cg-sublinks" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500">
-<a href="index.html" style="text-decoration: none; padding: 12px 0">Chasers Group races ↗</a>
-<a href="#services" style="text-decoration: none; padding: 12px 0">Services</a>
-<a href="#work" style="text-decoration: none; padding: 12px 0">Our work</a>
-<a href="#process" style="text-decoration: none; padding: 12px 0">How it works</a>
-</div>
-<a href="#enquire" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 700; font-size: 15px">Plan my event</a>
-</nav>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(21,23,26,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #2C3036}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none}
+.lg img{height:34px}
+.lg b{font-stretch:125%;font-weight:900;font-size:19px;line-height:1;letter-spacing:.01em}
+.lg b{color:#fff}.lg span span{display:block;font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--hv);margin-top:4px}
+.nl{display:flex;gap:26px;font-weight:600;font-size:15px}
+.nl a{text-decoration:none;padding:10px 0;opacity:.85}.nl a:hover{opacity:1;color:var(--hv)}
+@media(max-width:980px){.nl{display:none}}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+</style>
+<header class="nav"><div class="w">
+<a class="lg" href="#top"><img src="assets/cg-mark.png" alt=""><span><b>CHASERS</b><span>EVENT SERVICES</span></span></a>
+<nav class="nl"><a href="#events">Events</a><a href="#services">Services</a><a href="#ways">How we work</a><a href="#work">Track record</a><a href="#process">Process</a><a href="index.html">Chasers races ↗</a></nav>
+<a class="btn b-hv" href="#enquire">Get a proposal</a>
+</div></header>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 72px; box-sizing: border-box">
-<p style="margin: 0 0 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #A8A8AE">END-TO-END EVENT MANAGEMENT · FOR BRANDS, BUILDERS &amp; CAUSES</p>
-<h1 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(51px, 7.5vw, 112px); line-height: 0.92; text-transform: uppercase">Your race.<br><span style="color: #E30613">Start to finish.</span></h1>
-<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
-<p style="margin: 0; flex: 1 1 480px; max-width: 620px; font-size: 20px; line-height: 1.55; color: #D8D8DC">We take your race from idea to finish line: concept, permissions, course design, production, branding, timing, runner sign-ups and race-day operations. Companies, CSR teams, developers, schools and NGOs bring the idea. We deliver the whole event.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#enquire" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #E30613; color: #FFFFFF; font-weight: 700; font-size: 16px">Plan my event</a>
-<a href="#work" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #4A4A50; color: #F5F5F3; font-weight: 600; font-size: 16px">See our work</a>
+<style>
+.hero{position:relative;background:var(--asph);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221400%22%20height%3D%22900%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.07%29%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%2280%22%20y%3D%2280%22%20width%3D%221240%22%20height%3D%22740%22%20rx%3D%22330%22/%3E%3Crect%20x%3D%22114%22%20y%3D%22114%22%20width%3D%221172%22%20height%3D%22672%22%20rx%3D%22296%22/%3E%3Crect%20x%3D%22148%22%20y%3D%22148%22%20width%3D%221104%22%20height%3D%22604%22%20rx%3D%22262%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22182%22%20width%3D%221036%22%20height%3D%22536%22%20rx%3D%22228%22/%3E%3Crect%20x%3D%22216%22%20y%3D%22216%22%20width%3D%22968%22%20height%3D%22468%22%20rx%3D%22194%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22250%22%20width%3D%22900%22%20height%3D%22400%22%20rx%3D%22160%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%28255%2C255%2C255%2C0.08%29%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2222%22%3E%3Ctext%20x%3D%221290%22%20y%3D%22470%22%3E1%3C/text%3E%3Ctext%20x%3D%221256%22%20y%3D%22470%22%3E2%3C/text%3E%3Ctext%20x%3D%221222%22%20y%3D%22470%22%3E3%3C/text%3E%3Ctext%20x%3D%221188%22%20y%3D%22470%22%3E4%3C/text%3E%3Ctext%20x%3D%221154%22%20y%3D%22470%22%3E5%3C/text%3E%3Ctext%20x%3D%221120%22%20y%3D%22470%22%3E6%3C/text%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(70% 90% at 90% 10%,rgba(255,91,20,.25),transparent 60%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px 56px;min-height:min(86svh,760px)}
+@media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr);padding-block:36px 40px;gap:32px;min-height:0}}
+.tagx{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid #3A3F46;border-radius:999px;font-weight:700;font-size:13px;color:#D9DBDE}
+.tagx i{width:9px;height:9px;border-radius:50%;background:var(--hv);box-shadow:0 0 0 4px rgba(255,91,20,.25);animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 9px rgba(255,91,20,0)}}
+.hero h1{margin-top:22px;font-size:clamp(46px,6vw,88px);line-height:.92;letter-spacing:-.035em;font-stretch:100%;font-weight:900}
+.hero h1 span{display:block;color:var(--hv)}
+.hero .sub{margin:22px 0 0;max-width:520px;font-size:clamp(17px,1.6vw,20px);color:#C9CCD0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .b-ghost{color:#fff}
+.kp{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;padding-top:24px;border-top:1px solid #2F3339}
+.kp b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(28px,3vw,38px);line-height:1}
+.kp span{font-size:13px;color:#9EA3A9;font-weight:600}
+.vw{display:flex;flex-direction:column;gap:14px}
+.stab{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;scrollbar-width:none}.stab::-webkit-scrollbar{display:none}
+.stab button{all:unset;flex:none;cursor:pointer;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid #3A3F46;font-weight:700;font-size:14px;color:#C9CCD0}
+.stab button[aria-selected=true]{background:var(--hv);border-color:var(--hv);color:#15171A}
+.stab button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vis .fld{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2}
+.vis .wv{fill:none;stroke:#5CC8FF;stroke-width:3;opacity:.7}
+.vis{position:relative;aspect-ratio:5/5.4;max-height:640px;border-radius:24px;overflow:hidden;background:#0E0F11;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:940px){.stab{flex-wrap:nowrap}.vw{order:-1}.vis{aspect-ratio:16/12}}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.1) brightness(.62);transition:opacity .5s}
+.vis.nophoto{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221400%22%20height%3D%22900%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.16%29%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%2280%22%20y%3D%2280%22%20width%3D%221240%22%20height%3D%22740%22%20rx%3D%22330%22/%3E%3Crect%20x%3D%22114%22%20y%3D%22114%22%20width%3D%221172%22%20height%3D%22672%22%20rx%3D%22296%22/%3E%3Crect%20x%3D%22148%22%20y%3D%22148%22%20width%3D%221104%22%20height%3D%22604%22%20rx%3D%22262%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22182%22%20width%3D%221036%22%20height%3D%22536%22%20rx%3D%22228%22/%3E%3Crect%20x%3D%22216%22%20y%3D%22216%22%20width%3D%22968%22%20height%3D%22468%22%20rx%3D%22194%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22250%22%20width%3D%22900%22%20height%3D%22400%22%20rx%3D%22160%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%28255%2C255%2C255%2C0.08%29%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2222%22%3E%3Ctext%20x%3D%221290%22%20y%3D%22470%22%3E1%3C/text%3E%3Ctext%20x%3D%221256%22%20y%3D%22470%22%3E2%3C/text%3E%3Ctext%20x%3D%221222%22%20y%3D%22470%22%3E3%3C/text%3E%3Ctext%20x%3D%221188%22%20y%3D%22470%22%3E4%3C/text%3E%3Ctext%20x%3D%221154%22%20y%3D%22470%22%3E5%3C/text%3E%3Ctext%20x%3D%221120%22%20y%3D%22470%22%3E6%3C/text%3E%3C/g%3E%3C/svg%3E") center/170% no-repeat,#101214}
+.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(21,23,26,.1),rgba(21,23,26,.75))}
+.vis svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.rt{fill:none;stroke:var(--hv);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .4s cubic-bezier(.6,0,.3,1) forwards;filter:drop-shadow(0 0 10px rgba(255,91,20,.8))}
+.rt2{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:2 10;opacity:.35}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cp{opacity:0;animation:popc .5s forwards}
+@keyframes popc{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.cp circle.o{fill:#15171A;stroke:#fff;stroke-width:4}
+.cp circle.r{fill:none;stroke:var(--hv);stroke-width:3;animation:ring 2s infinite}
+@keyframes ring{from{r:14;opacity:.9}to{r:30;opacity:0}}
+.cp text{font:800 15px Archivo,sans-serif;font-stretch:115%;fill:#fff;letter-spacing:.04em}
+.cp rect{fill:rgba(21,23,26,.85);stroke:#3A3F46}
+.vcap{margin:0;font-size:14px;font-weight:600;color:#9EA3A9}
+.vtag{position:absolute;z-index:3;left:16px;top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vtag span{background:rgba(21,23,26,.85);border:1px solid #3A3F46;border-radius:8px;padding:8px 12px;font-weight:800;font-size:12px;letter-spacing:.06em}
+.vtag span:first-child{color:var(--hv2)}
+.tick{background:var(--hv);color:#15171A;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;align-items:center;gap:26px;padding:15px 0;animation:mq 42s linear infinite}
+.tick p{margin:0 0 0 30px;font-weight:700;font-size:13px}
+.tick span{font-stretch:125%;font-weight:900;font-size:19px;text-transform:uppercase}
+.tick em{font-style:normal;color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" id="top"><div class="w">
+<div>
+<span class="tagx"><i></i>Sports event management · Running first</span>
+<h1>Your event.<span>Our crew.</span></h1>
+<p class="sub">Runs, walkathons, rides, triathlons and corporate sports days: we plan, build and run them for companies and communities, and crew race day for India's organisers.</p>
+<div class="cta"><a class="btn b-hv" href="#enquire" data-who="Company / brand / community">Plan my event</a><a class="btn b-ghost" href="#agencies" data-who="Race organiser / event agency">Event agency? Hire our crew</a></div>
+<div class="kp"><div><b>20+</b><span>events in 2025</span></div><div><b>10+</b><span>cities</span></div><div><b>10,000+</b><span>runners we can invite</span></div><div><b>7</b><span>service areas</span></div></div>
 </div>
+<div class="vw">
+<div class="stab" id="stab" role="tablist" aria-label="Event types"></div>
+<div class="vis" id="vis"><img id="vimg" src="assets/photos/hero-start.jpg" alt=""><svg id="vsvg" viewBox="0 0 500 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+<div class="vtag"><span id="vt1">● ROUTE LIVE</span></div></div>
+<p class="vcap" id="vt2">Planned, marked and marshalled by our crew</p>
 </div>
-<div style="margin-top: 56px; display: flex; flex-wrap: wrap; border-top: 1px solid #2A2A2E">
-<div style="flex: 1 1 240px; padding: 28px 24px 0 0; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 42px; line-height: 1; color: #E30613">10+</p><p style="margin: 8px 0 0; font-size: 15px; color: #C4C4C9">Events delivered, our own and for clients</p></div>
-<div style="flex: 1 1 240px; padding: 28px 24px 0 0; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 42px; line-height: 1; color: #E30613">2,600+</p><p style="margin: 8px 0 0; font-size: 15px; color: #C4C4C9">Runners at our own races so far</p></div>
-<div style="flex: 1 1 240px; padding: 28px 24px 0 0; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 42px; line-height: 1; color: #E30613">10,000+</p><p style="margin: 8px 0 0; font-size: 15px; color: #C4C4C9">Runners we can invite to your event</p></div>
-<div style="flex: 1 1 240px; padding: 28px 24px 0 0; box-sizing: border-box"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 42px; line-height: 1; color: #E30613">6</p><p style="margin: 8px 0 0; font-size: 15px; color: #C4C4C9">Race IPs we own and run ourselves</p></div>
-</div>
-</section>
-</header>
+</div></section>
+<div class="tick" aria-label="Organisers and races we work with"><div id="tick"></div></div>
 
-<section id="services" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 72px; box-sizing: border-box">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #5C5C62">WHAT WE HANDLE</p>
-<h2 style="margin: 12px 0 44px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 57px); line-height: 1; text-transform: uppercase">Everything, start to finish line.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">01</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Concept &amp; route</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Race format, categories, course design, measurement and permissions.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">02</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Registration &amp; ticketing</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Online sign-ups, payments, early-bird pricing, bib allocation and runner updates.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">03</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Production</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Start and finish arches, stage, sound, barricading, bib-expo and race village.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">04</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Branding</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Event identity, route signage, sponsor visibility, T-shirts and medals.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">05</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Chip timing &amp; results</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Timed bibs, split mats, live results, age-category podiums and certificates.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">06</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Hosting &amp; entertainment</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Emcee, DJ, Zumba warm-ups, flag-off ceremony and prize distribution.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">07</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Runner care</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Hydration stations, ambulance and medical teams, physio, volunteers and marshals.</p></div>
-<div style="flex: 1 1 280px; background: #FFFFFF; border-radius: 18px; padding: 26px; box-sizing: border-box"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8102E">08</p><h3 style="margin: 14px 0 8px; font-size: 20px; font-weight: 800">Photos, film &amp; promotion</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #47474D">Photography with photo search, after-movie, social media and outreach to our runners.</p></div>
+<style>
+.evs{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22520%22%20height%3D%22300%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%2821%2C23%2C26%2C0.07%29%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%22500%22%20height%3D%22280%22/%3E%3Cline%20x1%3D%22260%22%20y1%3D%2210%22%20x2%3D%22260%22%20y2%3D%22290%22/%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22150%22%20r%3D%2246%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2280%22%20width%3D%2270%22%20height%3D%22140%22/%3E%3Crect%20x%3D%22440%22%20y%3D%2280%22%20width%3D%2270%22%20height%3D%22140%22/%3E%3C/g%3E%3C/svg%3E") 0 0/520px 300px,#fff}
+.evs .w{padding-block:88px 24px}
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.eg article{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:24px;overflow:hidden}
+.eg article::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border:2px solid var(--line);border-radius:50%}
+.eg article.core{background:var(--asph);color:#fff;border-color:var(--asph)}
+.eg article.core::after{border-color:#2F3339}
+.eg .bd{display:inline-block;padding:6px 10px;border-radius:6px;background:var(--hv);color:#15171A;font-weight:800;font-size:12px;letter-spacing:.04em}
+.eg .bd.g{background:var(--bg2);color:var(--mut)}
+.eg h3{margin:16px 0 8px;font-size:22px;line-height:1.05}
+.eg p{margin:0;font-size:15px;color:var(--mut)}
+.eg .core p{color:#C9CCD0}
+.eg ul{position:relative;z-index:1;margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.eg li{padding:6px 10px;border-radius:6px;background:var(--bg2);font-size:13px;font-weight:700}
+.eg .core li{background:#262A30}
+</style>
+<section class="evs" id="events"><div class="w">
+<p class="ey">Events we run</p>
+<h2 class="h2">Running first. Every sport welcome.</h2>
+<div class="eg">
+<article class="core"><span class="bd">OUR CORE · 20+ IN 2025</span><h3>Running &amp; walkathons</h3><p>Our home ground: city races, community runs and everything in between.</p><ul><li>Marathons &amp; half marathons</li><li>10K &amp; 5K</li><li>Fun runs</li><li>Walkathons</li><li>Stadium &amp; night runs</li></ul></article>
+<article><span class="bd g">ENDURANCE</span><h3>Cycling &amp; triathlon</h3><p>Courses, transitions and safety for multi-sport days.</p><ul><li>Cyclothons</li><li>Duathlons</li><li>Triathlons</li><li>Aquathlons</li></ul></article>
+<article><span class="bd g">FOR COMPANIES</span><h3>Corporate sports days</h3><p>Team days that get the whole office moving.</p><ul><li>Sports days</li><li>Inter-company leagues</li><li>Fitness challenges</li><li>Family days</li></ul></article>
+<article><span class="bd g">COMPETITION</span><h3>Tournaments &amp; leagues</h3><p>Fixtures, venues, officials and scoring.</p><ul><li>Cricket &amp; football</li><li>Badminton &amp; pickleball</li><li>School sports meets</li><li>Hybrid fitness</li></ul></article>
 </div>
-</section>
+</div></section>
 
-<section id="work" style="background: #0B0B0C; color: #F5F5F3">
-<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 44px">
-<div><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #A8A8AE">OUR TRACK RECORD</p>
-<h2 style="margin: 12px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 57px); line-height: 1; text-transform: uppercase">Big days we've <span class="cg-stripe" style="color: #E30613">delivered.</span></h2></div>
-<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.55; color: #C4C4C9">Our own races, built and run end to end by the same team that will run yours.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<style>
+.ops{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%2272%22%3E%3Cline%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%22200%22%20y2%3D%221%22%20stroke%3D%22rgba%2821%2C23%2C26%2C0.08%29%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2236%22%20x2%3D%22120%22%20y2%3D%2236%22%20stroke%3D%22rgba%2821%2C23%2C26%2C0.05%29%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%2212%2010%22/%3E%3C/svg%3E") 0 0/200px 72px,var(--bg2);border-bottom:1px solid var(--line)}
+.ops .w{padding-block:96px 88px}
+.ops .lead{margin:14px 0 0;max-width:640px;font-size:17px;color:var(--mut)}
+.trk{position:relative;display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px 0 28px;padding-bottom:4px;scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}
+.trk::before{content:"";position:absolute;left:0;right:0;top:22px;height:4px;background:repeating-linear-gradient(90deg,#C9CBCE 0 14px,transparent 14px 22px)}
+.trk .fill{position:absolute;left:0;top:22px;height:4px;background:var(--hv);transition:width .5s}
+.trk button{all:unset;display:block;cursor:pointer;scroll-snap-align:start;position:relative;padding:0 10px 6px 0;min-height:44px}
+.trk .dot{display:block;width:18px;height:18px;margin:15px 0 14px;border-radius:4px;background:#fff;border:3px solid #9EA3A9;position:relative;z-index:1;transition:.3s;transform:rotate(45deg)}
+.trk .t{display:block;font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.trk .n{display:block;margin-top:6px;font-weight:700;font-size:14px;line-height:1.25;color:var(--ink)}
+.trk button.done .dot{border-color:var(--hv);background:var(--hv)}
+.trk button.on .dot{border-color:var(--asph);background:var(--hv);box-shadow:0 0 0 6px rgba(255,91,20,.2)}
+.trk button.on .t{color:var(--hv)}
+.trk button:focus-visible .n{outline:2px solid var(--hv);outline-offset:3px}
+.pan{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.pan{grid-template-columns:minmax(0,1fr)}}
+.scr{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#DADBD8}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zm 7s ease-out both}
+@keyframes zm{from{transform:scale(1.1)}to{transform:none}}
+.scr .hud{position:absolute;z-index:2;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:12px;letter-spacing:.06em}
+.scr .hud.t{top:14px}.scr .hud.b{bottom:14px}
+.scr .hud span{background:rgba(21,23,26,.85);color:#fff;padding:8px 10px;border-radius:8px}
+.scr .hud .o{background:var(--hv);color:#15171A}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:repeating-linear-gradient(-45deg,#E7E7E3 0 18px,#DFDFDA 18px 36px);border:2px dashed #A6A9AD;border-radius:inherit;font-weight:700;font-size:14px;color:#3A3F46}
+.ph b{color:var(--hv)}
+.inf .k{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--hv)}
+.inf h3{margin:10px 0 10px;font-size:clamp(30px,3.8vw,48px);line-height:.98}
+.inf p{margin:0;font-size:18px;color:var(--mut)}
+.meter{display:flex;gap:6px;margin:22px 0}
+.meter i{flex:1;height:6px;border-radius:3px;background:#D5D6D8}.meter i.y{background:var(--hv)}
+.open{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--asph);color:#fff;font-weight:800;font-stretch:112%;font-size:15px}
+.open:focus-visible{outline:3px solid var(--hv);outline-offset:3px}
+.open[aria-expanded=true]{background:var(--hv);color:#15171A}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips[hidden]{display:none}
+.chips span{padding:10px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;animation:pp .35s both}
+.chips span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--hv);margin-right:9px;transform:rotate(45deg) translateY(-1px)}
+@keyframes pp{from{opacity:0;transform:translateY(8px)}}
+</style>
+<section class="ops" id="services"><div class="w">
+<p class="ey">What we handle</p>
+<h2 class="h2">From T-90 days to the finish line.</h2>
+<p class="lead">Seven areas, run by one team on one race clock. Tap any stage to see the work behind it.</p>
+<div class="trk" id="trk" role="tablist" aria-label="Service areas"><span class="fill" id="fill"></span></div>
+<div class="pan"><div class="scr" id="scr"></div><div class="inf" id="inf" role="tabpanel"></div></div>
+</div></section>
 
-<article style="flex: 1 1 340px; min-width: 0; background: #161618; border: 1px solid #2A2A2E; border-radius: 20px; overflow: hidden">
-<div style="aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 40%, #11303D 0%, #0B0B0C 75%); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; border-bottom: 4px solid #19C6F5"><img src="assets/logo-chase-10k-clean.png" alt="" style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block"></div>
-<div style="padding: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #A8A8AE">NOIDA STADIUM · 24 AUG 2025</p>
-<h3 style="margin: 10px 0 16px; font-size: 24px; font-weight: 800">Chase 10K Noida, Edition 1</h3>
-<div style="display: flex; gap: 28px; margin-bottom: 18px"><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #E30613">700+</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">runners</p></div><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #F5F5F3">2</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">distances</p></div></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C4C4C9">We handled: concept, course, permissions, registration, production, branding, timing and runner care</p>
+<style>
+.ways{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%2821%2C23%2C26%2C0.07%29%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22860%22%20height%3D%22520%22/%3E%3Cline%20x1%3D%22450%22%20y1%3D%2220%22%20x2%3D%22450%22%20y2%3D%22540%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22280%22%20r%3D%2280%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22150%22%20width%3D%22130%22%20height%3D%22260%22/%3E%3Crect%20x%3D%22750%22%20y%3D%22150%22%20width%3D%22130%22%20height%3D%22260%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22220%22%20width%3D%2250%22%20height%3D%22120%22/%3E%3Crect%20x%3D%22830%22%20y%3D%22220%22%20width%3D%2250%22%20height%3D%22120%22/%3E%3C/g%3E%3C/svg%3E") center/min(1100px,140%) no-repeat}.ways .w{padding-block:96px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:40px}
+.two article{border-radius:20px;padding:32px;display:flex;flex-direction:column}
+.two .who{margin:0;font-weight:800;font-size:13px;letter-spacing:.04em}
+.two h3{margin:10px 0 12px;font-size:clamp(26px,3vw,36px);line-height:1}
+.two p{margin:0 0 18px;font-size:16px}
+.two ul{margin:0 0 26px;padding:0;list-style:none;font-size:15px;line-height:1.5}
+.two li{padding:9px 0;border-top:1px solid rgba(128,128,128,.25)}
+.two .btn{margin-top:auto;align-self:flex-start}
+.c1{background:var(--asph);color:#fff}.c1 .who{color:var(--hv2)}.c1 p,.c1 ul{color:#C9CCD0}
+.c2{background:var(--hv);color:#15171A}.c2 .btn{background:#15171A;color:#fff}
+</style>
+<section class="ways" id="ways"><div class="w">
+<p class="ey">Two ways to work with us</p>
+<h2 class="h2">The whole event, or your event-day crew.</h2>
+<div class="two">
+<article class="c1" id="clients"><p class="who">For companies, brands, townships, schools and causes</p><h3>We run your whole event</h3>
+<p>You bring the idea and the date. We plan, build, promote and run the event, then hand you the results, photos and a report.</p>
+<ul><li>One team and one point of contact</li><li>All seven service areas covered</li><li>Runners from the 10,000+ Chasers community</li></ul>
+<a class="btn b-hv" href="#enquire" data-who="Company / brand / community">Plan my event</a></article>
+<article class="c2" id="agencies"><p class="who">For race organisers and event agencies</p><h3>We power your race day</h3>
+<p>You own the event. We plug in where you need hands, kit or experience, under your brand.</p>
+<ul><li>Route management: marking, marshals, bikers, coordinators</li><li>Junction management on city routes</li><li>BIB expo and race-day support teams</li><li>Production and crew on hire</li></ul>
+<a class="btn" href="#enquire" data-who="Race organiser / event agency">Hire our crew</a></article>
 </div>
-</article>
+</div></section>
 
-<article style="flex: 1 1 340px; min-width: 0; background: #161618; border: 1px solid #2A2A2E; border-radius: 20px; overflow: hidden">
-<div style="aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 40%, #1B3566 0%, #0B0B0C 75%); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; border-bottom: 4px solid #D4F213"><img src="assets/logo-green-noida-clean.png" alt="" style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block"></div>
-<div style="padding: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #A8A8AE">NPX TOWER, NOIDA · 11 JAN 2026</p>
-<h3 style="margin: 10px 0 16px; font-size: 24px; font-weight: 800">Green Noida Half Marathon, Edition 1</h3>
-<div style="display: flex; gap: 28px; margin-bottom: 18px"><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #E30613">700+</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">runners</p></div><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #F5F5F3">3</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">distances</p></div></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C4C4C9">We handled: concept, course, permissions, registration, production, branding, timing and runner care</p>
-</div>
-</article>
+<style>
+.rec{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221400%22%20height%3D%22900%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.07%29%22%20stroke-width%3D%222%22%3E%3Crect%20x%3D%2280%22%20y%3D%2280%22%20width%3D%221240%22%20height%3D%22740%22%20rx%3D%22330%22/%3E%3Crect%20x%3D%22114%22%20y%3D%22114%22%20width%3D%221172%22%20height%3D%22672%22%20rx%3D%22296%22/%3E%3Crect%20x%3D%22148%22%20y%3D%22148%22%20width%3D%221104%22%20height%3D%22604%22%20rx%3D%22262%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22182%22%20width%3D%221036%22%20height%3D%22536%22%20rx%3D%22228%22/%3E%3Crect%20x%3D%22216%22%20y%3D%22216%22%20width%3D%22968%22%20height%3D%22468%22%20rx%3D%22194%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22250%22%20width%3D%22900%22%20height%3D%22400%22%20rx%3D%22160%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%28255%2C255%2C255%2C0.08%29%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2222%22%3E%3Ctext%20x%3D%221290%22%20y%3D%22470%22%3E1%3C/text%3E%3Ctext%20x%3D%221256%22%20y%3D%22470%22%3E2%3C/text%3E%3Ctext%20x%3D%221222%22%20y%3D%22470%22%3E3%3C/text%3E%3Ctext%20x%3D%221188%22%20y%3D%22470%22%3E4%3C/text%3E%3Ctext%20x%3D%221154%22%20y%3D%22470%22%3E5%3C/text%3E%3Ctext%20x%3D%221120%22%20y%3D%22470%22%3E6%3C/text%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,var(--asph);color:#fff}
+.rec .w{padding-block:96px}
+.rec .h2 span{color:var(--hv)}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:40px}
+.grp div{background:var(--asph2);border:1px solid #2F3339;border-radius:16px;padding:22px}
+.grp h3{font-size:18px;color:var(--hv2)}
+.grp small{display:block;margin-top:4px;color:#9EA3A9;font-size:13px;font-weight:600}
+.grp ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.45}
+.grp li{padding:7px 0;border-top:1px solid #2F3339;display:flex;justify-content:space-between;gap:10px}
+.grp li i{font-style:normal;color:#9EA3A9;font-size:13px;white-space:nowrap}
+.cl{margin-top:44px}
+.cl h3{font-size:20px}
+.cl>div#cl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#cl span{padding:12px 18px;border:1px solid #3A3F46;border-radius:10px;font-weight:800;font-stretch:115%}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:44px}
+.own a{display:block;text-decoration:none;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.own .lgx{height:150px;display:flex;align-items:center;justify-content:center;padding:24px;background:#0B0B0C}
+.own .lgx img{max-height:100%;max-width:100%}
+.own .tx{padding:18px 20px}
+.own b{display:block;font-stretch:115%;font-size:18px}
+.own span{font-size:14px;color:var(--mut)}
+</style>
+<section class="rec" id="work"><div class="w">
+<p class="ey">Track record</p>
+<h2 class="h2">20+ race days in 2025. <span>10+ cities.</span></h2>
+<div class="grp" id="grp"></div>
+<div class="cl"><h3>Organisers and brands we work with</h3><div id="cl"></div></div>
+<div class="cl"><h3>And we run our own races</h3>
+<div class="own">
+<a href="chase-10k-noida.html"><div class="lgx"><img src="assets/logo-chase-10k-clean.png" alt="Chase 10K Noida"></div><div class="tx"><b>Chase 10K Noida</b><span>1,200+ runners at Edition 2, Oct 2026</span></div></a>
+<a href="green-noida-half-marathon.html"><div class="lgx"><img src="assets/logo-green-noida-clean.png" alt="Green Noida Half Marathon"></div><div class="tx"><b>Green Noida Half Marathon</b><span>700+ runners at Edition 1, Jan 2026</span></div></a>
+<a href="index.html"><div class="lgx" style="padding:0"><img src="assets/photos/c10k2-team-stage.jpg" alt="The Chasers team on stage" style="width:100%;height:100%;max-height:none;object-fit:cover"></div><div class="tx"><b>6 race brands</b><span>Built and run by the same team that will run yours</span></div></a>
+</div></div>
+</div></section>
 
-<article style="flex: 1 1 340px; min-width: 0; background: #161618; border: 1px solid #2A2A2E; border-radius: 20px; overflow: hidden">
-<div style="aspect-ratio: 16 / 9; border-bottom: 4px solid #19C6F5"><img src="assets/photos/c10k2-team-stage.jpg" alt="The Chase 10K Noida 2.0 team on stage at Noida Stadium" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div style="padding: 24px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #A8A8AE">NOIDA STADIUM · 11 OCT 2026</p>
-<h3 style="margin: 10px 0 16px; font-size: 24px; font-weight: 800">Chase 10K Noida, Edition 2</h3>
-<div style="display: flex; gap: 28px; margin-bottom: 18px"><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #E30613">1,200+</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">runners</p></div><div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 27px; color: #F5F5F3">3</p><p style="margin: 0; font-size: 13px; color: #C4C4C9">distances</p></div></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C4C4C9">We handled: concept, course, permissions, registration, production, branding, timing and runner care</p>
-</div>
-</article>
-</div>
-</div>
-</section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
-<div style="flex: 1 1 360px; min-width: 0">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #5C5C62">WHO WE BUILD FOR</p>
-<h2 style="margin: 12px 0 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 45px); line-height: 1; text-transform: uppercase">If it moves, we can race it.</h2>
-</div>
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px">
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">Corporate wellness &amp; CSR runs</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">Real-estate developers &amp; townships</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">Schools &amp; universities</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">NGOs &amp; cause runs</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">Brand activations</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">Hospitals &amp; health awareness</span>
-<span style="padding: 14px 22px; background: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 700">RWAs &amp; communities</span>
-</div>
-</section>
+<style>
+.for .w{padding-block:56px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+@media(max-width:860px){.for .w{grid-template-columns:minmax(0,1fr)}}
+.for .ch{display:flex;flex-wrap:wrap;gap:10px}
+.for .ch span{padding:13px 18px;border-radius:10px;background:var(--bg2);font-weight:700}
+.for .ch span:first-child{background:var(--hv);color:#15171A}
+</style>
+<section class="for"><div class="w">
+<div><p class="ey">Who we build for</p><h2 class="h2" style="font-size:clamp(26px,3vw,38px)">If it moves, we can race it.</h2></div>
+<div class="ch"><span>Race organisers and event agencies</span><span>Corporate wellness and CSR runs</span><span>Real-estate developers and townships</span><span>Schools and universities</span><span>NGOs and cause runs</span><span>Brand activations</span><span>Hospitals and health awareness</span><span>RWAs and communities</span></div>
+</div></section>
 
-<section id="process" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; box-sizing: border-box">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 3px; color: #5C5C62">HOW IT WORKS</p>
-<h2 style="margin: 12px 0 40px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 45px); line-height: 1; text-transform: uppercase">Five laps to race day</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 200px; border-top: 4px solid #0B0B0C; padding-top: 18px"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 30px; line-height: 1">01</p><h3 style="margin: 12px 0 6px; font-size: 19px; font-weight: 800">Brief</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #47474D">Your goals, audience, budget and date.</p></div>
-<div style="flex: 1 1 200px; border-top: 4px solid #0B0B0C; padding-top: 18px"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 30px; line-height: 1">02</p><h3 style="margin: 12px 0 6px; font-size: 19px; font-weight: 800">Plan &amp; permits</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #47474D">Route, categories, approvals and a costed plan.</p></div>
-<div style="flex: 1 1 200px; border-top: 4px solid #0B0B0C; padding-top: 18px"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 30px; line-height: 1">03</p><h3 style="margin: 12px 0 6px; font-size: 19px; font-weight: 800">Build &amp; promote</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #47474D">Branding, registrations and runner outreach.</p></div>
-<div style="flex: 1 1 200px; border-top: 4px solid #E30613; padding-top: 18px"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; color: #C8102E">04</p><h3 style="margin: 12px 0 6px; font-size: 19px; font-weight: 800">Race day</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #47474D">Production, timing, hosting and runner care, all on us.</p></div>
-<div style="flex: 1 1 200px; border-top: 4px solid #0B0B0C; padding-top: 18px"><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 30px; line-height: 1">05</p><h3 style="margin: 12px 0 6px; font-size: 19px; font-weight: 800">Results &amp; report</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #47474D">Results, photos, after-movie and a sponsor report.</p></div>
+<style>
+.proc .w{padding-block:56px 96px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:40px;counter-reset:s}
+.steps div{position:relative;padding:22px 20px;border-radius:16px;background:var(--bg2)}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--asph);color:#fff;font-weight:900;font-stretch:125%;margin-bottom:16px}
+.steps div:nth-child(4){background:var(--hv)}.steps div:nth-child(4)::before{background:#15171A}
+.steps h3{font-size:18px}
+.steps p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.steps div:nth-child(4) p{color:#15171A}
+</style>
+<section class="proc" id="process"><div class="w">
+<p class="ey">How it works</p>
+<h2 class="h2">Five laps to race day</h2>
+<div class="steps">
+<div><h3>Brief</h3><p>Your goals, audience, budget and date.</p></div>
+<div><h3>Plan &amp; permits</h3><p>Route, categories, approvals and a costed plan.</p></div>
+<div><h3>Build &amp; promote</h3><p>Branding, registrations and runner outreach.</p></div>
+<div><h3>Race day</h3><p>Production, timing, crew and runner care, all on us.</p></div>
+<div><h3>Results &amp; report</h3><p>Results, photos, after-movie and a sponsor report.</p></div>
 </div>
-</section>
+</div></section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; box-sizing: border-box">
-<div style="background: #E30613; border-radius: 24px; padding: 40px 44px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; color: #FFFFFF; overflow: hidden">
-<div style="flex: 1 1 480px; min-width: 0; padding-bottom: 40px; align-self: center"><h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 33px; line-height: 1; text-transform: uppercase">We run our own races too</h2>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.55">The same team behind Chase 10K Noida, Green Noida Half Marathon, Chase Delhi Half Marathon, Chase O'Clock Stadium Run, TriChase and HyChase. Led by Abhishek Rathor, a runner, triathlete and ultra runner who now builds sports events for a living.</p>
-<a href="index.html" style="margin-top: 22px; text-decoration: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #0B0B0C; color: #F5F5F3; font-weight: 700">See our races →</a></div>
-<img src="assets/photos/founder-portrait.webp" alt="Abhishek Rathor, founder of Chasers Group" loading="lazy" style="flex: 0 0 auto; width: 230px; height: auto; display: block; margin: 0 auto">
-</div>
-</section>
+<style>
+.fd{background:var(--bg2)}
+.fd .w{padding-block:64px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:700px){.fd .w{grid-template-columns:minmax(0,1fr)}}
+.fd img{width:200px;height:240px;object-fit:cover;border-radius:16px;display:block}
+.fd h2{font-size:clamp(24px,3vw,34px);line-height:1.05}
+.fd p{margin:12px 0 0;max-width:680px;font-size:17px;color:var(--mut)}
+</style>
+<section class="fd"><div class="w">
+<img src="assets/photos/founder-portrait.webp" alt="Abhishek Rathor, founder of Chasers Group">
+<div><p class="ey">Who leads it</p><h2>Run by people who race.</h2>
+<p>Chasers Event Services is led by Abhishek Rathor, a runner, IRONMAN triathlete and ultra runner who headed sports operations across India for Cult.fit before founding Chasers Group.</p></div>
+</div></section>
 
-<section id="enquire" style="background: #0B0B0C; color: #F5F5F3">
-<div style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(39px, 5.2vw, 69px); line-height: 0.95; text-transform: uppercase">Let's build <span class="cg-stripe" style="color: #E30613">your race.</span></h2>
-<p style="margin: 20px 0 28px; max-width: 440px; font-size: 18px; line-height: 1.55; color: #C4C4C9">Tell us about your event. We'll come back within [24 hours] with ideas and a plan.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #C4C4C9"><a href="mailto:groupchasers@gmail.com">groupchasers@gmail.com</a><br><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a><br><a href="https://www.instagram.com/chasersgroup">@chasersgroup</a></p>
-</div>
-<form name="enquiry" id="enquiry" style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-name" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Your name</label><input id="q-name" name="name" required type="text" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-org" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Organisation</label><input id="q-org" name="organisation" type="text" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-email" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Email</label><input id="q-email" name="email" required type="email" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-phone" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Phone</label><input id="q-phone" name="phone" type="tel" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-type" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Event type</label><select id="q-type" name="event_type" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"><option>Half marathon / 10K</option><option>Corporate or CSR run</option><option>Township or community run</option><option>School / university run</option><option>Cause or awareness run</option><option>Something else</option></select></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="q-size" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Expected runners</label><select id="q-size" name="expected_runners" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px"><option>Under 500</option><option>500 – 1,500</option><option>1,500 – 5,000</option><option>5,000+</option></select></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px"><label for="q-msg" style="font-size: 14px; font-weight: 600; color: #C4C4C9">Tell us about your event</label><textarea id="q-msg" name="message" rows="4" style="padding: 14px 16px; border-radius: 12px; border: 1.5px solid #4A4A50; background: #161618; color: #F5F5F3; font: inherit; font-size: 16px; resize: vertical"></textarea></div>
-<button type="submit" style="min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background: #E30613; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer">Send enquiry</button>
+<style>
+.enq{background:linear-gradient(90deg,var(--asph) 70%,rgba(21,23,26,.92)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.05%29%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.05%29%22/%3E%3C/svg%3E") 0 0/40px 40px,var(--asph);color:#fff}
+.enq .w{padding-block:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
+@media(max-width:900px){.enq .w{grid-template-columns:minmax(0,1fr)}}
+.enq h2{font-size:clamp(36px,5vw,64px);line-height:.95}
+.enq h2 span{color:var(--hv)}
+.enq .ct{margin:24px 0 0;font-size:15px;line-height:1.9;color:#C9CCD0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;font-weight:700;color:#C9CCD0}
+input,select,textarea{min-height:52px;padding:0 14px;border-radius:10px;border:1.5px solid #3A3F46;background:var(--asph2);color:#fff;font:inherit;font-size:16px}
+textarea{padding:14px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hv);border-color:var(--hv)}
+.sent{grid-column:1/-1;margin:0;font-size:14px;color:var(--hv2)}
+</style>
+<section class="enq" id="enquire"><div class="w">
+<div><h2>Tell us about <span>your event.</span></h2>
+<p class="ct">We'll come back with ideas, a plan and a cost.<br>Email: groupchasers@gmail.com<br><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a> · <a href="https://www.instagram.com/chasersgroup">@chasersgroup</a></p></div>
+<form id="enquiry">
+<div class="f full"><label for="q-who">I am</label><select id="q-who" name="who"><option>Company / brand / community</option><option>Race organiser / event agency</option><option>Something else</option></select></div>
+<div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" required></div>
+<div class="f"><label for="q-org">Organisation</label><input id="q-org" name="organisation"></div>
+<div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required></div>
+<div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel"></div>
+<div class="f"><label for="q-city">City and date</label><input id="q-city" name="city"></div>
+<div class="f"><label for="q-sport">Event type</label><select id="q-sport" name="sport"><option>Run or walkathon</option><option>Cycling or triathlon</option><option>Corporate sports day</option><option>Tournament or league</option><option>Something else</option></select></div>
+<div class="f"><label for="q-size">Expected participants</label><select id="q-size" name="expected_runners"><option>Under 500</option><option>500 – 1,500</option><option>1,500 – 5,000</option><option>5,000+</option></select></div>
+<div class="f full"><label for="q-msg">What do you need?</label><textarea id="q-msg" name="message" rows="4"></textarea></div>
+<button class="btn b-hv" type="submit">Send enquiry</button>
+<p class="sent" id="sent" hidden></p>
 </form>
 </div>
-<footer style="border-top: 1px solid #2A2A2E">
-<div style="max-width: 1280px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px; color: #A8A8AE">
-<div><img src="assets/cg-lockup.png" alt="Chasers · #ChasersGroup" style="width: 170px; height: auto; display: block"><p style="margin: 6px 0 0">Chase your goal. Inspire your journey.</p></div>
-<p style="margin: 0; align-self: flex-end">© 2026 Chasers Group</p>
-</div>
-</footer>
+<div style="border-top:1px solid #2F3339"><div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px;font-size:14px;color:#9EA3A9"><span>Chasers Event Services · a Chasers Group company</span><span>© 2026 Chasers Group</span></div></div>
 </section>
 
-</div>
-
 <script>
-document.getElementById('enquiry').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target, v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
-  var body = 'Name: ' + v('name') + '\nOrganisation: ' + v('organisation') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') +
-    '\nEvent type: ' + v('event_type') + '\nExpected runners: ' + v('expected_runners') + '\n\n' + v('message');
-  window.location.href = 'mailto:groupchasers@gmail.com?subject=' + encodeURIComponent('Event enquiry from ' + (v('organisation') || v('name'))) + '&body=' + encodeURIComponent(body);
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+const SC={
+ run:{l:'Running & walks',photo:1,t1:'● ROUTE LIVE',t2:'Planned, marked and marshalled by our crew',
+  path:'M70 470 C 150 470 150 360 230 360 S 330 420 380 330 S 300 210 360 150 S 450 120 440 70',
+  pts:[[70,470,'START',18,32],[230,360,'JUNCTION 3',-66,-40],[380,330,'WATER · KM 5',-80,22],[360,150,'MARSHAL POST',-170,-14],[440,70,'FINISH',-134,-14]],extra:''},
+ tri:{l:'Cycling & triathlon',photo:0,dy:40,t1:'● MULTI-SPORT LIVE',t2:'Swim safety, transitions and bike course by our crew',
+  path:'M60 120 C 120 90 170 150 220 120 L 250 210 C 420 200 460 300 400 360 C 330 420 200 380 250 300 L 140 330 C 110 380 160 420 120 470',
+  pts:[[60,120,'SWIM',20,-34],[250,210,'T1',18,22],[400,360,'BIKE',18,22],[140,330,'T2',-60,-40],[120,470,'RUN · FINISH',22,-12]],
+  extra:'<path class="wv" d="M30 150 q20 -12 40 0 t40 0 t40 0 t40 0"/><path class="wv" d="M30 175 q20 -12 40 0 t40 0 t40 0 t40 0"/><circle cx="110" cy="96" r="7" fill="#FFB01F"/><circle cx="190" cy="140" r="7" fill="#FFB01F"/><rect class="fld" x="226" y="188" width="48" height="44" rx="6"/><rect class="fld" x="116" y="308" width="48" height="44" rx="6"/>'},
+ corp:{l:'Corporate sports days',photo:0,t1:'● GAMES ON',t2:'Stations, scoring and prize stage run by our crew',
+  path:'M90 440 L 90 300 L 250 300 L 410 300 L 410 140 L 250 120',
+  pts:[[90,440,'RELAY',20,-12],[90,300,'TUG OF WAR',20,-28],[250,300,'FOOTBALL',-50,40],[410,300,'BADMINTON',-120,-28],[410,140,'FITNESS ZONE',-160,40],[250,120,'PRIZE STAGE',-62,-40]],
+  extra:'<rect class="fld" x="40" y="60" width="420" height="440" rx="10"/><line class="fld" x1="40" y1="280" x2="460" y2="280"/><circle class="fld" cx="250" cy="280" r="50"/><rect class="fld" x="340" y="200" width="100" height="60"/><path class="fld" d="M60 500 L60 360 A 30 30 0 0 1 120 360 L120 500"/>'},
+ tour:{l:'Tournaments & leagues',photo:0,t1:'● LIVE FIXTURES',t2:'Fixtures, courts, officials and live scores by our crew',
+  path:'M60 100 H140 V170 H60 M140 135 H230 V255 M60 220 H140 V290 H60 M140 255 H230 M230 195 H330 V345 M60 340 H140 V410 H60 M140 375 H230 V475 M60 440 H140 V510 H60 M140 475 H230 M230 415 H330 M330 270 H440',
+  pts:[[140,135,'QF',10,-14],[230,195,'SEMI',-20,-14],[330,270,'FINAL',-26,-16],[440,270,'CHAMPIONS',-110,40]],
+  extra:''}
+};
+const keys=Object.keys(SC),st=document.getElementById('stab'),vs=document.getElementById('vsvg'),vi=document.getElementById('vimg'),vis=document.getElementById('vis');
+st.innerHTML=keys.map((k,i)=>'<button role="tab" id="st-'+k+'" aria-selected="'+(i===0)+'">'+esc(SC[k].l)+'</button>').join('');
+let sk=0,sauto=!rm,stimer;
+function scene(i){
+ sk=i;const c=SC[keys[i]];
+ st.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',String(k===i)));
+ vi.style.opacity=c.photo?1:0;vis.classList.toggle('nophoto',!c.photo);
+ document.getElementById('vt1').textContent=c.t1;document.getElementById('vt2').textContent=c.t2;
+ const n=c.pts.length;
+ vs.innerHTML='<g transform="translate(0,'+(c.dy||0)+')">'+c.extra+'<path class="rt2" d="'+c.path+'"/><path class="rt" pathLength="1" d="'+c.path+'"/>'+c.pts.map((p,k)=>{const w=p[2].length*10.5+20;return '<g class="cp" style="animation-delay:'+(0.4+k*(3/n)).toFixed(2)+'s;transform-origin:'+p[0]+'px '+p[1]+'px"><circle class="r" cx="'+p[0]+'" cy="'+p[1]+'" r="14"/><circle class="o" cx="'+p[0]+'" cy="'+p[1]+'" r="11"/><rect x="'+(p[0]+p[3])+'" y="'+(p[1]+p[4]-20)+'" width="'+w+'" height="30" rx="6"/><text x="'+(p[0]+p[3]+10)+'" y="'+(p[1]+p[4])+'">'+esc(p[2])+'</text></g>'}).join('')+'</g>';
+}
+st.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{sauto=false;clearInterval(stimer);scene(i)}));
+scene(0);
+if(sauto)stimer=setInterval(()=>{if(sauto)scene((sk+1)%keys.length)},7000);
+
+const T=['Procam','NEB Sports','One Race','Navy Half Marathon','Khelo India','Cult.fit','Hudle','New Delhi Marathon','Vedanta Delhi Half Marathon','Bengaluru Half Marathon'];
+const tr='<p>ON RACE DAY FOR</p>'+T.map(t=>'<span>'+esc(t)+'</span><em>◆</em>').join('');
+document.getElementById('tick').innerHTML=tr+tr;
+
+const C=[
+ {n:'Event planning & consulting',s:'T-90 DAYS',t:'From idea to a costed race plan.',img:'assets/photos/c10k2-group.jpg',alt:'The Chasers team with runners after a race',i:['Concept and race format','Distances and categories','Budget and timeline','Permissions and approvals','Guidance for first-time organisers']},
+ {n:'Branding & promotion',s:'T-60 DAYS',t:'Your event, seen and sold out.',img:'assets/photos/c10k2-pack.jpg',alt:'Runners passing branded hoardings',i:['Event identity','Venue and route branding, hoardings','Sponsor visibility','Offline and social promotion','Photos, photo search and after-movie','Runner outreach to the Chasers community']},
+ {n:'Route & venue management',s:'T-30 DAYS',t:'Every kilometre and junction covered.',img:'assets/photos/c10k2-course.jpg',alt:'Runners on a branded, barricaded course',i:['Course design and measurement','Route marking','Junction management','Route coordinators and bike marshals','Venue layout and utilities area']},
+ {n:'Runner kit & care',s:'T-14 DAYS',t:'Everything a runner needs and takes home.',img:'assets/photos/c10k2-medals-table.jpg',alt:'Rows of finisher medals laid out',i:['BIBs and T-shirts','Medals and trophies','Goodie bags','Hydration and refreshments','Medical team, ambulance and physio']},
+ {n:'Registration, timing & hosting',s:'T-2 DAYS',t:'From first sign-up to final result.',img:'assets/photos/c10k2-bib-expo-group.jpg',alt:'Runners with their BIBs at the expo',i:['Online registration and payments','BIB expo and kit collection','Chip timing and live results','Certificates','Emcee, DJ and warm-ups','Flag-off and prize ceremony']},
+ {n:'Production',s:'T-1 NIGHT',t:'We build the race village overnight.',img:'assets/photos/hero-start.jpg',alt:'Runners leaving the start arch',i:['Stage and podium','Start and finish gates','LED screens and sound','Pagodas, canopies and gazebos','Barricades and cones','Backdrops']},
+ {n:'Race-day crew',s:'RACE DAY',t:'Trained people at every point.',img:'assets/photos/c10k2-crew.jpg',alt:'The Chasers race-day crew',i:['Supervisors and coordinators','Route and venue volunteers','Stage management team','Security team','Cleaning staff','Kit distributors']}
+];
+const phd=s=>{const p=s.split(' · ');return '<div class="ph"><span><b>'+esc(p[0])+'</b> · '+esc(p[1])+'</span></div>'};
+const trk=document.getElementById('trk'),fill=document.getElementById('fill'),scr=document.getElementById('scr'),inf=document.getElementById('inf');
+trk.insertAdjacentHTML('beforeend',C.map((c,i)=>'<button role="tab" id="tb'+i+'" aria-selected="false"><span class="dot"></span><span class="t">'+esc(c.s)+'</span><span class="n">'+esc(c.n)+'</span></button>').join(''));
+const btns=[...trk.querySelectorAll('button')];
+let cur=0,auto=!rm,timer;
+const setFill=()=>{fill.style.width=(btns[cur].offsetLeft+9)+'px'};
+function show(i,user){
+ cur=i;const c=C[i];
+ btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-selected',k===i)});
+ setFill();
+ if(user)btns[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ scr.innerHTML='<div class="hud t"><span class="o">STAGE '+(i+1)+' / 7</span><span>'+esc(c.s)+'</span></div>'+(c.img?'<img src="'+c.img+'" alt="'+esc(c.alt)+'">':phd(c.ph))+'<div class="hud b"><span>'+esc(c.n)+'</span><span>'+c.i.length+' SERVICES</span></div>';
+ const lbl='See what’s inside ('+c.i.length+')';
+ inf.innerHTML='<span class="k">'+esc(c.s)+'</span><h3>'+esc(c.n)+'</h3><p>'+esc(c.t)+'</p><div class="meter">'+C.map((_,k)=>'<i class="'+(k<=i?'y':'')+'"></i>').join('')+'</div><button class="open" aria-expanded="false" aria-controls="chips">'+lbl+' +</button><div class="chips" id="chips" hidden>'+c.i.map((x,k)=>'<span style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</span>').join('')+'</div>';
+ inf.querySelector('.open').addEventListener('click',e=>{stop();const b=e.currentTarget,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));document.getElementById('chips').hidden=o;b.textContent=o?lbl+' +':'Hide details −'});
+}
+function stop(){auto=false;clearInterval(timer)}
+btns.forEach((b,i)=>b.addEventListener('click',()=>{stop();show(i,true)}));
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){stop();const n=(cur+(e.key==='ArrowRight'?1:6))%7;show(n,true);btns[n].focus()}});
+show(0);
+const io=new IntersectionObserver(es=>{es.forEach(en=>{clearInterval(timer);if(en.isIntersecting&&auto)timer=setInterval(()=>show((cur+1)%7),4500)})},{threshold:.35});
+io.observe(document.getElementById('services'));
+addEventListener('resize',setFill);
+
+const G=[
+ {h:'Junction management',s:'Big-city marathons',e:[['Navy Half Marathon, Delhi','Feb 2025'],['New Delhi Marathon','Feb 2025'],['Vedanta Delhi Half Marathon','Oct 2025']]},
+ {h:'Route management',s:'Across India',e:[['One Race HM, Gurgaon','Feb 2025'],['Golden Pagoda, Arunachal','Feb 2025'],['Dehradun Ultra 50K','Mar 2025'],['Sonipat Half Marathon','Mar 2025'],['Run Bhopal Run','Dec 2025'],['Assam Rifles Run, Guwahati','Dec 2025']]},
+ {h:'Curated end to end',s:'Full event delivery',e:[['New Balance Run Series, Delhi','May–Jul 2025'],['NB Vasant Kunj, Delhi','Mar 2025'],['Vasant Vihar Promo Run','Feb 2025'],['Rise and Run with Delhi Govt','Nov 2025']]},
+ {h:'BIB expo & event support',s:'Runner touchpoints',e:[['Tuffman Half Marathon, Gurgaon','Mar 2025'],['Bengaluru Half Marathon','Sep 2025'],['Jalandhar HM Promo Run','Oct 2025'],['Jabalpur Half Marathon','Nov 2025'],['Pahuwind Half Marathon, Punjab','Nov 2025']]}
+];
+document.getElementById('grp').innerHTML=G.map(g=>'<div><h3>'+esc(g.h)+'</h3><small>'+esc(g.s)+' · '+g.e.length+' events</small><ul>'+g.e.map(x=>'<li>'+esc(x[0])+'<i>'+esc(x[1])+'</i></li>').join('')+'</ul></div>').join('');
+const L=['Procam','Proactive Sports (Edify Sports)','NEB Sports','Running Entertainment Media (One Race)','Saransh Ventures (Navy Half Marathon)','Khelo India','Cult.fit','Hudle'];
+document.getElementById('cl').innerHTML=L.map(x=>'<span>'+esc(x)+'</span>').join('');
+
+
+const who=document.getElementById('q-who');
+for(const a of document.querySelectorAll('[data-who]'))a.addEventListener('click',()=>{who.value=a.dataset.who});
+document.getElementById('enquiry').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+ const body='I am: '+v('who')+'\nName: '+v('name')+'\nOrganisation: '+v('organisation')+'\nEmail: '+v('email')+'\nPhone: '+v('phone')+'\nCity and date: '+v('city')+'\nEvent type: '+v('sport')+'\nExpected participants: '+v('expected_runners')+'\n\n'+v('message');
+ const s=document.getElementById('sent');s.hidden=false;s.textContent='Opening your email app with this enquiry. If nothing opens, email groupchasers@gmail.com or WhatsApp us.';
+ location.href='mailto:groupchasers@gmail.com?subject='+encodeURIComponent('Event enquiry from '+(v('organisation')||v('name')))+'&body='+encodeURIComponent(body);
 });
+}
 </script>
 </body>
 </html>
