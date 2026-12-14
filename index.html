@@ -36,7 +36,11 @@ a{color:inherit}a:hover{opacity:.85}
 .cg-chip:hover{border-color:#E30613}
 .cg-chip[aria-pressed="true"]{background:#E30613;border-color:#E30613;color:#fff}
 
-.cg-hero-bg{background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.5) 38%,#0B0B0C 66%),linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 46%,rgba(11,11,12,.12) 100%),url(assets/photos/hero-start-mono.jpg) center top/100% auto no-repeat,#0B0B0C!important}
+.cg-hero-bg{background:#0B0B0C!important}
+.cg-hero-slides{position:absolute;z-index:-3;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.cg-hero-slides div{position:absolute;inset:0;background:#0B0B0C center top/cover no-repeat;opacity:0;transition:opacity 1s ease}
+.cg-hero-slides div.on{opacity:1}
+.cg-hero-shade{position:absolute;z-index:-3;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.5) 38%,#0B0B0C 66%),linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 46%,rgba(11,11,12,.12) 100%)}
 @keyframes cg-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .cg-in{animation:cg-up .8s cubic-bezier(.2,.7,.2,1) both}
 .cg-in2{animation-delay:.15s}.cg-in3{animation-delay:.3s}.cg-in4{animation-delay:.45s}
@@ -46,7 +50,7 @@ a{color:inherit}a:hover{opacity:.85}
 .cg-cd div{flex:1;text-align:center;background:rgba(5,12,28,.75);border-radius:10px;padding:9px 4px}
 .cg-cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:26px;line-height:1;color:#D4F213}
 .cg-cd span{display:block;margin-top:6px;font-size:10px;letter-spacing:2px;color:#A8A8AE}
-@media (max-width: 860px){.cg-hero-bg{background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.7) 45%,#0B0B0C 70%),url(assets/photos/hero-start-mono.jpg) 30% top/auto 820px no-repeat,#0B0B0C!important}}
+@media (max-width: 860px){.cg-hero-slides{aspect-ratio:auto;height:820px}.cg-hero-slides div{background-position:30% top}.cg-hero-shade{background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.7) 45%,#0B0B0C 70%)}}
 @media (prefers-reduced-motion: reduce){.cg-in{animation:none}#cg-rot-word{transition:none}}
 
 .cg-sticky{display:none}
@@ -129,6 +133,8 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B0B0C; background: #F5F5F3">
 
 <header class="cg-thrill cg-hero-bg" style="background: #0B0B0C; color: #F5F5F3">
+<div class="cg-hero-slides" aria-hidden="true"><div class="on" style="background-image: url(assets/photos/hero-start-mono.jpg)"></div><div data-bg="assets/photos/hero-crowd-mono.jpg"></div><div data-bg="assets/photos/hero-team-mono.jpg"></div><div data-bg="assets/photos/hero-medals-mono.jpg"></div></div>
+<div class="cg-hero-shade" aria-hidden="true"></div>
 <div aria-hidden="true">
 <span class="cg-ghost">CHASE</span>
 <span class="cg-slash" style="width: 560px; right: -120px; top: 210px; opacity: 0.28"></span>
@@ -694,6 +700,14 @@ m.addEventListener('mouseenter',function(){hold=Infinity});m.addEventListener('m
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(m);else seen=true;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 setInterval(function(){if(seen&&!document.hidden&&Date.now()>hold&&!document.querySelector('.cg-lb'))pop();},2000);
+})();
+</script>
+<script>
+(function(){var sl=[].slice.call(document.querySelectorAll('.cg-hero-slides div'));if(sl.length<2)return;
+function load(){sl.forEach(function(d){if(d.dataset.bg){d.style.backgroundImage='url('+d.dataset.bg+')';}})}
+if(document.readyState==='complete')load();else window.addEventListener('load',load);
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var i=0;
+setInterval(function(){if(document.hidden||window.scrollY>window.innerHeight*1.5)return;sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');},2000);
 })();
 </script>
 </body>
