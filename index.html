@@ -72,9 +72,10 @@ a{color:inherit}a:hover{opacity:.85}
  body{padding-bottom:76px}
 }
 .cg-step{transition:transform .2s ease}.cg-step:hover{transform:translateY(-4px)}
-.cg-mosaic{display:flex;gap:12px;height:400px}
-.cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:1 1 0;min-width:0}
-.cg-mosaic figure.wide{flex:2 1 0}
+.cg-mosaic{display:flex;gap:12px;height:400px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.cg-mosaic::-webkit-scrollbar{display:none}
+.cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:0 0 calc((100% - 36px) / 3.6);min-width:0;scroll-snap-align:start}
+.cg-mosaic figure.wide{flex:0 0 calc((100% - 36px) / 1.9)}
 .cg-faces{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .cg-faces figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
 .cg-gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;grid-auto-flow:dense}
@@ -198,7 +199,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </aside>
 </section>
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box">
-<div class="cg-mosaic">
+<div class="cg-mosaic" id="cg-photo-rail">
 <figure class="wide"><img src="assets/photos/c10k2-start-line.jpg" alt="Runners leaving the start line at Chase 10K Noida 2.0" style="width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block"></figure>
 <figure><img src="assets/photos/c10k2-tricolour.jpg" alt="A finisher holding the Indian flag and his Chase 10K medal" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"></figure>
 <figure><img src="assets/photos/c10k2-medal-smile.jpg" alt="A smiling finisher showing her Chase 10K medal" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block"></figure>
@@ -675,23 +676,24 @@ if(Date.now()>to&&bar){bar.remove();return;}
 function t(){var x=Math.max(0,to-Date.now());if(e)e.textContent=Math.floor(x/864e5)+' days '+Math.floor(x%864e5/36e5)+' hrs to go';}t();setInterval(t,30000);})();
 </script>
 <script>
-(function(){var r=document.getElementById('cg-rail');if(!r)return;
-var orig=[].slice.call(r.children),n=orig.length;
+(function(){var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(r,ms,pv,nx){if(!r)return;var orig=[].slice.call(r.children),n=orig.length;if(n<2)return;
 orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('inert','');k.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1});r.appendChild(k);});
-function step(){return r.children[1].offsetLeft-r.children[0].offsetLeft}
-function setW(){return r.children[n].offsetLeft-r.children[0].offsetLeft}
+function pos(c){return c.offsetLeft-r.children[0].offsetLeft}
+function setW(){return pos(r.children[n])}
 function norm(){var w=setW();if(r.scrollLeft>=w-2)r.scrollLeft-=w;}
-function go(d){if(d>0)norm();else if(r.scrollLeft<5)r.scrollLeft+=setW();r.scrollBy({left:d*step(),behavior:'smooth'});}
-var hover=false,hold=0,seen=false,t;
+function go(d){if(d>0)norm();else if(r.scrollLeft<5)r.scrollLeft+=setW();var x=r.scrollLeft,k=[].slice.call(r.children),t=null;
+ if(d>0){for(var i=0;i<k.length;i++){if(pos(k[i])>x+4){t=pos(k[i]);break;}}}else{for(var j=k.length-1;j>=0;j--){if(pos(k[j])<x-4){t=pos(k[j]);break;}}}
+ if(t!==null)r.scrollTo({left:t,behavior:'smooth'});}
+var hover=false,hold=0,seen=false,tm;function wait(){hold=Date.now()+6000}
 r.addEventListener('mouseenter',function(){hover=true});r.addEventListener('mouseleave',function(){hover=false});
-['pointerdown','touchstart','wheel','focusin'].forEach(function(e){r.addEventListener(e,function(){hold=Date.now()+6000},{passive:true})});
-r.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(norm,250)},{passive:true});
-var pv=document.getElementById('cg-rail-prev'),nx=document.getElementById('cg-rail-next');
-if(pv)pv.addEventListener('click',function(){hold=Date.now()+6000;go(-1)});
-if(nx)nx.addEventListener('click',function(){hold=Date.now()+6000;go(1)});
+['pointerdown','touchstart','wheel','focusin'].forEach(function(e){r.addEventListener(e,wait,{passive:true})});
+r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(norm,250)},{passive:true});
+if(pv)pv.addEventListener('click',function(){wait();go(-1)});if(nx)nx.addEventListener('click',function(){wait();go(1)});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(r);else seen=true;
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-setInterval(function(){if(seen&&!hover&&!document.hidden&&Date.now()>hold)go(1);},3200);
+if(!still)setInterval(function(){if(seen&&!hover&&!document.hidden&&Date.now()>hold)go(1);},ms);}
+slide(document.getElementById('cg-photo-rail'),2800);
+slide(document.getElementById('cg-rail'),3200,document.getElementById('cg-rail-prev'),document.getElementById('cg-rail-next'));
 })();
 </script>
 </body>
