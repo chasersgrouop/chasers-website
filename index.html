@@ -29,14 +29,6 @@ a{color:inherit}a:hover{opacity:.85}
 @keyframes cg-streak{from{translate:-60% 0}to{translate:260% 0}}
 .cg-lanes{background-color:#0B0B0C;background-image:radial-gradient(900px 400px at 100% 0%,rgba(255,255,255,.05),transparent 70%),repeating-linear-gradient(0deg,transparent 0 118px,rgba(255,255,255,.045) 118px 120px)}
 .cg-streaks-bg{background-image:radial-gradient(700px 380px at 90% 10%,rgba(255,255,255,.05),transparent 70%),repeating-linear-gradient(-62deg,transparent 0 54px,rgba(255,255,255,.03) 54px 56px)}
-.cg-rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
-.cg-rail::-webkit-scrollbar{display:none}
-.cg-rcard{flex:0 0 calc((100% - 48px) / 3.15);min-width:0;scroll-snap-align:start}
-@media (max-width: 1000px){.cg-rcard{flex-basis:calc((100% - 24px) / 2.15)}}
-@media (max-width: 640px){.cg-rcard{flex-basis:84%}}
-.cg-rail-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
-.cg-rail-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:20px;font-weight:800;cursor:pointer;opacity:.75}
-.cg-rail-nav button:hover{opacity:1}
 @media (prefers-reduced-motion: reduce){.cg-tick{animation:none}.cg-streak{animation:none;opacity:.4}}
 @media (max-width: 700px){.cg-slash{display:none}.cg-ghost{font-size:150px;top:260px}}
 .cg-menu-btn{display:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1.5px solid #4A4A50;background:transparent;color:#F5F5F3;cursor:pointer;padding:0}
@@ -72,10 +64,16 @@ a{color:inherit}a:hover{opacity:.85}
  body{padding-bottom:76px}
 }
 .cg-step{transition:transform .2s ease}.cg-step:hover{transform:translateY(-4px)}
-.cg-mosaic{display:flex;gap:12px;height:400px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.cg-mosaic::-webkit-scrollbar{display:none}
-.cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:0 0 calc((100% - 36px) / 3.6);min-width:0;scroll-snap-align:start}
-.cg-mosaic figure.wide{flex:0 0 calc((100% - 36px) / 1.9)}
+.cg-mosaic{display:flex;gap:12px;height:400px}
+.cg-mosaic figure{margin:0;border-radius:18px;overflow:hidden;flex:1 1 0;min-width:0;position:relative;cursor:zoom-in;transition:box-shadow .9s ease}
+.cg-mosaic figure.wide{flex:2 1 0}
+.cg-mosaic figure img.cg-pop{position:absolute;inset:0;animation:cg-pop .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cg-pop{from{clip-path:circle(0% at 50% 50%);transform:scale(1.18)}to{clip-path:circle(75% at 50% 50%);transform:scale(1)}}
+.cg-mosaic figure.hit{box-shadow:0 0 0 3px #D4F213;transition:none}
+.cg-lb{position:fixed;inset:0;z-index:200;background:rgba(5,5,6,.92);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;box-sizing:border-box;animation:cg-lbin .25s ease}
+.cg-lb img{max-width:100%;max-height:100%;border-radius:14px;animation:cg-lbpop .35s cubic-bezier(.2,.8,.2,1)}
+.cg-lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid #F5F5F3;background:transparent;color:#F5F5F3;font-size:22px;cursor:pointer}
+@keyframes cg-lbin{from{opacity:0}}@keyframes cg-lbpop{from{transform:scale(.85);opacity:0}}
 .cg-faces{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .cg-faces figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
 .cg-gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;grid-auto-flow:dense}
@@ -83,8 +81,9 @@ a{color:inherit}a:hover{opacity:.85}
 .cg-gallery figure.big{grid-column:span 2;grid-row:span 2}
 .cg-gallery figure.tall{grid-row:span 2}
 @media (max-width: 860px){
- .cg-mosaic{height:320px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
- .cg-mosaic figure,.cg-mosaic figure.wide{flex:0 0 72%;scroll-snap-align:start}
+ .cg-mosaic{height:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:190px 220px}
+ .cg-mosaic figure.wide{grid-column:span 2}
+ .cg-mosaic figure:nth-child(n+4){display:none}
  .cg-faces{grid-template-columns:repeat(3,1fr)}
  .cg-gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
  .cg-gallery figure.big{grid-column:span 2;grid-row:span 2}
@@ -199,7 +198,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </aside>
 </section>
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box">
-<div class="cg-mosaic" id="cg-photo-rail">
+<div class="cg-mosaic" id="cg-pops">
 <figure class="wide"><img src="assets/photos/c10k2-start-line.jpg" alt="Runners leaving the start line at Chase 10K Noida 2.0" style="width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block"></figure>
 <figure><img src="assets/photos/c10k2-tricolour.jpg" alt="A finisher holding the Indian flag and his Chase 10K medal" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"></figure>
 <figure><img src="assets/photos/c10k2-medal-smile.jpg" alt="A smiling finisher showing her Chase 10K medal" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block"></figure>
@@ -249,9 +248,9 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 <section id="races" style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 72px; box-sizing: border-box">
 <h2 style="margin: 0 0 12px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(33px, 4.5vw, 60px); line-height: 1; text-transform: uppercase">Pick your <span class="cg-stripe" style="">chase.</span></h2>
 <p style="margin: 0 0 40px; max-width: 640px; font-size: 18px; line-height: 1.55; color: #47474D">From a 2K with the family to a half marathon PB. Three races on the road already, three more coming in 2027: a stadium run, a triathlon and a hybrid race.</p>
-<div class="cg-rail" id="cg-rail" role="region" aria-label="Our races, sliding" tabindex="0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
 
-<article class="cg-rcard" style="background: #0B1730; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #132447">
+<article style="flex: 1 1 340px; min-width: 0; background: #0B1730; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #132447">
 <div style="aspect-ratio: 16 / 9; background: #0B1730"><img src="assets/poster-green-noida-wide.jpg" alt="Green Noida Half Marathon 2nd edition poster" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; border-top: 4px solid #D4F213">
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #D4F213; color: #0B1730; font-size: 12px; font-weight: 800">Edition 2 · 40% off now</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid #D4F213; color: #D4F213; font-size: 12px; font-weight: 800">21K · 10.5K · 5K · 2K</span></div>
@@ -262,7 +261,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 
-<article class="cg-rcard" style="background: #0A1640; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #12235E">
+<article style="flex: 1 1 340px; min-width: 0; background: #0A1640; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #12235E">
 <div style="aspect-ratio: 16 / 9; background: #0A1640"><img src="assets/poster-chase-delhi.jpg" alt="Chase Delhi Half Marathon poster" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; border-top: 4px solid #FF8A00">
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FF8A00; color: #0A1640; font-size: 12px; font-weight: 800">Debut edition · 40% off now</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid #FF8A00; color: #FF8A00; font-size: 12px; font-weight: 800">21K · 10K · 5K · 3K</span></div>
@@ -273,7 +272,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 
-<article class="cg-rcard" style="background: #140504; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #22090A">
+<article style="flex: 1 1 340px; min-width: 0; background: #140504; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #22090A">
 <div style="aspect-ratio: 3 / 2; background: radial-gradient(circle at 50% 40%, #22090A 0%, #140504 75%); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box"><img src="assets/logo-stadium-run.png" alt="" style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block"></div>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; border-top: 4px solid #FFC23D">
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC23D; color: #140504; font-size: 12px; font-weight: 800">Coming · July 2027</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid #FFC23D; color: #FFC23D; font-size: 12px; font-weight: 800">Gurugram</span></div>
@@ -284,7 +283,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 
-<article class="cg-rcard" style="background: #060708; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #111417">
+<article style="flex: 1 1 340px; min-width: 0; background: #060708; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #111417">
 <div style="aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 40%, #111417 0%, #060708 75%); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box"><img src="assets/logo-chase-10k-clean.png" alt="" style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block"></div>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; border-top: 4px solid #19C6F5">
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 5px 12px; border-radius: 999px; background: #19C6F5; color: #060708; font-size: 12px; font-weight: 800">2 editions done</span><span style="padding: 5px 12px; border-radius: 999px; border: 1px solid #19C6F5; color: #19C6F5; font-size: 12px; font-weight: 800">10K · 5K · 2K</span></div>
@@ -296,7 +295,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 
-<article class="cg-rcard" style="background: #03202B; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #073A4C">
+<article style="flex: 1 1 340px; min-width: 0; background: #03202B; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #073A4C">
 <div style="aspect-ratio: 3 / 2; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #073A4C 0%, #03202B 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
 <span aria-hidden="true" style="position: absolute; width: 140%; height: 34px; top: 26%; left: -20%; transform: rotate(-12deg); background: linear-gradient(90deg, transparent, #22D3EE); opacity: 0.25"></span>
 <span style="display: inline-flex; align-items: flex-end; font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: 76px; line-height: 0.82; letter-spacing: -0.01em; color: #FFFFFF; transform: skewX(-9deg); white-space: nowrap"><span style="color: #22D3EE">TRI</span>CH<svg viewBox="0 0 20 24" aria-hidden="true" style="width: 0.66em; height: 0.74em; margin: 0 0.02em 0.02em; overflow: visible"><path d="M1.5 24 L10 3 L18.5 24" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linejoin="miter"></path></svg>SE</span>
@@ -310,7 +309,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 
-<article class="cg-rcard" style="background: #0E0E10; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #221615">
+<article style="flex: 1 1 340px; min-width: 0; background: #0E0E10; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #221615">
 <div style="aspect-ratio: 3 / 2; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #221615 0%, #0E0E10 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
 <span aria-hidden="true" style="position: absolute; width: 140%; height: 34px; top: 26%; left: -20%; transform: rotate(-12deg); background: linear-gradient(90deg, transparent, #FF3D2E); opacity: 0.25"></span>
 <span style="display: inline-flex; align-items: flex-end; font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: 76px; line-height: 0.82; letter-spacing: -0.01em; color: #FFFFFF; transform: skewX(-9deg); white-space: nowrap"><span style="color: #FF3D2E">HY</span>CH<svg viewBox="0 0 20 24" aria-hidden="true" style="width: 0.66em; height: 0.74em; margin: 0 0.02em 0.02em; overflow: visible"><path d="M1.5 24 L10 3 L18.5 24" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linejoin="miter"></path></svg>SE</span>
@@ -324,7 +323,6 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </div>
 </article>
 </div>
-<div class="cg-rail-nav"><button type="button" id="cg-rail-prev" aria-label="Previous race">←</button><button type="button" id="cg-rail-next" aria-label="Next race">→</button></div>
 </section>
 
 <section id="calendar" class="cg-lanes" style="color: #F5F5F3">
@@ -676,24 +674,26 @@ if(Date.now()>to&&bar){bar.remove();return;}
 function t(){var x=Math.max(0,to-Date.now());if(e)e.textContent=Math.floor(x/864e5)+' days '+Math.floor(x%864e5/36e5)+' hrs to go';}t();setInterval(t,30000);})();
 </script>
 <script>
-(function(){var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function slide(r,ms,pv,nx){if(!r)return;var orig=[].slice.call(r.children),n=orig.length;if(n<2)return;
-orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('inert','');k.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1});r.appendChild(k);});
-function pos(c){return c.offsetLeft-r.children[0].offsetLeft}
-function setW(){return pos(r.children[n])}
-function norm(){var w=setW();if(r.scrollLeft>=w-2)r.scrollLeft-=w;}
-function go(d){if(d>0)norm();else if(r.scrollLeft<5)r.scrollLeft+=setW();var x=r.scrollLeft,k=[].slice.call(r.children),t=null;
- if(d>0){for(var i=0;i<k.length;i++){if(pos(k[i])>x+4){t=pos(k[i]);break;}}}else{for(var j=k.length-1;j>=0;j--){if(pos(k[j])<x-4){t=pos(k[j]);break;}}}
- if(t!==null)r.scrollTo({left:t,behavior:'smooth'});}
-var hover=false,hold=0,seen=false,tm;function wait(){hold=Date.now()+6000}
-r.addEventListener('mouseenter',function(){hover=true});r.addEventListener('mouseleave',function(){hover=false});
-['pointerdown','touchstart','wheel','focusin'].forEach(function(e){r.addEventListener(e,wait,{passive:true})});
-r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(norm,250)},{passive:true});
-if(pv)pv.addEventListener('click',function(){wait();go(-1)});if(nx)nx.addEventListener('click',function(){wait();go(1)});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(r);else seen=true;
-if(!still)setInterval(function(){if(seen&&!hover&&!document.hidden&&Date.now()>hold)go(1);},ms);}
-slide(document.getElementById('cg-photo-rail'),2000);
-slide(document.getElementById('cg-rail'),2000,document.getElementById('cg-rail-prev'),document.getElementById('cg-rail-next'));
+(function(){var m=document.getElementById('cg-pops');if(!m)return;var figs=[].slice.call(m.querySelectorAll('figure'));
+var P='assets/photos/c10k2-',wide=['start-line','group','team-stage','bib-expo-group'].map(function(x){return P+x+'.jpg'}),
+tall=['tricolour','medal-smile','medal-bite','arm-up','medal-girl','finisher','young-finisher','stride','father-son','mother-child','veteran','friends','medal','pack'].map(function(x){return P+x+'.jpg'});
+function shown(){return figs.map(function(f){var i=f.querySelectorAll('img');return i[i.length-1].getAttribute('src')})}
+function pick(pool){var on=shown(),c=pool.filter(function(x){return on.indexOf(x)<0});return c[Math.floor(Math.random()*c.length)]}
+var last=-1,seen=false,hold=0;
+function pop(){var vis=figs.filter(function(f){return f.offsetParent});if(!vis.length)return;var k;do{k=Math.floor(Math.random()*vis.length)}while(vis.length>1&&k===last);last=k;
+ var f=vis[k],src=pick(f.classList.contains('wide')?wide:tall);if(!src)return;var pre=new Image();pre.onload=function(){
+ var old=f.querySelectorAll('img'),n=old[old.length-1].cloneNode();n.src=src;n.alt='A Chaser at Chase 10K Noida 2.0';n.className='cg-pop';n.style.objectPosition='center 35%';
+ f.appendChild(n);f.classList.add('hit');setTimeout(function(){f.classList.remove('hit')},120);
+ n.addEventListener('animationend',function(){[].slice.call(f.querySelectorAll('img')).forEach(function(x){if(x!==n)x.remove()});n.classList.remove('cg-pop')});};pre.src=src;}
+figs.forEach(function(f){f.addEventListener('click',function(){var i=f.querySelectorAll('img');i=i[i.length-1];hold=Date.now()+8000;
+ var lb=document.createElement('div');lb.className='cg-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Race photo');
+ var im=document.createElement('img');im.src=i.src;im.alt=i.alt;var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.textContent='✕';
+ lb.appendChild(im);lb.appendChild(x);function close(){lb.remove();document.removeEventListener('keydown',esc)}function esc(e){if(e.key==='Escape')close()}
+ lb.addEventListener('click',close);document.addEventListener('keydown',esc);document.body.appendChild(lb);x.focus();});});
+m.addEventListener('mouseenter',function(){hold=Infinity});m.addEventListener('mouseleave',function(){hold=0});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(m);else seen=true;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+setInterval(function(){if(seen&&!document.hidden&&Date.now()>hold&&!document.querySelector('.cg-lb'))pop();},2000);
 })();
 </script>
 </body>
