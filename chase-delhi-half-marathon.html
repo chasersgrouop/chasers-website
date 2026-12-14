@@ -99,13 +99,13 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 <h3 style="margin: 6px 0 0; font-size: 20px; font-weight: 800">10K · timed</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3BEE0">Big enough to test you, short enough to enjoy brunch after.</p>
 <p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3BEE0">Timed</p>
-<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #2A3F8A"><p style="margin: 0; font-size: 15px; font-weight: 700">Fee · [₹ AMOUNT]</p></div>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #2A3F8A"><a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" style="font-size: 15px; font-weight: 800; color: #FF8A00; padding: 6px 0; display: inline-block">See fee &amp; register →</a></div>
 </article><article style="flex: 1 1 250px; min-width: 0; background: #12235E; border: 1px solid #2A3F8A; border-radius: 20px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #FF8A00">
 <p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; font-size: 64px">5<span style="font-size: 28px">KM</span></p>
 <h3 style="margin: 6px 0 0; font-size: 20px; font-weight: 800">5K · timed</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B3BEE0">A fast first race, or a fun one with friends. Medal guaranteed.</p>
 <p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3BEE0">Timed</p>
-<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #2A3F8A"><p style="margin: 0; font-size: 15px; font-weight: 700">Fee · [₹ AMOUNT]</p></div>
+<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid #2A3F8A"><a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" style="font-size: 15px; font-weight: 800; color: #FF8A00; padding: 6px 0; display: inline-block">See fee &amp; register →</a></div>
 </article><article style="flex: 1 1 250px; min-width: 0; background: #12235E; border: 1px solid #2A3F8A; border-radius: 20px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid #FFD400">
 <p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; font-size: 64px">3<span style="font-size: 28px">KM</span></p>
 <h3 style="margin: 6px 0 0; font-size: 20px; font-weight: 800">3K fun walk/run</h3>
@@ -237,5 +237,10 @@ var v={d:Math.floor(t/864e5),h:Math.floor(t%864e5/36e5),m:Math.floor(t%36e5/6e4)
 ['d','h','m','s'].forEach(function(k){var e=cd.querySelector('.cg-cd-'+k);if(e)e.textContent=k==='d'?v[k]:('0'+v[k]).slice(-2);});}
 tick();setInterval(tick,1000);})();
 </script>
+<style id="cg-top-css">.cg-top{position:fixed;right:20px;bottom:var(--cg-top-b,20px);z-index:15;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(11,11,12,.9);color:#F5F5F3;font:800 22px/1 'League Spartan',sans-serif;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+@media (max-width: 860px){.cg-top{display:flex}.cg-top.show{opacity:1;transform:none;pointer-events:auto}}</style>
+<button class="cg-top" type="button" aria-label="Back to top">↑</button>
+<script>(function(){var b=document.querySelector('.cg-top');if(!b)return;function t(){b.classList.toggle('show',window.scrollY>window.innerHeight*0.8)}
+window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});})();</script>
 </body>
 </html>
