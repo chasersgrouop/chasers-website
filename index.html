@@ -692,8 +692,8 @@ r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(norm,250)}
 if(pv)pv.addEventListener('click',function(){wait();go(-1)});if(nx)nx.addEventListener('click',function(){wait();go(1)});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(r);else seen=true;
 if(!still)setInterval(function(){if(seen&&!hover&&!document.hidden&&Date.now()>hold)go(1);},ms);}
-slide(document.getElementById('cg-photo-rail'),1000);
-slide(document.getElementById('cg-rail'),1000,document.getElementById('cg-rail-prev'),document.getElementById('cg-rail-next'));
+slide(document.getElementById('cg-photo-rail'),2000);
+slide(document.getElementById('cg-rail'),2000,document.getElementById('cg-rail-prev'),document.getElementById('cg-rail-next'));
 })();
 </script>
 </body>
