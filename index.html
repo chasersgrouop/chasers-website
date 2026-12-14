@@ -53,20 +53,37 @@ a{color:inherit}a:hover{opacity:.85}
 @media (max-width: 860px){.cg-hero-slides{aspect-ratio:auto;height:820px}.cg-hero-slides div{background-position:30% top}.cg-hero-shade{background:linear-gradient(180deg,rgba(11,11,12,.45) 0%,rgba(11,11,12,.7) 45%,#0B0B0C 70%)}}
 @media (prefers-reduced-motion: reduce){.cg-in{animation:none}#cg-rot-word{transition:none}}
 
-.cg-sticky{display:none}
+.cg-sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:20;width:min(1240px,calc(100% - 24px));display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(11,11,12,.94);border:1px solid #2A2A2E;box-shadow:0 12px 34px rgba(0,0,0,.5);box-sizing:border-box}
+.cg-sb{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--c);text-decoration:none;color:#fff}
+.cg-sb:hover{opacity:1;filter:brightness(1.1)}
+.cg-sb img{height:36px;width:auto;max-width:84px;object-fit:contain;flex:0 0 auto;display:block}
+.cg-sb .t{flex:1 1 auto;min-width:0}
+.cg-sb b{display:block;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-sb small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-sb .cd{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.cg-sb em{flex:0 0 auto;font-style:normal;padding:11px 16px;border-radius:10px;background:var(--c);color:var(--ink);font-weight:800;font-size:14px;white-space:nowrap}
+.cg-sb .ph{display:none}
+body{padding-bottom:92px}
+.cg-sticky{transition:transform .35s ease,opacity .35s ease}
+.cg-wa{transition:bottom .35s ease}
+@media (min-width: 861px){body:not(.cg-bar-on) .cg-sticky{opacity:0;transform:translate(-50%,130%);pointer-events:none}.cg-bar-on .cg-wa{bottom:96px!important}}
+@media (max-width: 1080px){.cg-sb img,.cg-sb .vn{display:none}}
+@media (max-width: 860px){
+ .cg-sticky{bottom:8px;width:calc(100% - 16px);padding:6px;gap:6px;border-radius:16px}
+ .cg-sb{display:block;padding:8px 10px;border-left-width:3px}
+ .cg-sb .cd,.cg-sb .dk{display:none}.cg-sb .ph{display:inline}
+ .cg-sb b{font-size:14px}.cg-sb small{font-size:11.5px}
+ .cg-sb em{display:block;margin-top:3px;padding:0;background:none;color:var(--c);font-size:13px}
+ body{padding-bottom:96px}
+}
 .cg-evt-m{display:none}
 .cg-evt-bar{display:none}
 .cg-evt:hover{background:#FFC23D!important;color:#0B0B0C!important;opacity:1}
 @media (max-width: 860px){.cg-evt-m{display:block}.cg-evt-bar{display:inline}}
 @media (max-width: 700px){.cg-ann{font-size:13px!important;gap:2px 14px!important;padding:6px 14px!important}}
 @media (max-width: 860px){
- .cg-sticky{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(11,23,48,.96);border:1px solid #2A3D66;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;color:#fff}
- .cg-sticky small{display:block;font-size:11px;color:#A9B6CF;font-weight:600}
- .cg-sticky strong{display:block;font-size:14px}
- .cg-sticky em{font-style:normal;flex:0 0 auto;padding:12px 14px;border-radius:12px;background:#D4F213;color:#0B1730;font-weight:800;font-size:14px}
- .cg-wa{bottom:84px!important}
- :root{--cg-top-b:152px}
- body{padding-bottom:76px}
+ .cg-wa{bottom:100px!important}
+ :root{--cg-top-b:168px}
 }
 .cg-step{transition:transform .2s ease}.cg-step:hover{transform:translateY(-4px)}
 .cg-mosaic{display:flex;gap:12px;height:400px}
@@ -106,7 +123,7 @@ a{color:inherit}a:hover{opacity:.85}
  .cg-myres{display:none!important}
 }
 @media (max-width: 700px){
- .cg-wa{right:16px!important;bottom:84px!important;width:56px;padding:0!important;justify-content:center}
+ .cg-wa{right:16px!important;bottom:100px!important;width:56px;padding:0!important;justify-content:center}
  .cg-wa span{display:none}
  .cg-hero-pad{padding-top:28px!important}
  .cg-ann-mid{display:none}
@@ -633,7 +650,7 @@ a[style*="border-radius: 999px"]{font-family:'League Spartan',sans-serif!importa
 </footer>
 </section>
 
-<a class="cg-sticky" href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" aria-label="Register for Green Noida Half Marathon, 40% off"><span><small>Green Noida HM · Sun 31 Jan</small><strong class="cg-mini-sticky">Next flag-off</strong></span><em>Register · 40% off</em></a>
+<div class="cg-sticky" role="region" aria-label="Register for our next races"><a class="cg-sb" data-to="2027-01-31T05:30:00+05:30" href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" style="--c:#D4F213;--ink:#0B1730;--bg:#0B1730;--mut:#A9B6CF" aria-label="Register for Green Noida Half Marathon, Sun 31 Jan 2027, 40% off"><img src="assets/logo-green-noida.png" alt=""><span class="t"><b>Green Noida HM<span class="dk"> · Sun 31 Jan</span></b><small><span class="dk"><span class="vn">NPX Tower, Noida · </span>40% off, from ₹480</span><span class="ph">Sun 31 Jan · <span class="days"></span></span></small></span><span class="cd"></span><em>Register<span class="ph"> · 40% off</span><span class="dk"></span></em></a><a class="cg-sb" data-to="2027-03-14T05:30:00+05:30" href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" style="--c:#FF8A00;--ink:#0A1640;--bg:#0A1640;--mut:#B3BEE0" aria-label="Register for Chase Delhi Half Marathon, Sun 14 Mar 2027, up to 40% off"><img src="assets/logo-chase-delhi.png" alt=""><span class="t"><b>Chase Delhi HM<span class="dk"> · Sun 14 Mar</span></b><small><span class="dk"><span class="vn">Dwarka, Delhi · </span>up to 40% off, from ₹560</span><span class="ph">Sun 14 Mar · <span class="days"></span></span></small></span><span class="cd"></span><em>Register<span class="ph"> · up to 40%</span><span class="dk"></span></em></a></div>
 <a class="cg-wa" href="https://wa.me/message/7CLF2CGXNVAXG1" aria-label="Chat with Chasers Group on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 10; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 999px; background: #0B0B0C; color: #FFFFFF; border: 2px solid rgba(255,255,255,.35); font-weight: 700; font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.25)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><span>WhatsApp us</span></a>
 
 </div>
@@ -676,9 +693,15 @@ e.textContent=Math.floor(t/864e5)+'d '+p(Math.floor(t%864e5/36e5))+'h '+p(Math.f
 tick();setInterval(tick,1000);})();
 </script>
 <script>
-(function(){var e=document.querySelector('.cg-mini-sticky'),to=new Date('2027-01-31T05:30:00+05:30').getTime(),bar=document.querySelector('.cg-sticky');
-if(Date.now()>to&&bar){bar.remove();return;}
-function t(){var x=Math.max(0,to-Date.now());if(e)e.textContent=Math.floor(x/864e5)+' days '+Math.floor(x%864e5/36e5)+' hrs to go';}t();setInterval(t,30000);})();
+(function(){var bar=document.querySelector('.cg-sticky');if(!bar)return;
+[].slice.call(bar.querySelectorAll('.cg-sb')).forEach(function(a){if(Date.now()>new Date(a.dataset.to).getTime())a.remove();});
+if(!bar.querySelector('.cg-sb')){bar.remove();document.body.style.paddingBottom='0';return;}
+function p(n){return('0'+n).slice(-2)}
+function t(){bar.querySelectorAll('.cg-sb').forEach(function(a){var x=Math.max(0,new Date(a.dataset.to).getTime()-Date.now()),d=Math.floor(x/864e5);
+ a.querySelector('.cd').textContent=d+'d '+p(Math.floor(x%864e5/36e5))+'h '+p(Math.floor(x%36e5/6e4))+'m '+p(Math.floor(x%6e4/1e3))+'s';
+ a.querySelector('.days').textContent=d+' days';});}
+t();setInterval(t,1000);
+function v(){document.body.classList.toggle('cg-bar-on',window.scrollY>420)}window.addEventListener('scroll',v,{passive:true});v();})();
 </script>
 <script>
 (function(){var m=document.getElementById('cg-pops');if(!m)return;var figs=[].slice.call(m.querySelectorAll('figure'));
