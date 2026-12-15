@@ -16,4 +16,5 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
 - Photos go in `assets/photos/`, resized (1,600 px at most) with EXIF data stripped.
 - Never publish Kwikpic links that contain `adminToken`. Use the public link only (`groupCode=` without an admin token).
 - Registration: Green Noida HM → `registrations.indiarunning.com/greennoidahalfmarathon20-52434`; Chase Delhi HM → `registrations.indiarunning.com/chasedelhihalfmarathon2027-20236`.
+- Logo: always use the complete Chasers lockup (mark, CHASERS, #CHASERSGROUP), `assets/cg-lockup.png` on dark backgrounds. Never rebuild the logo from the mark plus typed text in images, banners or emails (Abhishek, 15 Dec 2026).
 - After editing, check the homepage on a 1366×650 laptop screen and on a phone: the Green Noida Register button must be visible without scrolling.

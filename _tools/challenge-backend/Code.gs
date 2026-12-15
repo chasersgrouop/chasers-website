@@ -164,7 +164,7 @@ function buildEmail_(r, kind) {
   const tee = String(r['T-shirt'] || '').replace(/^'/, '');
 
   const btn = (href, text, bg, fg) => `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:15px 28px;border-radius:999px">${text}</a>`;
-  const stat = (big, small) => `<td width="33%" style="padding:6px;vertical-align:top"><div style="background:#ffffff;border-radius:14px;padding:16px 10px;text-align:center"><div style="font-size:26px;font-weight:900;color:#0B0B0C;line-height:1">${big}</div><div style="font-size:12px;color:#5C5C62;margin-top:6px;line-height:1.3">${small}</div></div></td>`;
+  const stat = (big, small) => `<td width="33%" style="padding:6px;vertical-align:top"><div style="background:#ffffff;border-radius:14px;padding:16px 10px;text-align:center"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:26px;color:#0B0B0C;line-height:1">${big}</div><div style="font-size:12px;color:#5C5C62;margin-top:6px;line-height:1.3">${small}</div></div></td>`;
   const step = (n, t, d) => `<tr><td width="40" style="vertical-align:top;padding:0 0 14px"><div style="width:30px;height:30px;border-radius:50%;background:#E30613;color:#fff;font-weight:900;font-size:15px;line-height:30px;text-align:center">${n}</div></td><td style="vertical-align:top;padding:4px 0 14px;font-size:15px;line-height:1.5;color:#2A2A2E"><b>${t}</b><br>${d}</td></tr>`;
 
   let stats, plan, gnLine, cdLine;
@@ -181,7 +181,7 @@ function buildEmail_(r, kind) {
     cdLine = n === 30 ? 'Sun 14 Mar · keep the habit going to a big race morning.' : 'Sun 14 Mar · day 73 of your challenge: it counts.';
   }
 
-  const race = (img, name, line, meta, href, color) => `<tr><td style="padding:0 0 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0B0B0C;border-radius:18px;overflow:hidden"><tr><td><a href="${href}"><img src="${img}" width="536" alt="${name} poster" style="display:block;width:100%;height:auto;border:0"></a></td></tr><tr><td style="padding:18px 20px 22px;color:#F5F5F3"><div style="font-size:20px;font-weight:900;text-transform:uppercase">${name}</div><div style="font-size:14px;color:${color};font-weight:800;margin:6px 0">${line}</div><div style="font-size:14px;color:#C4C4C9;margin-bottom:16px">${meta}</div>${btn(href, 'Register now', color, '#0B0B0C')}</td></tr></table></td></tr>`;
+  const race = (img, name, line, meta, href, color) => `<tr><td style="padding:0 0 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0B0B0C;border-radius:18px;overflow:hidden"><tr><td><a href="${href}"><img src="${img}" width="536" alt="${name} poster" style="display:block;width:100%;height:auto;border:0"></a></td></tr><tr><td style="padding:18px 20px 22px;color:#F5F5F3"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:21px;line-height:1.1;text-transform:uppercase">${name}</div><div style="font-size:14px;color:${color};font-weight:800;margin:6px 0">${line}</div><div style="font-size:14px;color:#C4C4C9;margin-bottom:16px">${meta}</div>${btn(href, 'Register now', color, '#0B0B0C')}</td></tr></table></td></tr>`;
 
   const shareText = encodeURIComponent("I've joined the Chasers Challenge 2027: a free, virtual running challenge from 1 January. Join me: " + SITE + '/challenges.html');
 
@@ -191,19 +191,20 @@ function buildEmail_(r, kind) {
 <a href="${WHATSAPP}" style="color:#25D366;font-weight:800">Chat with Team Chasers</a> · or just reply to this email.<br><br>
 <a href="${INSTAGRAM}" style="color:#F5F5F3">Instagram @chasersgroup</a> · <a href="${SITE}" style="color:#F5F5F3">chasersgroup.com</a><br>
 Chasers Challenge 2027 is free and virtual. You got this email because you signed up at chasersgroup.com.</td></tr>`;
-  const wrap = (inner, noHead) => `<!doctype html><html><body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#0B0B0C">${noHead ? '' : head}${inner}${foot}</table></td></tr></table></body></html>`;
+  const wrap = (inner, noHead) => `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800;900&display=swap" rel="stylesheet"></head><body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#0B0B0C">${noHead ? '' : head}${inner}${foot}</table></td></tr></table></body></html>`;
 
   if (kind === 'again') {
     return {
       subject: 'Your Chasers Challenge board link',
-      html: wrap(`<tr><td style="padding:32px 28px"><div style="font-size:26px;font-weight:900;text-transform:uppercase">Here's your board, ${first}.</div><p style="font-size:16px;line-height:1.55;color:#2A2A2E">You're signed up for <b>${esc_(ch)}</b>. Tap the button to open your board, then keep this email: the button is your private link.</p><p style="margin:24px 0">${btn(link, 'Open my board', '#E30613', '#ffffff')}</p><p style="font-size:15px;color:#2A2A2E">${when === 'Your board is live.' ? 'Keep chasing.' : when + ' Keep chasing.'}</p></td></tr>`)
+      html: wrap(`<tr><td style="padding:32px 28px"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:28px;line-height:1.05;text-transform:uppercase">Here's your board,<br>${first}.</div><div style="width:120px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 4px"></div><p style="font-size:16px;line-height:1.55;color:#2A2A2E">You're signed up for <b>${esc_(ch)}</b>. Tap the button to open your board, then keep this email: the button is your private link.</p><p style="margin:24px 0">${btn(link, 'Open my board', '#E30613', '#ffffff')}</p><p style="font-size:15px;color:#2A2A2E">${when === 'Your board is live.' ? 'Keep chasing.' : when + ' Keep chasing.'}</p></td></tr>`)
     };
   }
 
   const inner = `
 <tr><td style="padding:0"><img src="${IMG}banner-${c.type === 'weekly' ? 'w50' : c.n === 80 ? 'd80' : 'd30'}.jpg" width="600" alt="Chasers Challenge 2027: you're in. Show up. Keep chasing. ${esc_(ch)}." style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="background:#0B0B0C;padding:28px 28px 32px;color:#F5F5F3">
-<div style="font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin:0 0 12px">You're in, ${first}.</div>
+<div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:36px;line-height:1.02;text-transform:uppercase;margin:0">You're in,<br>${first}.</div>
+<div style="width:140px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 16px"></div>
 <div style="font-size:17px;line-height:1.5;color:#D8D8DC">Day 1 is <b style="color:#fff">Friday 1 January</b>. ${when} Run it anywhere: your street, a park or a treadmill.</div>
 <div style="margin-top:24px">${btn(link, 'Open my board', '#E30613', '#ffffff')}</div>
 <div style="font-size:13px;color:#A8A8AE;margin-top:12px">This button is your private link. Keep this email, or bookmark your board.</div>
@@ -213,14 +214,14 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
 <p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:12px 6px 0">${plan}</p>
 ${c.type === 'weekly' ? `<p style="font-size:15px;line-height:1.55;margin:10px 6px 0;background:#ffffff;border-radius:12px;padding:12px 14px"><b>Your Chasers T-shirt${tee ? ' (size ' + esc_(tee) + ')' : ''}</b> comes with 50K Weeks. We'll share the details soon.</p>` : ''}
 </td></tr>
-<tr><td style="padding:22px 28px 6px"><div style="font-size:22px;font-weight:900;text-transform:uppercase;margin-bottom:14px">How it works</div>
+<tr><td style="padding:22px 28px 6px"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:24px;text-transform:uppercase;margin-bottom:14px">How it works</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${step(1, 'Run and record on Strava', 'Use Strava, or any watch or app that syncs to it. Keep your activities visible to everyone.')}
 ${step(2, 'Tick it off on your board', c.type === 'weekly' ? 'Enter your km for each run, by 11:59 PM the next day.' : 'Tick each day you run, by 11:59 PM the next day.')}
 ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks your Strava and approves finishers.')}
 </table></td></tr>
 <tr><td style="padding:14px 28px 10px"><div style="background:#ffffff;border-radius:18px;padding:22px">
-<div style="font-size:20px;font-weight:900;text-transform:uppercase;margin-bottom:6px">Before 1 January</div>
+<div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:22px;text-transform:uppercase;margin-bottom:6px">Before 1 January</div>
 <p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:0 0 16px">Every chase is easier with a crew. Two things to do today:</p>
 <p style="margin:0 0 12px">${btn(WHATSAPP, 'Join us on WhatsApp', '#25D366', '#0B0B0C')}</p>
 <p style="font-size:14px;color:#5C5C62;margin:0 0 18px">Daily reminders, running buddies and race alerts from 10,000+ Chasers.</p>
@@ -228,7 +229,7 @@ ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks 
 <p style="font-size:14px;color:#5C5C62;margin:0">Send the challenge to one friend. It's free for them too.</p>
 </div></td></tr>
 <tr><td style="padding:26px 28px 8px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;color:#E30613;text-transform:uppercase">Give your challenge a race day</div>
-<div style="font-size:24px;font-weight:900;text-transform:uppercase;margin:6px 0 16px">Two big mornings on your calendar</div>
+<div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:26px;line-height:1.05;text-transform:uppercase;margin:6px 0 16px">Two big mornings on your calendar</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${race(IMG + 'green-noida.jpg', 'Green Noida Half Marathon', gnLine, 'NPX Tower, Sector 153, Noida · 21K, 10.5K, 5K, 2K', GREEN_NOIDA, '#D4F213')}
 ${race(IMG + 'chase-delhi.jpg', 'Chase Delhi Half Marathon', cdLine, 'Dwarka, Delhi · 21K, 10K, 5K, 3K', CHASE_DELHI, '#FF8A00')}
