@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
@@ -28,7 +29,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 
-<div id="demo" style="background:#FFC23D;color:#0B0B0C;font-size:14px">
+<div id="demo" hidden style="background:#FFC23D;color:#0B0B0C;font-size:14px">
 <div class="w" style="padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
 <b>Demo board · not live · sample runs filled in</b>
 <label style="display:flex;gap:8px;align-items:center">Try as
@@ -54,7 +55,20 @@ button{font:inherit;cursor:pointer}
 </section>
 </header>
 
-<main class="w" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
+<section id="gate" class="w" hidden style="padding-top:40px;padding-bottom:80px">
+<div class="card" style="max-width:640px">
+<div id="gmsg"></div>
+<form id="gform" hidden novalidate style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+<label for="gemail" style="font-size:14px;font-weight:700">The email you signed up with</label>
+<input id="gemail" type="email" autocomplete="email" required placeholder="you@example.com" style="min-height:54px;padding:0 16px;border-radius:12px;border:1.5px solid #D0D0CC;font:inherit;font-size:16px">
+<button type="submit" class="pill" style="background:#0B0B0C;color:#F5F5F3;align-self:flex-start">Email me my board link</button>
+<p id="gout" role="status" style="margin:0;font-size:15px;font-weight:700"></p>
+</form>
+<p class="note">Not signed up yet? <a href="challenges.html#join" style="font-weight:800">Join the challenge</a></p>
+</div>
+</section>
+
+<main id="app" class="w" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 
 <div id="stats" class="row"></div>
 
@@ -94,6 +108,7 @@ button{font:inherit;cursor:pointer}
 
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0B0B0C;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
 
+<script src="assets/challenge-config.js"></script>
 <script>
 {
 const S=Date.UTC(2027,0,1),DAY=864e5;
@@ -109,7 +124,8 @@ const BLOCKS=[{name:'Kick-off',s:0,e:2,km:20,days:3}];
 for(let k=1;k<=10;k++)BLOCKS.push({name:'Week '+k,s:3+7*(k-1),e:9+7*(k-1),km:50,days:5});
 const RUN_MIN=2;
 
-const runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678'};
+let runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678',approved:''};
+const Q=new URLSearchParams(location.search),DEMO=Q.has('demo'),TOKEN=Q.get('t')||'',API=window.CG_API||'';
 let st={ch:'d80',t:idx('2027-01-18'),ticks:{},km:{}};
 
 function seed(){
@@ -132,11 +148,11 @@ function stat(label,val,sub){return `<div class="card st" style="flex:1 1 100px;
 
 function header(c){
   const first=runner.name.split(' ')[0];
-  $('who').innerHTML=`<span>${esc(first)}</span><a href="${esc(runner.strava)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:#FC4C02;text-decoration:none">Strava ↗</a>`;
+  $('who').innerHTML=`<span>${esc(first)}</span><a ${/^https?:\/\//i.test(runner.strava)?'':'hidden '}href="${esc(runner.strava)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:#FC4C02;text-decoration:none">Strava ↗</a>`;
   $('hchal').textContent=c.name;
   const t=st.t;
   if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
-  else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent='The challenge is over. Your board is with the Chasers team for approval.';}
+  else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved. You finished as a Chaser.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
   else{$('hgreet').textContent='Keep chasing, '+first+'.';$('hsub').textContent=c.type==='daily'?`Day ${t+1} of ${c.n}. 3 km, every day.`:`${blockOf(t).name} · ${fmt(blockOf(t).s)} to ${fmt(blockOf(t).e)}.`;}
   const ct=st.t<72?`Sunday 14 March, Dwarka. ${72-Math.max(st.t,0)} days to go.`:'Sunday 14 March, Dwarka.';
   $('cdtxt').textContent=(c.type==='weekly'?'Race day is your finish line: it closes week 10. ':c.n===80?'Race day is day 73 of your challenge. ':'Done with January? Keep the habit going to race day. ')+ct;
@@ -194,8 +210,21 @@ function tile(i,n){
 function toggle(i,n){
   if(!editable(i,n))return;
   st.ticks[i]=!st.ticks[i];
-  toast(st.ticks[i]?`Day ${i+1} ticked. Keep chasing!`:`Day ${i+1} unticked.`);
+  const on=st.ticks[i];
+  toast(on?`Day ${i+1} ticked. Keep chasing!`:`Day ${i+1} unticked.`);
   render();
+  save(i,on?1:0,()=>{st.ticks[i]=!on;render();});
+}
+function save(i,v,undo){
+  if(DEMO||!API)return;
+  fetch(API,{method:'POST',body:JSON.stringify({action:'save',t:TOKEN,i:i,v:v})}).then(r=>r.json()).then(res=>{
+    if(!res.ok){undo();if(typeof res.today==='number'){st.t=res.today;render();}toast(res.error||'Not saved. Try again.');return;}
+    load(res.data);if(typeof res.today==='number')st.t=res.today;render();
+  }).catch(()=>{undo();toast('Not saved: check your internet and try again.');});
+}
+function load(data){
+  st.ticks={};st.km={};
+  for(const k in data){const i=+k;if(CH[st.ch].type==='daily')st.ticks[i]=true;else st.km[i]=+data[k];}
 }
 
 /* ---------- 50K Weeks ---------- */
@@ -234,8 +263,9 @@ ${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</
 <div style="display:flex;flex-wrap:wrap;gap:8px">${days}</div>
 <p class="note" style="color:#A8A8AE">Enter today's or yesterday's km. A day counts as a run day from ${RUN_MIN} km. ${cur.km-s.km>0?`<b style="color:#F5F5F3">${Math.round((cur.km-s.km)*10)/10} km to go this ${cur.name==='Kick-off'?'kick-off':'week'}.</b>`:'<b style="color:#F5F5F3">Target hit. Nice.</b>'}</p>`;
     tc.querySelectorAll('input[data-i]').forEach(inp=>inp.onchange=()=>{
-      const v=Math.max(0,Math.min(60,parseFloat(inp.value)||0));st.km[+inp.dataset.i]=v;
-      toast(v?`${v} km logged for ${fmt(+inp.dataset.i)}.`:'Cleared.');render();});
+      const i=+inp.dataset.i,old=st.km[i],v=Math.round(Math.max(0,Math.min(60,parseFloat(inp.value)||0))*10)/10;st.km[i]=v;
+      toast(v?`${v} km logged for ${fmt(i)}.`:'Cleared.');render();
+      save(i,v,()=>{st.km[i]=old;render();});});
   }
   const short=BLOCKS.filter(b=>t>b.e+1&&!(blockSum(b).km>=b.km&&blockSum(b).days>=b.days));
   $('alert').innerHTML=short.length&&t<=72?`<div class="card" style="border:2px solid #E30613"><b>${short.map(b=>b.name).join(', ')} came up short.</b><p class="note">Kilometres don't carry over, so this challenge can't be completed. Keep going: your km still count on the leaderboard.</p></div>`:'';
@@ -253,9 +283,39 @@ ${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</
 
 function render(){const c=CH[st.ch];header(c);c.type==='daily'?renderDaily(c):renderWeekly(c)}
 
-$('dch').onchange=e=>{st.ch=e.target.value;render()};
-$('ddate').onchange=e=>{if(!e.target.value)return;st.t=idx(e.target.value);seed();render()};
-seed();render();
+function gate(html,find){
+  $('app').hidden=true;$('gate').hidden=false;$('gmsg').innerHTML=html;$('gform').hidden=!find;
+  $('hchal').textContent='Chasers Challenge 2027';$('who').textContent='';
+}
+const H=(t,p)=>`<h2 class="ls" style="margin:0;font-size:32px">${t}</h2><p class="note" style="font-size:16px">${p}</p>`;
+$('hgreet').textContent='Your challenge board';$('hsub').textContent='Tick off your runs and watch your progress.';
+if(DEMO){
+  $('demo').hidden=false;
+  $('dch').onchange=e=>{st.ch=e.target.value;render()};
+  $('ddate').onchange=e=>{if(!e.target.value)return;st.t=idx(e.target.value);seed();render()};
+  seed();render();
+}else if(!API){
+  gate(H('Boards open soon','Your personal board will be ready before Friday 1 January. We\'ll email you your private link.'),false);
+}else if(!TOKEN){
+  gate(H('Find your board','Your board has a private link. Enter your email and we\'ll send it to you again.'),true);
+}else{
+  gate(H('Loading your board…','One moment.'),false);
+  fetch(API+'?action=board&t='+encodeURIComponent(TOKEN)).then(r=>r.json()).then(res=>{
+    if(!res.ok){gate(H('We couldn\'t open this board',esc(res.error||'This link may be wrong.')+' Enter your email and we\'ll send you the right link.'),true);return;}
+    const key=Object.keys(CH).find(k=>CH[k].name===res.challenge);
+    if(!key){gate(H('We couldn\'t open this board','Please message us on WhatsApp.'),false);return;}
+    runner={name:res.name||'Chaser',strava:res.strava||'',approved:res.approved||''};
+    st.ch=key;st.t=res.today;load(res.data||{});
+    $('gate').hidden=true;$('app').hidden=false;render();
+  }).catch(()=>gate(H('We couldn\'t load your board','Check your internet and refresh the page.'),false));
+}
+$('gform').onsubmit=e=>{
+  e.preventDefault();const em=$('gemail').value.trim(),out=$('gout');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){out.style.color='#C2001D';out.textContent='Please enter a valid email.';return;}
+  out.style.color='#47474D';out.textContent='Sending…';
+  fetch(API+'?action=resend&email='+encodeURIComponent(em)).then(r=>r.json()).then(()=>{out.style.color='#0F6E56';out.textContent='If that email is signed up, your board link is on its way. Check your inbox and spam folder.';})
+    .catch(()=>{out.style.color='#C2001D';out.textContent='We couldn\'t reach our server. Try again in a minute.';});
+};
 }
 </script>
 </body>

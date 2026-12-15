@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif}
 a{color:inherit}a:hover{opacity:.85}
 .w{max-width:1280px;margin:0 auto;padding:0 32px}
@@ -240,13 +241,14 @@ form>.f{flex:none}
 <label style="display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.5"><input type="checkbox" id="c-fit" style="width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#E30613"><span>I'm fit to take part, I've read the rules above, and I take part at my own risk.</span></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
 <button type="submit" style="min-height:54px;padding:0 28px;border:0;border-radius:12px;background:#0B0B0C;color:#F5F5F3;font:inherit;font-weight:800;font-size:16px;cursor:pointer">Join the challenge</button>
-<p style="margin:0;font-size:15px;color:#5C5C62">Your email app opens with your details. Press Send to confirm your spot.</p>
+<p id="jhint" style="margin:0;font-size:15px;color:#5C5C62">Your email app opens with your details. Press Send to confirm your spot.</p>
 </div>
 <p id="jerr" role="alert" style="margin:0;font-size:15px;font-weight:700;color:#C2001D"></p>
 </form>
 <div id="jok" hidden style="background:#0B0B0C;color:#F5F5F3;border-radius:18px;padding:24px 28px;max-width:980px">
 <p id="jok1" style="margin:0;font-size:20px;font-weight:800"></p>
 <p id="jok2" style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#C4C4C9"></p>
+<a id="jboard" hidden href="#" class="pill" style="background:#E30613;color:#fff;margin-top:18px">Open my board</a>
 </div>
 </section>
 
@@ -275,8 +277,10 @@ form>.f{flex:none}
 </div>
 </footer>
 
+<script src="assets/challenge-config.js"></script>
 <script>
 (function(){
+  if(window.CG_API){var jh=document.getElementById('jhint');if(jh)jh.textContent="We'll email you a confirmation and your private board link straight away.";}
   var cd=document.getElementById('cd'),to=new Date(cd.dataset.to).getTime();
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));
@@ -308,11 +312,31 @@ form>.f{flex:none}
     if(!g('cdhm'))missing.push('whether you are running any of our events');
     if(missing.length)return err.textContent='Please add '+missing.join(', ')+'.';
     if(!document.getElementById('c-fit').checked)return err.textContent='Please tick the box to confirm you are fit to take part.';
-    var body=['Name: '+g('name'),'Email: '+g('email'),'WhatsApp: '+g('phone'),'Date of birth: '+g('dob'),'Gender: '+g('gender'),'T-shirt size: '+g('size'),'Address: '+g('address'),'Challenge: '+picks.join(' + '),'Strava: '+g('strava'),'Running a Chasers event: '+g('cdhm')].join('\n');
-    window.location.href='mailto:groupchasers@gmail.com?subject='+encodeURIComponent('Challenge sign-up: '+g('name')+' ('+picks.join(' + ')+')')+'&body='+encodeURIComponent(body);
-    f.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
-    document.getElementById('jok1').textContent="You're in, "+(g('name').split(' ')[0]||'Chaser')+'. '+picks.join(' + ')+'.';
-    document.getElementById('jok2').innerHTML='Your email app has opened with your details: press Send to confirm your spot. Your challenge starts on Friday 1 January, wherever you run. '+(g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">see the race</a>.');
+    var first=g('name').split(' ')[0]||'Chaser';
+    var nudge=g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">see the race</a>.';
+    function done(h1,h2,token){
+      f.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
+      document.getElementById('jok1').textContent=h1;document.getElementById('jok2').innerHTML=h2;
+      if(token){var a=document.getElementById('jboard');a.href='my-challenge.html?t='+encodeURIComponent(token);a.hidden=false;}
+      ok.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    if(!window.CG_API){
+      var body=['Name: '+g('name'),'Email: '+g('email'),'WhatsApp: '+g('phone'),'Date of birth: '+g('dob'),'Gender: '+g('gender'),'T-shirt size: '+g('size'),'Address: '+g('address'),'Challenge: '+pick.value,'Strava: '+g('strava'),'Running a Chasers event: '+g('cdhm')].join('\n');
+      window.location.href='mailto:groupchasers@gmail.com?subject='+encodeURIComponent('Challenge sign-up: '+g('name')+' ('+pick.value+')')+'&body='+encodeURIComponent(body);
+      return done("You're in, "+first+'. '+pick.value+'.','Your email app has opened with your details: press Send to confirm your spot. Your challenge starts on Friday 1 January, wherever you run. '+nudge);
+    }
+    var btn=f.querySelector('button[type=submit]'),label=btn.textContent;
+    btn.disabled=true;btn.textContent='Joining…';btn.style.opacity=.7;
+    var reset=function(){btn.disabled=false;btn.textContent=label;btn.style.opacity=1;};
+    fetch(window.CG_API,{method:'POST',body:JSON.stringify({action:'signup',name:g('name'),email:g('email'),phone:g('phone'),dob:g('dob'),gender:g('gender'),size:g('size'),address:g('address'),challenge:pick.value,strava:g('strava'),events:g('cdhm')})})
+      .then(function(r){return r.json()})
+      .then(function(res){
+        if(!res||!res.ok){reset();err.textContent=(res&&res.error)||'Something went wrong. Please try again.';return;}
+        var em=g('email').replace(/[&<>"']/g,'');
+        if(res.existing)return done("You're already in, "+first+'.','This email is already signed up, so we\'ve emailed your board link to <b>'+em+'</b> again. Check your inbox (and spam folder).');
+        done("You're in, "+first+'. '+pick.value+'.','We\'ve emailed your confirmation and your private board link to <b>'+em+'</b>. Your challenge starts on Friday 1 January, wherever you run. '+nudge,res.token);
+      })
+      .catch(function(){reset();err.textContent='We couldn\'t reach our server. Check your internet and try again, or message us on WhatsApp.';});
   });
 })();
 </script>
