@@ -78,15 +78,7 @@ button{font:inherit;cursor:pointer}
 
 <section id="board" class="card"></section>
 
-<section id="cdhm" style="background:#0B0B0C;color:#F5F5F3;border-radius:22px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
-<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="flex:1 1 300px;max-width:440px;display:block"><img src="assets/poster-chase-delhi.jpg" alt="Chase Delhi Half Marathon poster: 14 March 2027, Dwarka" width="1024" height="576" style="width:100%;height:auto;display:block;border-radius:14px"></a>
-<div style="flex:1 1 300px">
-<p style="margin:0;font-size:13px;font-weight:800;color:#FF8A00;text-transform:uppercase;letter-spacing:.06em">The peak of your challenge</p>
-<h2 class="ls" style="margin:6px 0 10px;font-size:clamp(26px,3vw,36px)">Chase Delhi Half Marathon</h2>
-<p id="cdtxt" style="margin:0;font-size:16px;line-height:1.55;color:#D8D8DC"></p>
-<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" class="pill" style="background:#FF8A00;color:#0B0B0C;margin-top:18px">Register · 40% off till 28 Feb</a>
-</div>
-</section>
+<section id="races" aria-label="Race days"></section>
 
 <section class="card">
 <p class="lbl">How you finish</p>
@@ -115,7 +107,8 @@ const S=Date.UTC(2027,0,1),DAY=864e5;
 const iso=i=>new Date(S+i*DAY).toISOString().slice(0,10);
 const idx=s=>Math.round((Date.parse(s+'T00:00:00Z')-S)/DAY);
 const fmt=(i,o)=>new Date(S+i*DAY).toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o||{weekday:'short',day:'numeric',month:'short'}));
-const RACES={30:{n:'Green Noida HM',c:'#8BC53F'},72:{n:'Chase Delhi HM',c:'#FF8A00'}};
+const RACES={30:{n:'Green Noida HM',s:'GN HM',c:'#8BC53F',bg:'#EAF6D8',fg:'#27500A',full:'Green Noida Half Marathon',img:'assets/email/green-noida.jpg',url:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434',where:'Sunday 31 January · NPX Tower, Sector 153, Noida',dist:'21K · 10.5K · 5K · 2K fun run',btn:'Register · 40% off',bc:'#D4F213'},
+ 72:{n:'Chase Delhi HM',s:'CD HM',c:'#FF8A00',bg:'#FFEBD1',fg:'#7A3D00',full:'Chase Delhi Half Marathon',img:'assets/email/chase-delhi.jpg',url:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236',where:'Sunday 14 March · Dwarka, Delhi',dist:'21K · 10K · 5K · 3K fun run',btn:'Register · 40% off till 28 Feb',bc:'#FF8A00'}};
 const CH={
  d30:{type:'daily',n:30,name:'Daily 3K · 30 days'},
  d80:{type:'daily',n:80,name:'Daily 3K · 80 days'},
@@ -154,8 +147,24 @@ function header(c){
   if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
   else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved. You finished as a Chaser.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
   else{$('hgreet').textContent='Keep chasing, '+first+'.';$('hsub').textContent=c.type==='daily'?`Day ${t+1} of ${c.n}. 3 km, every day.`:`${blockOf(t).name} · ${fmt(blockOf(t).s)} to ${fmt(blockOf(t).e)}.`;}
-  const ct=st.t<72?`Sunday 14 March, Dwarka. ${72-Math.max(st.t,0)} days to go.`:'Sunday 14 March, Dwarka.';
-  $('cdtxt').textContent=(c.type==='weekly'?'Race day is your finish line: it closes week 10. ':c.n===80?'Race day is day 73 of your challenge. ':'Done with January? Keep the habit going to race day. ')+ct;
+  renderRaces(c);
+}
+function renderRaces(c){
+  const T={d30:{30:['The day after you finish','Celebrate your 30 days with a race and a medal.'],72:['Keep the habit going','Take your daily habit all the way to a big race morning.']},
+    d80:{30:['Day 31 of your challenge','Race day counts as your day 31.'],72:['Day 73 of your challenge','Race day counts as your day 73.']},
+    w50:{30:['Week 4 of your challenge','Your race km count towards week 4.'],72:['Your finish line','Race day closes your final week.']}}[st.ch];
+  const up=Object.keys(RACES).map(Number).filter(i=>st.t<=i);
+  if(!up.length){$('races').innerHTML='';return;}
+  $('races').innerHTML=`<p class="lbl" style="margin:8px 0 12px">Your race days</p><div class="row" style="gap:20px">`+up.map(i=>{const r=RACES[i],d=i-Math.max(st.t,-1)-(st.t<0?0:0),left=i-st.t;
+    return `<div style="flex:1 1 420px;background:#0B0B0C;color:#F5F5F3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<a href="${r.url}" target="_blank" rel="noopener" style="display:block"><img src="${r.img}" alt="${r.full} poster" width="1000" height="562" style="width:100%;height:auto;display:block"></a>
+<div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1">
+<p style="margin:0;font-size:13px;font-weight:800;color:${r.bc};text-transform:uppercase;letter-spacing:.06em">${T[i][0]}</p>
+<h2 class="ls" style="margin:0;font-size:clamp(24px,2.6vw,32px)">${r.full}</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#D8D8DC">${T[i][1]} ${left>0?`<b style="color:#fff">${left} day${left>1?'s':''} to go.</b>`:'<b style="color:#fff">It\'s race day!</b>'}</p>
+<p style="margin:0;font-size:14px;color:#A8A8AE">${r.where} · ${r.dist}</p>
+<a href="${r.url}" target="_blank" rel="noopener" class="pill" style="background:${r.bc};color:#0B0B0C;margin-top:10px;align-self:flex-start">${r.btn}</a>
+</div></div>`}).join('')+'</div>';
 }
 const blockOf=i=>BLOCKS.find(b=>i>=b.s&&i<=b.e)||BLOCKS[BLOCKS.length-1];
 
@@ -182,13 +191,18 @@ ${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#FFC23D;font-weight:700">For
   $('alert').innerHTML=missed.length&&t<n?`<div class="card" style="border:2px solid #E30613"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b><p class="note">Missed days can't be ticked any more, so this challenge can't be completed. Keep going: every day you run still counts on the leaderboard.</p></div>`:'';
 
   let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="ls" style="margin:0;font-size:30px">Your ${n}-day board</h2><p class="note" style="margin:0">Tap today or yesterday to tick it.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#E30613','#E30613','Done')}${legend('#fff','#0B0B0C','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#F5F5F3','#8BC53F','Green Noida')}${legend('#F5F5F3','#FF8A00','Chase Delhi')}</div>`;
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#E30613','#E30613','Done')}${legend('#fff','#0B0B0C','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#EAF6D8','#8BC53F','Green Noida HM')}${legend('#FFEBD1','#FF8A00','Chase Delhi HM')}</div>`;
   const months=[['January',0,30],['February',31,58],['March',59,89]];
   for(const [m,a,b] of months){
     if(a>=n)break;
     h+=`<p class="lbl" style="margin:22px 0 10px">${m}</p><div class="tiles" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">`;
     for(let i=a;i<=Math.min(b,n-1);i++)h+=tile(i,n);
     h+='</div>';
+  }
+  const after=Object.keys(RACES).map(Number).filter(i=>i>=n);
+  if(after.length){
+    h+=`<p class="lbl" style="margin:26px 0 10px">Race days after your challenge</p><div style="display:flex;flex-wrap:wrap;gap:8px">`+after.map(i=>{const r=RACES[i];
+      return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="text-decoration:none;min-width:150px;height:64px;border-radius:12px;border:3px solid ${r.c};background:${r.bg};color:${r.fg};display:flex;align-items:center;gap:12px;padding:0 14px"><b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1;color:#0B0B0C">${fmt(i,{day:'numeric',month:'short'})}</b><span style="font-size:12px;font-weight:800;line-height:1.25">${r.n}<br><span style="font-weight:600">${fmt(i,{weekday:'short'})} · register ↗</span></span></a>`}).join('')+'</div>';
   }
   $('board').innerHTML=h;
   $('board').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>toggle(+b.dataset.i,n));
@@ -201,11 +215,11 @@ function tile(i,n){
   else if(ed){bg='#fff';bd='#0B0B0C'}
   else if(miss){fg='#A8A8AE';mark='✕'}
   else if(fut){op=.55}
-  if(race&&!on)bd=race.c;
+  if(race){bd=race.c;if(!on){bg=race.bg;fg=race.fg;op=1}}
   const today=i===t?'box-shadow:0 0 0 3px #FFC23D;':'';
   const lab=`${fmt(i,{weekday:'long',day:'numeric',month:'long'})}, day ${i+1}${on?', done':ed?', can tick':miss?', missed':''}${race?', '+race.n:''}`;
-  return `<button type="button" ${ed?`data-i="${i}"`:'disabled'} aria-label="${lab}" aria-pressed="${on}" style="height:64px;border-radius:12px;border:2px solid ${bd};background:${bg};color:${fg};opacity:${op};${today}cursor:${ed?'pointer':'default'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
-<b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1">${new Date(S+i*DAY).getUTCDate()}</b><span style="font-size:11px;font-weight:700;opacity:.8">${mark||fmt(i,{weekday:'short'})}</span></button>`;
+  return `<button type="button" ${ed?`data-i="${i}"`:'disabled'} aria-label="${lab}" aria-pressed="${on}" style="height:64px;border-radius:12px;border:${race?3:2}px solid ${bd};background:${bg};color:${fg};opacity:${op};${today}cursor:${ed?'pointer':'default'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
+<b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1">${new Date(S+i*DAY).getUTCDate()}</b><span style="font-size:${race?10:11}px;font-weight:${race?900:700};opacity:${race?1:.8}">${race?(mark?mark+' ':'')+race.s:(mark||fmt(i,{weekday:'short'}))}</span></button>`;
 }
 function toggle(i,n){
   if(!editable(i,n))return;
