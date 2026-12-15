@@ -40,6 +40,20 @@ tr.race td:first-child{box-shadow:inset 4px 0 0 #FF8A00}
 .cd div{text-align:center}
 .cd b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:48px;line-height:1;color:#E30613}
 .cd span{font-size:12px;color:#A8A8AE;text-transform:uppercase;letter-spacing:.06em}
+.ms{display:flex;flex-direction:column;border-left:3px solid #E4E4E2;margin-left:6px}
+.m{position:relative;padding:0 0 18px 22px;display:grid;grid-template-columns:110px 1fr;gap:2px 12px}
+.m:last-child{padding-bottom:0}
+.m::before{content:"";position:absolute;left:-8.5px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #0B0B0C}
+.m b{font-size:16px}.m span{font-size:13px;font-weight:700;color:#5C5C62;align-self:center}
+.m p{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:#47474D}
+.m.fin::before{background:#E30613;border-color:#E30613}.m.fin p{color:#0B0B0C;font-weight:700}
+.m.race::before{background:#FF8A00;border-color:#FF8A00}.m.race p{color:#0B0B0C;font-weight:700}
+.m.race2::before{background:#8BC53F;border-color:#8BC53F}
+tr.race2 td{background:#F1F8E6}tr.race2 td:first-child{box-shadow:inset 4px 0 0 #8BC53F}
+td small{font-size:13px;color:#47474D}
+td:first-child{white-space:nowrap}
+.ch{padding:0 32px}
+@media (max-width:700px){.ch{padding:0 22px}}
 label{font-size:14px;font-weight:700}
 input,select,textarea{min-height:54px;padding:0 16px;border-radius:12px;border:1.5px solid #D0D0CC;background:#fff;font:inherit;font-size:16px;width:100%}
 textarea{padding:14px 16px;line-height:1.5;resize:vertical}
@@ -135,25 +149,42 @@ form>.f{flex:none}
 </section>
 
 <section class="w" style="padding-top:56px;padding-bottom:24px">
-<h2 class="ls">The <span class="cg-stripe">calendar</span></h2>
-<div class="card" style="padding:12px 0;overflow-x:auto">
+<h2 class="ls">Your <span class="cg-stripe">calendar</span></h2>
+<div class="row" style="gap:20px;align-items:flex-start">
+
+<div class="card" style="flex:1 1 380px;min-width:0">
+<span class="tag">Daily 3K</span>
+<p style="margin:14px 0 18px;font-size:16px;color:#47474D">3 km every day. These are the dates to know.</p>
+<div class="ms">
+<div class="m"><b>Fri 1 Jan</b><span>Day 1</span><p>Challenge starts</p></div>
+<div class="m fin"><b>Sat 30 Jan</b><span>Day 30</span><p>30-day Chasers finish</p></div>
+<div class="m race2"><b>Sun 31 Jan</b><span>Day 31</span><p>Green Noida Half Marathon: race day counts</p></div>
+<div class="m race"><b>Sun 14 Mar</b><span>Day 73</span><p>Chase Delhi Half Marathon: race day counts</p></div>
+<div class="m fin"><b>Sun 21 Mar</b><span>Day 80</span><p>80-day Chasers finish</p></div>
+</div>
+</div>
+
+<div class="card" style="flex:1 1 480px;min-width:0;padding:32px 0 12px">
+<div class="ch"><span class="tag">50K Weeks</span>
+<p style="margin:14px 0 8px;font-size:16px;color:#47474D">Kick-off, then 10 weeks of 50 km. Weeks run Monday to Sunday.</p></div>
 <table>
-<thead><tr><th>Block</th><th>Dates</th><th>Daily 3K</th><th>50K Weeks target</th></tr></thead>
+<thead><tr><th>Block</th><th>Dates</th><th>Target</th></tr></thead>
 <tbody>
-<tr class="kick"><td><b>Kick-off</b></td><td>Fri 1 – Sun 3 Jan</td><td>Days 1–3</td><td>Run all 3 days · 20 km</td></tr>
-<tr><td><b>Week 1</b></td><td>Mon 4 – Sun 10 Jan</td><td>Days 4–10</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 2</b></td><td>Mon 11 – Sun 17 Jan</td><td>Days 11–17</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 3</b></td><td>Mon 18 – Sun 24 Jan</td><td>Days 18–24</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 4</b></td><td>Mon 25 – Sun 31 Jan</td><td>Days 25–31 · 30-day Chasers finish Sat 30 Jan</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 5</b></td><td>Mon 1 – Sun 7 Feb</td><td>Days 32–38</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 6</b></td><td>Mon 8 – Sun 14 Feb</td><td>Days 39–45</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 7</b></td><td>Mon 15 – Sun 21 Feb</td><td>Days 46–52</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 8</b></td><td>Mon 22 – Sun 28 Feb</td><td>Days 53–59</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 9</b></td><td>Mon 1 – Sun 7 Mar</td><td>Days 60–66</td><td>50 km · 5 run days</td></tr>
-<tr class="race"><td><b>Week 10</b></td><td>Mon 8 – Sun 14 Mar</td><td>Days 67–73 · <b>Chase Delhi HM, Sun 14 Mar</b></td><td>50 km · 5 run days · <b>finish on race day</b></td></tr>
-<tr><td><b>Final week</b></td><td>Mon 15 – Sun 21 Mar</td><td>Days 74–80 · 80-day Chasers finish Sun 21 Mar</td><td>–</td></tr>
+<tr class="kick"><td><b>Kick-off</b></td><td>Fri 1 – Sun 3 Jan</td><td>Run all 3 days · 20 km in total</td></tr>
+<tr><td><b>Week 1</b></td><td>Mon 4 – Sun 10 Jan</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 2</b></td><td>Mon 11 – Sun 17 Jan</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 3</b></td><td>Mon 18 – Sun 24 Jan</td><td>50 km · 5 run days</td></tr>
+<tr class="race2"><td><b>Week 4</b></td><td>Mon 25 – Sun 31 Jan</td><td>50 km · 5 run days<br><small>Green Noida HM on Sun 31 Jan counts</small></td></tr>
+<tr><td><b>Week 5</b></td><td>Mon 1 – Sun 7 Feb</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 6</b></td><td>Mon 8 – Sun 14 Feb</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 7</b></td><td>Mon 15 – Sun 21 Feb</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 8</b></td><td>Mon 22 – Sun 28 Feb</td><td>50 km · 5 run days</td></tr>
+<tr><td><b>Week 9</b></td><td>Mon 1 – Sun 7 Mar</td><td>50 km · 5 run days</td></tr>
+<tr class="race"><td><b>Week 10</b></td><td>Mon 8 – Sun 14 Mar</td><td>50 km · 5 run days<br><small><b>Finish on Chase Delhi race day, Sun 14 Mar</b></small></td></tr>
 </tbody>
 </table>
+</div>
+
 </div>
 </section>
 
