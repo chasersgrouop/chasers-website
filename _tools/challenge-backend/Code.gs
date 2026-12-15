@@ -191,7 +191,7 @@ function buildEmail_(r, kind) {
 <a href="${WHATSAPP}" style="color:#25D366;font-weight:800">Chat with Team Chasers</a> · or just reply to this email.<br><br>
 <a href="${INSTAGRAM}" style="color:#F5F5F3">Instagram @chasersgroup</a> · <a href="${SITE}" style="color:#F5F5F3">chasersgroup.com</a><br>
 Chasers Challenge 2027 is free and virtual. You got this email because you signed up at chasersgroup.com.</td></tr>`;
-  const wrap = inner => `<!doctype html><html><body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#0B0B0C">${head}${inner}${foot}</table></td></tr></table></body></html>`;
+  const wrap = (inner, noHead) => `<!doctype html><html><body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:20px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#0B0B0C">${noHead ? '' : head}${inner}${foot}</table></td></tr></table></body></html>`;
 
   if (kind === 'again') {
     return {
@@ -201,10 +201,9 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
   }
 
   const inner = `
-<tr><td style="padding:0"><img src="${IMG}hero-chasers.jpg" width="600" alt="Chasers runners in CHASER T-shirts, thumbs up before the start" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td style="padding:0"><img src="${IMG}banner-${c.type === 'weekly' ? 'w50' : c.n === 80 ? 'd80' : 'd30'}.jpg" width="600" alt="Chasers Challenge 2027: you're in. Show up. Keep chasing. ${esc_(ch)}." style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="background:#0B0B0C;padding:28px 28px 32px;color:#F5F5F3">
-<div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase">Chasers Challenge 2027 · ${esc_(ch)}</div>
-<div style="font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin:10px 0 12px">You're in, ${first}.</div>
+<div style="font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin:0 0 12px">You're in, ${first}.</div>
 <div style="font-size:17px;line-height:1.5;color:#D8D8DC">Day 1 is <b style="color:#fff">Friday 1 January</b>. ${when} Run it anywhere: your street, a park or a treadmill.</div>
 <div style="margin-top:24px">${btn(link, 'Open my board', '#E30613', '#ffffff')}</div>
 <div style="font-size:13px;color:#A8A8AE;margin-top:12px">This button is your private link. Keep this email, or bookmark your board.</div>
@@ -236,7 +235,7 @@ ${race(IMG + 'chase-delhi.jpg', 'Chase Delhi Half Marathon', cdLine, 'Dwarka, De
 </table></td></tr>
 <tr><td style="padding:6px 28px 30px;font-size:16px;line-height:1.55;color:#2A2A2E">See you on the board, ${first}.<br><b>Keep chasing,<br>Team Chasers</b></td></tr>`;
 
-  return { subject: `You're in, ${nm || 'Chaser'}! ${ch} starts Friday 1 January`, html: wrap(inner) };
+  return { subject: `You're in, ${nm || 'Chaser'}! ${ch} starts Friday 1 January`, html: wrap(inner, true) };
 }
 
 function sendEmail_(sh, row, kind) {
