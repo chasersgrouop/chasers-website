@@ -18,6 +18,7 @@ const BOARD_URL = SITE + '/my-challenge.html';
 const START = '2027-01-01';
 const TAB = 'Sign-ups';
 const REPLY_TO = 'groupchasers@gmail.com';
+const MAX_RUNNERS = 200; // total sign-ups allowed across all three challenges
 const CHASE_DELHI = 'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236';
 
 const HEAD = ['Joined at', 'Name', 'Email', 'WhatsApp', 'Date of birth', 'Gender', 'T-shirt', 'Address',
@@ -70,6 +71,7 @@ function doGet(e) {
   try {
     if (p.action === 'board') return out_(board_(p.t));
     if (p.action === 'resend') return out_(resend_(p.email));
+    if (p.action === 'stats') return out_(stats_());
     return out_({ ok: true, service: 'Chasers Challenge 2027' });
   } catch (x) {
     return out_({ ok: false, error: 'Something went wrong. Please try again.' });
@@ -127,6 +129,9 @@ function signup_(b) {
       sendEmail_(sh, existing, 'again');
       return { ok: true, existing: true };
     }
+    if (sh.getLastRow() - 1 >= MAX_RUNNERS) {
+      return { ok: false, full: true, error: 'Sorry, all ' + MAX_RUNNERS + ' spots are taken. Join us on WhatsApp to hear about the next challenge.' };
+    }
     token = Utilities.getUuid().replace(/-/g, '');
     sh.appendRow([new Date(), safe_(f.name), f.email, safe_(f.phone), f.dob, safe_(f.gender), safe_(f.size), safe_(f.address),
       f.challenge, safe_(f.strava), safe_(f.events), 0, 0, '', 'Sending', '', '', token, '{}']);
@@ -134,6 +139,7 @@ function signup_(b) {
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+  try { CacheService.getScriptCache().remove('stats'); } catch (x) {}
   sendEmail_(sh, row, 'welcome');
   return { ok: true, token: token };
 }
@@ -320,4 +326,58 @@ function save_(b) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- group stats (no names: counts only) ---------- */
+function stats_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('stats');
+  if (hit) return JSON.parse(hit);
+  const sh = sheet_();
+  const last = sh.getLastRow();
+  const rows = last < 2 ? [] : sh.getRange(2, 1, last - 1, HEAD.length).getValues();
+  const t = todayIdx_();
+  const by = {};
+  Object.keys(CHALLENGES).forEach(k => by[k] = { joined: 0, ontrack: 0, late: 0, missed: 0, dropped: 0, finished: 0 });
+  const perDay = {};
+  let ranToday = 0;
+  rows.forEach(v => {
+    const ch = CHALLENGES[v[C['Challenge'] - 1]];
+    if (!ch) return;
+    const g = by[v[C['Challenge'] - 1]];
+    g.joined++;
+    let d = {};
+    try { d = JSON.parse(v[C['Data'] - 1] || '{}'); } catch (x) {}
+    Object.keys(d).forEach(k => { if (+d[k] > 0) perDay[k] = (perDay[k] || 0) + 1; });
+    if (d[t] > 0) ranToday++;
+    if (t < 0) return;
+    const logged = i => +d[i] > 0;
+    const recent = [t, t - 1, t - 2].some(logged);
+    if (ch.type === 'daily') {
+      let missed = false; // a day that can no longer be ticked (older than yesterday) with no run
+      for (let i = 0; i <= t - 2 && i < ch.n; i++) if (!logged(i)) { missed = true; break; }
+      if (t >= ch.n + 1) { if (!missed) g.finished++; else g.missed++; return; }
+      if (missed) { recent ? g.missed++ : g.dropped++; return; }
+      if (t - 1 >= 0 && t - 1 < ch.n && !logged(t - 1)) g.late++; else g.ontrack++;
+    } else {
+      const blocks = [{ s: 0, e: 2, km: 20, days: 3 }];
+      for (let k = 1; k <= 10; k++) blocks.push({ s: 3 + 7 * (k - 1), e: 9 + 7 * (k - 1), km: 50, days: 5 });
+      const sum = b => { let km = 0, days = 0; for (let i = b.s; i <= b.e; i++) { const x = +d[i] || 0; km += x; if (x >= 2) days++; } return { km, days }; };
+      const short = blocks.some(b => t > b.e + 1 && (sum(b).km < b.km || sum(b).days < b.days));
+      if (t > 73) { if (!short) g.finished++; else g.missed++; return; }
+      if (short) { recent ? g.missed++ : g.dropped++; return; }
+      const closing = blocks.find(b => t === b.e + 1); // last week's Sunday can still be logged today
+      if (closing && (sum(closing).km < closing.km || sum(closing).days < closing.days)) { g.late++; return; }
+      const cur = blocks.find(b => t >= b.s && t <= b.e) || blocks[blocks.length - 1];
+      const len = cur.e - cur.s + 1, done = Math.min(len, t - cur.s); // full days gone in this block
+      const pace = cur.km * done / len;
+      if (sum(cur).km + 10 < pace) g.late++; else g.ontrack++;
+    }
+  });
+  const series = [];
+  for (let i = Math.max(0, t - 13); i <= Math.min(t, 79); i++) series.push([i, perDay[i] || 0]);
+  const joined = rows.length;
+  const out = { ok: true, today: t, max: MAX_RUNNERS, joined: joined, spotsLeft: Math.max(0, MAX_RUNNERS - joined), ranToday: ranToday, by: by, series: series };
+  try { cache.put('stats', JSON.stringify(out), 300); } catch (x) {}
+  return out;
 }

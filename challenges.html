@@ -109,6 +109,7 @@ form>.f{flex:none}
 <div style="flex:1 1 320px;min-width:0;border:1px solid #2A2A2E;border-radius:22px;padding:28px">
 <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#A8A8AE">Day 1 starts in</p>
 <div class="cd" id="cd" data-to="2027-01-01T00:00:00+05:30"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
+<div id="spots" hidden style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700"><span id="spots1"></span><span id="spots2" style="color:#FF4D5A"></span></div><div style="height:8px;border-radius:4px;background:#2A2A2E;margin-top:8px;overflow:hidden"><i id="spotsbar" style="display:block;height:100%;width:0;background:#E30613"></i></div></div>
 </div>
 </section>
 </header>
@@ -126,7 +127,7 @@ form>.f{flex:none}
 </div>
 <ul class="rules">
 <li>Every day from 1 January, record a run of <b>at least 3 km</b>.</li>
-<li><b>No rest days.</b> Miss a day and the challenge can't be completed, but keep running: every day you do still counts on the leaderboard.</li>
+<li><b>No rest days.</b> Miss a day and the challenge can't be completed, but keep running: every day you run still counts in your total.</li>
 <li>80-day Chasers: race day at Chase Delhi (Sun 14 Mar) is your <b>day 73</b>.</li>
 </ul>
 </div>
@@ -232,6 +233,8 @@ form>.f{flex:none}
 </div>
 </section>
 
+<section class="w" style="padding-top:56px;padding-bottom:0"><div id="pulse" class="card" hidden aria-live="polite"></div></section>
+
 <section id="join" class="w" style="padding-top:56px;padding-bottom:40px">
 <h2 class="ls">Join the <span class="cg-stripe">challenge</span></h2>
 <form id="jf" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:980px">
@@ -280,9 +283,9 @@ form>.f{flex:none}
 <p style="margin:0;font-size:16px;line-height:1.55;color:#C4C4C9">Complete every day, or every week, to finish as a Chaser. 50K Weeks Chasers also get a Chasers T-shirt. Finisher rewards are announced before 1 January.</p>
 </div>
 <div style="flex:1 1 340px;min-width:0;border:2px solid #0B0B0C;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:14px;font-weight:800;color:#5C5C62">Leaderboard</p>
-<h3 style="margin:0;font-size:26px;font-weight:800">Goes live on 1 January</h3>
-<p style="margin:0;font-size:16px;line-height:1.55;color:#47474D">Daily 3K: most days done. 50K Weeks: most weeks completed and total km.</p>
+<p style="margin:0;font-size:14px;font-weight:800;color:#5C5C62">Chasers pulse</p>
+<h3 style="margin:0;font-size:26px;font-weight:800">Run with the pack</h3>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#47474D">See how many Chasers ran today, who's on track and who's catching up, live on this page and on your board.</p>
 </div>
 </section>
 
@@ -294,6 +297,7 @@ form>.f{flex:none}
 </footer>
 
 <script src="assets/challenge-config.js"></script>
+<script src="assets/challenge-pulse.js"></script>
 <script>
 (function(){
   if(window.CG_API){var jh=document.getElementById('jhint');if(jh)jh.textContent="Free to join. We'll email you a confirmation and your private board link straight away.";}
@@ -302,6 +306,16 @@ form>.f{flex:none}
     if('IntersectionObserver' in window){new IntersectionObserver(function(e){pastHead=!e[0].isIntersecting;upd()}).observe(hd);
       new IntersectionObserver(function(e){atForm=e[0].isIntersecting;upd()},{rootMargin:'-20% 0px -20% 0px'}).observe(jn);}
   })();
+  if(window.CG_API&&window.CGPulse){CGPulse.load(window.CG_API).then(function(st){
+    if(!st||!st.ok||typeof st.joined!=='number')return;CGPulse.render(document.getElementById('pulse'),st,{});
+    var sp=document.getElementById('spots');sp.hidden=false;
+    document.getElementById('spots1').textContent=st.joined+' of '+st.max+' spots taken';
+    document.getElementById('spots2').textContent=st.spotsLeft?st.spotsLeft+' left':'Full';
+    document.getElementById('spotsbar').style.width=Math.min(100,st.joined/st.max*100)+'%';
+    if(!st.spotsLeft){var fm=document.getElementById('jf');fm.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
+      document.getElementById('jok1').textContent='All '+st.max+' spots are taken.';
+      document.getElementById('jok2').innerHTML='Thank you for the love. Join us on WhatsApp to hear first about the next Chasers challenge: <a href="https://wa.me/message/7CLF2CGXNVAXG1" target="_blank" rel="noopener" style="color:#25D366;font-weight:800">join the Chasers</a>.';}
+  }).catch(function(){});}
   var cd=document.getElementById('cd'),to=new Date(cd.dataset.to).getTime();
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));
