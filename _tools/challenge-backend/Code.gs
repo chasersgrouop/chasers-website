@@ -149,6 +149,7 @@ const GREEN_NOIDA = 'https://registrations.indiarunning.com/greennoidahalfmarath
 const WHATSAPP = 'https://wa.me/message/7CLF2CGXNVAXG1'; // chat with Team Chasers
 const WA_GROUP = 'https://chat.whatsapp.com/Ecq257Iucn9E4dQy4UMCdY'; // challenge group: only sent to registered runners
 const bib_ = n => String(n).padStart(3, '0');
+const POSTER = SITE + '/poster/challenge27/';
 const INSTAGRAM = 'https://www.instagram.com/chasersgroup';
 const IMG = SITE + '/assets/email/';
 
@@ -165,6 +166,7 @@ function buildEmail_(r, kind, info) {
   const c = CHALLENGES[ch] || { type: 'daily', n: 30 };
   const link = BOARD_URL + '?t=' + r['Token'];
   const left0 = -todayIdx_();
+  const posterLink = POSTER + '?c=' + (c.type === 'weekly' ? 'w50' : c.n === 80 ? 'd80' : 'd30') + '&name=' + encodeURIComponent(nm.slice(0, 24)) + (num ? '&bib=' + bib_(num) : '');
   const when = left0 > 1 ? `${left0} days to go.` : left0 === 1 ? 'Starts tomorrow!' : left0 === 0 ? 'Day 1 is today!' : 'Your board is live.';
   const tee = String(r['T-shirt'] || '').replace(/^'/, '');
 
@@ -243,6 +245,13 @@ ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks 
 <p style="font-size:14px;color:#5C5C62;margin:0 0 18px">Your challenge group: daily reminders, running buddies and race alerts.</p>
 <p style="margin:0 0 12px">${btn('https://wa.me/?text=' + shareText, 'Challenge a friend', '#0B0B0C', '#ffffff')}</p>
 <p style="font-size:14px;color:#5C5C62;margin:0">Send the challenge to one friend. It's free for them too${joined ? `, but only ${left} spot${left === 1 ? '' : 's'} are left` : ''}.</p>
+</div></td></tr>
+<tr><td style="padding:22px 28px 4px"><div style="background:#0B0B0C;border-radius:18px;padding:24px 22px;color:#F5F5F3;text-align:center">
+<div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase">Tell the world</div>
+<div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase;margin:6px 0 14px">Your Challenge Accepted poster</div>
+<a href="${posterLink}"><img src="${IMG}poster-sample.jpg" width="260" alt="Sample Challenge Accepted poster with a runner, name and virtual bib" style="display:block;margin:0 auto;width:260px;max-width:80%;height:auto;border:0;border-radius:12px"></a>
+<p style="font-size:15px;line-height:1.55;color:#D8D8DC;margin:16px 0 18px">Add your photo and your poster is ready for Instagram and WhatsApp, with your name${num ? ' and virtual bib' : ''} already on it. Post it, tag <b style="color:#fff">@chasersgroup</b> and use <b style="color:#fff">#ChasersChallenge2027</b>.</p>
+${btn(posterLink, 'Make my poster', '#E30613', '#ffffff')}
 </div></td></tr>
 <tr><td style="padding:26px 28px 8px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;color:#E30613;text-transform:uppercase">Give your challenge a race day</div>
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:26px;line-height:1.05;text-transform:uppercase;margin:6px 0 16px">Two big mornings on your calendar</div>
