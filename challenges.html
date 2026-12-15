@@ -16,7 +16,14 @@
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+#jbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0B0B0C;color:#F5F5F3;border-bottom:1px solid #2A2A2E;transform:translateY(-100%);transition:transform .25s ease}
+#jbar.on{transform:none}
+#jbar .t3{display:none}
+#jbar .in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (max-width:700px){#jbar .in{padding:8px 14px}#jbar .t2{display:none}#jbar .t3{display:inline}#jbar b{font-size:15px!important}#jbar .pill{padding:0 16px!important;font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jbar{transition:none}}
+body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}a:hover{opacity:.85}
 .w{max-width:1280px;margin:0 auto;padding:0 32px}
 .ls{font-family:'League Spartan',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.025em}
@@ -71,7 +78,11 @@ form>.f{flex:none}
 </head>
 <body>
 
-<header style="background:#0B0B0C;color:#F5F5F3">
+<div id="jbar" aria-hidden="true"><div class="in">
+<span style="display:flex;flex-direction:column;line-height:1.2"><b style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;white-space:nowrap">Chasers Challenge<span class="t2"> 2027</span></b><span class="t2" style="font-size:13px;color:#A8A8AE">Virtual · starts Friday 1 January</span></span>
+<a href="#join" tabindex="-1" class="pill" style="background:#E30613;color:#fff;min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none"><span class="t2">Join the challenge</span><span class="t3">Join now</span></a>
+</div></div>
+<header style="background:#0B0B0C;color:#F5F5F3;overflow-x:clip">
 <nav class="w" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/cg-mark.png" alt="" style="height:40px;width:auto;display:block"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;line-height:1;letter-spacing:1px">CHASERS</span><span style="font-size:9.5px;font-weight:700;line-height:1;letter-spacing:3.1px">#CHASERSGROUP</span></span></a>
 <div class="cg-sublinks" style="display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:500">
@@ -89,6 +100,7 @@ form>.f{flex:none}
 <p style="margin:0 0 18px;font-size:15px;font-weight:600;color:#A8A8AE">Chasers Challenge 2027 · virtual, run from anywhere · starts Friday, 1 January</p>
 <h1 class="ls" style="margin:0;font-size:clamp(48px,7.5vw,108px);line-height:.92">Show up.<br><span class="cg-stripe" style="color:#F5F5F3">Keep chasing.</span></h1>
 <p style="margin:24px 0 0;max-width:600px;font-size:19px;line-height:1.55;color:#D8D8DC">Two ways to chase the new year: run 3 km every day with no days off, or stack 50 km a week with two rest days built in. Run wherever you are: your street, a park or a treadmill. 50K Weeks closes on 14 March, Chase Delhi Half Marathon race day.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a href="#join" class="pill" style="background:#E30613;color:#fff;min-height:54px;padding:0 30px;font-size:17px">Join the challenge</a><a href="#rules" class="pill" style="border:1.5px solid #4A4A50;color:#F5F5F3">Read the rules</a></div>
 </div>
 <div style="flex:1 1 320px;min-width:0;border:1px solid #2A2A2E;border-radius:22px;padding:28px">
 <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#A8A8AE">Day 1 starts in</p>
@@ -197,7 +209,7 @@ form>.f{flex:none}
 </div>
 </section>
 
-<section class="w" style="padding-top:56px;padding-bottom:24px">
+<section id="rules" class="w" style="padding-top:56px;padding-bottom:24px">
 <h2 class="ls">Rules for <span class="cg-stripe">everyone</span></h2>
 <div class="card">
 <ul class="rules">
@@ -281,6 +293,11 @@ form>.f{flex:none}
 <script>
 (function(){
   if(window.CG_API){var jh=document.getElementById('jhint');if(jh)jh.textContent="We'll email you a confirmation and your private board link straight away.";}
+  (function(){var bar=document.getElementById('jbar'),hd=document.querySelector('header'),jn=document.getElementById('join');
+    var pastHead=false,atForm=false;function upd(){var on=pastHead&&!atForm;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1;}
+    if('IntersectionObserver' in window){new IntersectionObserver(function(e){pastHead=!e[0].isIntersecting;upd()}).observe(hd);
+      new IntersectionObserver(function(e){atForm=e[0].isIntersecting;upd()},{rootMargin:'-20% 0px -20% 0px'}).observe(jn);}
+  })();
   var cd=document.getElementById('cd'),to=new Date(cd.dataset.to).getTime();
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));
