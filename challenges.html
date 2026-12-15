@@ -267,7 +267,7 @@ form>.f{flex:none}
 <div id="jok" hidden style="background:#0B0B0C;color:#F5F5F3;border-radius:18px;padding:24px 28px;max-width:980px">
 <p id="jok1" style="margin:0;font-size:20px;font-weight:800"></p>
 <p id="jok2" style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#C4C4C9"></p>
-<a id="jboard" hidden href="#" class="pill" style="background:#E30613;color:#fff;margin-top:18px">Open my board</a>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a id="jboard" hidden href="#" class="pill" style="background:#E30613;color:#fff">Open my board</a><a id="jgroup" hidden href="#" target="_blank" rel="noopener" class="pill" style="background:#25D366;color:#0B0B0C">Join the WhatsApp group</a></div>
 </div>
 </section>
 
@@ -351,10 +351,11 @@ form>.f{flex:none}
     if(!document.getElementById('c-fit').checked)return err.textContent='Please tick the box to confirm you are fit to take part.';
     var first=g('name').split(' ')[0]||'Chaser';
     var nudge=g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">see the race</a>.';
-    function done(h1,h2,token){
+    function done(h1,h2,token,group){
       f.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
       document.getElementById('jok1').textContent=h1;document.getElementById('jok2').innerHTML=h2;
       if(token){var a=document.getElementById('jboard');a.href='my-challenge.html?t='+encodeURIComponent(token);a.hidden=false;}
+      if(group&&/^https:\/\/chat\.whatsapp\.com\//.test(group)){var w=document.getElementById('jgroup');w.href=group;w.hidden=false;}
       ok.scrollIntoView({behavior:'smooth',block:'center'});
     }
     if(!window.CG_API){
@@ -371,7 +372,7 @@ form>.f{flex:none}
         if(!res||!res.ok){reset();err.textContent=(res&&res.error)||'Something went wrong. Please try again.';return;}
         var em=g('email').replace(/[&<>"']/g,'');
         if(res.existing)return done("You're already in, "+first+'.','This email is already signed up, so we\'ve emailed your board link to <b>'+em+'</b> again. Check your inbox (and spam folder).');
-        done("You're in, "+first+'. '+pick.value+'.','We\'ve emailed your confirmation and your private board link to <b>'+em+'</b>. Your challenge starts on Friday 1 January, wherever you run. '+nudge,res.token);
+        done("You're in, "+first+'. '+pick.value+'.',(res.bib?'Your virtual bib is <b style="font-size:1.2em;color:#fff">'+String(res.bib).replace(/\D/g,'')+'</b>. ':'')+'We\'ve emailed your confirmation and your private board link to <b>'+em+'</b>. Your challenge starts on Friday 1 January, wherever you run. '+nudge,res.token,res.group);
       })
       .catch(function(){reset();err.textContent='We couldn\'t reach our server. Check your internet and try again, or message us on WhatsApp.';});
   });

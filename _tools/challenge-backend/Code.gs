@@ -141,12 +141,14 @@ function signup_(b) {
   }
   try { CacheService.getScriptCache().remove('stats'); } catch (x) {}
   sendEmail_(sh, row, 'welcome');
-  return { ok: true, token: token };
+  return { ok: true, token: token, bib: bib_(row - 1), group: WA_GROUP };
 }
 
 /* ---------- emails ---------- */
 const GREEN_NOIDA = 'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434';
-const WHATSAPP = 'https://wa.me/message/7CLF2CGXNVAXG1';
+const WHATSAPP = 'https://wa.me/message/7CLF2CGXNVAXG1'; // chat with Team Chasers
+const WA_GROUP = 'https://chat.whatsapp.com/Ecq257Iucn9E4dQy4UMCdY'; // challenge group: only sent to registered runners
+const bib_ = n => String(n).padStart(3, '0');
 const INSTAGRAM = 'https://www.instagram.com/chasersgroup';
 const IMG = SITE + '/assets/email/';
 
@@ -199,7 +201,7 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
   if (kind === 'again') {
     return {
       subject: 'Your Chasers Challenge board link',
-      html: wrap(`<tr><td style="padding:32px 28px"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:28px;line-height:1.05;text-transform:uppercase">Here's your board,<br>${first}.</div><div style="width:120px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 4px"></div><p style="font-size:16px;line-height:1.55;color:#2A2A2E">You're signed up for <b>${esc_(ch)}</b>. Tap the button to open your board, then keep this email: the button is your private link.</p><p style="margin:24px 0">${btn(link, 'Open my board', '#E30613', '#ffffff')}</p><p style="font-size:15px;color:#2A2A2E">${when === 'Your board is live.' ? 'Keep chasing.' : when + ' Keep chasing.'}</p></td></tr>`)
+      html: wrap(`<tr><td style="padding:32px 28px"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:28px;line-height:1.05;text-transform:uppercase">Here's your board,<br>${first}.</div><div style="width:120px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 4px"></div><p style="font-size:16px;line-height:1.55;color:#2A2A2E">You're signed up for <b>${esc_(ch)}</b>. Tap the button to open your board, then keep this email: the button is your private link.</p><p style="margin:24px 0">${btn(link, 'Open my board', '#E30613', '#ffffff')}</p><p style="margin:0 0 20px">${btn(WA_GROUP, 'Join the challenge WhatsApp group', '#25D366', '#0B0B0C')}</p><p style="font-size:15px;color:#2A2A2E">${when === 'Your board is live.' ? 'Keep chasing.' : when + ' Keep chasing.'}</p></td></tr>`)
     };
   }
 
@@ -208,7 +210,7 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
 <tr><td style="background:#0B0B0C;padding:28px 28px 32px;color:#F5F5F3">
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:36px;line-height:1.02;text-transform:uppercase;margin:0">You're in,<br>${first}.</div>
 <div style="width:140px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 16px"></div>
-${num ? `<div style="display:inline-block;background:#F5F5F3;color:#0B0B0C;border-radius:999px;padding:8px 16px;margin:0 0 16px;font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase">Chaser #${num} of ${MAX_RUNNERS}</div>` : ''}
+${num ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td style="background:#ffffff;border-radius:10px;border-top:8px solid #E30613;padding:8px 22px 10px;text-align:center"><div style="font-size:11px;font-weight:800;letter-spacing:.14em;color:#5C5C62;text-transform:uppercase">Virtual bib</div><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:40px;line-height:1;color:#0B0B0C;letter-spacing:.02em">${bib_(num)}</div><div style="font-size:10px;font-weight:700;color:#5C5C62;letter-spacing:.06em;text-transform:uppercase;margin-top:2px">Chasers Challenge 2027</div></td></tr></table>` : ''}
 <div style="font-size:17px;line-height:1.5;color:#D8D8DC">Day 1 is <b style="color:#fff">Friday 1 January</b>. ${when} Run it anywhere: your street, a park or a treadmill.</div>
 <div style="margin-top:24px">${btn(link, 'Open my board', '#E30613', '#ffffff')}</div>
 <div style="font-size:13px;color:#A8A8AE;margin-top:12px">This button is your private link. Keep this email, or bookmark your board.</div>
@@ -237,8 +239,8 @@ ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks 
 <tr><td style="padding:14px 28px 10px"><div style="background:#ffffff;border-radius:18px;padding:22px">
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:22px;text-transform:uppercase;margin-bottom:6px">Before 1 January</div>
 <p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:0 0 16px">Every chase is easier with a crew. Two things to do today:</p>
-<p style="margin:0 0 12px">${btn(WHATSAPP, 'Join us on WhatsApp', '#25D366', '#0B0B0C')}</p>
-<p style="font-size:14px;color:#5C5C62;margin:0 0 18px">Daily reminders, running buddies and race alerts from 10,000+ Chasers.</p>
+<p style="margin:0 0 12px">${btn(WA_GROUP, 'Join the challenge WhatsApp group', '#25D366', '#0B0B0C')}</p>
+<p style="font-size:14px;color:#5C5C62;margin:0 0 18px">Your challenge group: daily reminders, running buddies and race alerts.</p>
 <p style="margin:0 0 12px">${btn('https://wa.me/?text=' + shareText, 'Challenge a friend', '#0B0B0C', '#ffffff')}</p>
 <p style="font-size:14px;color:#5C5C62;margin:0">Send the challenge to one friend. It's free for them too${joined ? `, but only ${left} spot${left === 1 ? '' : 's'} are left` : ''}.</p>
 </div></td></tr>
@@ -310,7 +312,7 @@ function board_(t) {
   try { data = JSON.parse(r['Data'] || '{}'); } catch (x) {}
   return {
     ok: true, name: String(r['Name']).replace(/^'/, ''), challenge: r['Challenge'],
-    strava: String(r['Strava']).replace(/^'/, ''), approved: String(r['Approved'] || ''),
+    strava: String(r['Strava']).replace(/^'/, ''), approved: String(r['Approved'] || ''), bib: bib_(row - 1), group: WA_GROUP,
     data: data, today: todayIdx_()
   };
 }

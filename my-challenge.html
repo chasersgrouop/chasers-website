@@ -74,6 +74,8 @@ button{font:inherit;cursor:pointer}
 
 <div id="today" class="card" style="background:#0B0B0C;color:#F5F5F3"></div>
 
+<div id="wagroup" hidden class="card" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:2px solid #25D366"><div><b style="font-size:18px">Your challenge WhatsApp group</b><p class="note" style="margin-top:4px">Daily reminders, running buddies and race alerts.</p></div><a href="#" target="_blank" rel="noopener" class="pill" style="background:#25D366;color:#0B0B0C">Join the group</a></div>
+
 <div id="alert"></div>
 
 <section id="board" class="card"></section>
@@ -120,7 +122,7 @@ const BLOCKS=[{name:'Kick-off',s:0,e:2,km:20,days:3}];
 for(let k=1;k<=10;k++)BLOCKS.push({name:'Week '+k,s:3+7*(k-1),e:9+7*(k-1),km:50,days:5});
 const RUN_MIN=2;
 
-let runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678',approved:''};
+let runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678',approved:'',bib:'037',group:''};
 const Q=new URLSearchParams(location.search),DEMO=Q.has('demo'),TOKEN=Q.get('t')||'',API=window.CG_API||'';
 let st={ch:'d80',t:idx('2027-01-18'),ticks:{},km:{}};
 
@@ -145,7 +147,8 @@ function stat(label,val,sub){return `<div class="card st" style="flex:1 1 100px;
 function header(c){
   const first=runner.name.split(' ')[0];
   $('who').innerHTML=`<span>${esc(first)}</span><a ${/^https?:\/\//i.test(runner.strava)?'':'hidden '}href="${esc(runner.strava)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:#FC4C02;text-decoration:none">Strava ↗</a>`;
-  $('hchal').textContent=c.name;
+  $('hchal').textContent=c.name+(runner.bib?' · Virtual bib '+runner.bib:'');
+  const gw=$('wagroup');if(gw){gw.hidden=!runner.group;if(runner.group)gw.querySelector('a').href=runner.group;}
   const t=st.t;
   if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
   else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved. You finished as a Chaser.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
@@ -347,7 +350,7 @@ if(DEMO){
     if(!res.ok){gate(H('We couldn\'t open this board',esc(res.error||'This link may be wrong.')+' Enter your email and we\'ll send you the right link.'),true);return;}
     const key=Object.keys(CH).find(k=>CH[k].name===res.challenge);
     if(!key){gate(H('We couldn\'t open this board','Please message us on WhatsApp.'),false);return;}
-    runner={name:res.name||'Chaser',strava:res.strava||'',approved:res.approved||''};
+    runner={name:res.name||'Chaser',strava:res.strava||'',approved:res.approved||'',bib:String(res.bib||'').replace(/\D/g,''),group:/^https:\/\/chat\.whatsapp\.com\//.test(res.group||'')?res.group:''};
     st.ch=key;st.t=res.today;load(res.data||{});
     $('gate').hidden=true;$('app').hidden=false;render();
     if(window.CGPulse)CGPulse.load(API).then(s=>{if(s&&s.ok&&typeof s.joined==='number'){STATS=s;render();}}).catch(()=>{});
