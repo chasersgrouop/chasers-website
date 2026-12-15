@@ -152,7 +152,10 @@ const IMG = SITE + '/assets/email/';
 
 /** Builds the email for one runner. kind: 'welcome' or 'again'. */
 function buildEmail_(r, kind) {
-  const first = esc_(String(r['Name']).replace(/^'/, '').trim().split(/\s+/)[0] || 'Chaser');
+  // full name as typed, tidied: extra spaces removed; all-lowercase or ALL-CAPS names get capitals
+  let nm = String(r['Name']).replace(/^'/, '').trim().replace(/\s+/g, ' ');
+  if (nm === nm.toLowerCase() || nm === nm.toUpperCase()) nm = nm.toLowerCase().replace(/(^|[\s\-'.])(\S)/g, (m, p, c) => p + c.toUpperCase());
+  const first = esc_(nm || 'Chaser'); // greets by full name
   const ch = String(r['Challenge']);
   const c = CHALLENGES[ch] || { type: 'daily', n: 30 };
   const link = BOARD_URL + '?t=' + r['Token'];
@@ -233,7 +236,7 @@ ${race(IMG + 'chase-delhi.jpg', 'Chase Delhi Half Marathon', cdLine, 'Dwarka, De
 </table></td></tr>
 <tr><td style="padding:6px 28px 30px;font-size:16px;line-height:1.55;color:#2A2A2E">See you on the board, ${first}.<br><b>Keep chasing,<br>Team Chasers</b></td></tr>`;
 
-  return { subject: `You're in, ${first}! ${ch} starts Friday 1 January`, html: wrap(inner) };
+  return { subject: `You're in, ${nm || 'Chaser'}! ${ch} starts Friday 1 January`, html: wrap(inner) };
 }
 
 function sendEmail_(sh, row, kind) {
