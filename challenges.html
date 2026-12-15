@@ -24,8 +24,21 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 #jbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0B0B0C;color:#F5F5F3;border-bottom:1px solid #2A2A2E;transform:translateY(-100%);transition:transform .25s ease}
 #jbar.on{transform:none}
 #jbar .t3{display:none}
-#jbar .in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-@media (max-width:700px){#jbar .in{padding:8px 14px}#jbar .t2{display:none}#jbar .t3{display:inline}#jbar b{font-size:15px!important}#jbar .pill{padding:0 16px!important;font-size:13px!important}}
+#jbar .in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:14px}
+#jbar .jl{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
+#jbar .jt{font-family:'League Spartan',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;white-space:nowrap}
+#jbar .js{font-size:13px;color:#A8A8AE}
+#jbar .jj{background:#E30613;color:#fff;min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none}
+#jbar .jr{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 12px;border-radius:999px;border:1.5px solid #3A3A40;text-decoration:none;color:#F5F5F3;flex:none}
+#jbar .jr i{width:10px;height:10px;border-radius:50%;flex:none}
+#jbar .jr span{display:flex;flex-direction:column;line-height:1.15}
+#jbar .jr small{font-size:11px;font-weight:700;color:#A8A8AE;text-transform:uppercase;letter-spacing:.05em}
+#jbar .jr b{font-size:14px;white-space:nowrap}
+#jbar .jr em{font-style:normal;font-size:20px;color:#A8A8AE}
+@media (max-width:700px){#jbar .in{padding:8px 12px;gap:8px}#jbar .jl{display:none}#jbar .jj{margin-right:auto;padding:0 16px;font-size:13px}#jbar .jr{padding:3px 10px 3px 10px;gap:8px}#jbar .jr b{font-size:13px}#jbar .jr small{font-size:10px}}
+@media (max-width:430px){#jbar .jr em{display:none}}
+@media (max-width:360px){#jbar .jj{padding:0 12px;font-size:12px}}
+@media (max-width:340px){#jbar .in{padding:8px 8px;gap:6px}#jbar .jr small{display:none}#jbar .jr{padding:3px 10px}#jbar .jr b{font-size:12px}#jbar .jj{padding:0 10px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jbar{transition:none}}
 body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}a:hover{opacity:.85}
@@ -83,8 +96,9 @@ form>.f{flex:none}
 <body>
 
 <div id="jbar" aria-hidden="true"><div class="in">
-<span style="display:flex;flex-direction:column;line-height:1.2"><b style="font-family:'League Spartan',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;white-space:nowrap">Chasers Challenge<span class="t2"> 2027</span></b><span class="t2" style="font-size:13px;color:#A8A8AE">Free · virtual · starts Friday 1 January</span></span>
-<a href="#join" tabindex="-1" class="pill" style="background:#E30613;color:#fff;min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none"><span class="t2">Join the challenge</span><span class="t3">Join now</span></a>
+<div class="jl"><b class="jt">Chasers Challenge<span class="t2"> 2027</span></b><span class="t2 js">Free · virtual · starts Friday 1 January</span></div>
+<a href="#join" tabindex="-1" class="pill jj">Join the challenge</a>
+<a id="jrace" href="#" target="_blank" rel="noopener" tabindex="-1" class="jr" hidden><i id="jrdot"></i><span><small id="jrwhen">Upcoming race</small><b id="jrname"></b></span><em>›</em></a>
 </div></div>
 <header style="background:#0B0B0C;color:#F5F5F3;overflow-x:clip">
 <nav class="w" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
@@ -150,19 +164,6 @@ form>.f{flex:none}
 
 </div>
 <p style="margin:18px 0 0;font-size:15px;color:#47474D">Pick one challenge.</p>
-</section>
-
-<section class="w" style="padding-top:40px;padding-bottom:24px">
-<div style="background:#0B0B0C;color:#F5F5F3;border-radius:26px;padding:28px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
-<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="flex:1 1 440px;min-width:0;max-width:600px;display:block"><img src="assets/poster-chase-delhi.jpg" alt="Chase Delhi Half Marathon poster: 14 March 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K." width="1024" height="576" style="width:100%;height:auto;display:block;border-radius:16px"></a>
-<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0">
-<p style="margin:0;font-size:14px;font-weight:800;color:#FF8A00;text-transform:uppercase;letter-spacing:.06em">The peak of your challenge</p>
-<h2 class="ls" style="margin:8px 0 12px;font-size:clamp(28px,3.4vw,44px)">Finish your chase at Chase Delhi</h2>
-<p style="margin:0;font-size:17px;line-height:1.55;color:#D8D8DC">Want a race to aim for? Sunday 14 March 2027, Dwarka. Ten weeks of showing up, then one big morning. For 50K Weeks, race day is the finish line: it closes your final week. For Daily 3K, it's day 73, with one last week to go after it.</p>
-<p style="margin:10px 0 0;font-size:15px;color:#A8A8AE">21K, 10K, 5K and 3K fun run · 40% off until 28 February</p>
-<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" class="pill" style="background:#FF8A00;color:#0B0B0C;margin-top:22px">Register for Chase Delhi</a>
-</div>
-</div>
 </section>
 
 <section class="w" style="padding-top:56px;padding-bottom:24px">
@@ -301,8 +302,19 @@ form>.f{flex:none}
 <script>
 (function(){
   if(window.CG_API){var jh=document.getElementById('jhint');if(jh)jh.textContent="Free to join. We'll email you a confirmation and your private board link straight away.";}
+  (function(){
+    var R=[{d:'2027-01-31',n:'Green Noida HM',w:'Sun 31 Jan',c:'#8BC53F',u:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434'},
+           {d:'2027-03-14',n:'Chase Delhi HM',w:'Sun 14 Mar',c:'#FF8A00',u:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236'}];
+    var today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+    var r=R.filter(function(x){return x.d>=today})[0],a=document.getElementById('jrace');
+    if(!r||!a)return;
+    a.href=r.u;a.setAttribute('aria-label','Next race: '+r.n+', '+r.w+'. Register');
+    document.getElementById('jrname').textContent=r.n;
+    document.getElementById('jrwhen').textContent='Next race · '+r.w;
+    document.getElementById('jrdot').style.background=r.c;a.hidden=false;
+  })();
   (function(){var bar=document.getElementById('jbar'),hd=document.querySelector('header'),jn=document.getElementById('join');
-    var pastHead=false,atForm=false;function upd(){var on=pastHead&&!atForm;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1;}
+    var pastHead=false,atForm=false;function upd(){var on=pastHead&&!atForm;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a').forEach(function(x){x.tabIndex=on?0:-1});}
     if('IntersectionObserver' in window){new IntersectionObserver(function(e){pastHead=!e[0].isIntersecting;upd()}).observe(hd);
       new IntersectionObserver(function(e){atForm=e[0].isIntersecting;upd()},{rootMargin:'-20% 0px -20% 0px'}).observe(jn);}
   })();
