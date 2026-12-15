@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My challenge – Chasers Group</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/cg-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+.ls{font-family:'League Spartan',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.card{background:#fff;border-radius:22px;padding:28px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.lbl{margin:0;font-size:13px;font-weight:800;color:#5C5C62;text-transform:uppercase;letter-spacing:.05em}
+.num{font-family:'League Spartan',sans-serif;font-weight:900;font-size:40px;line-height:1;margin-top:6px}
+.bar{height:12px;border-radius:6px;background:#EDEDEA;overflow:hidden}.bar i{display:block;height:100%;background:#E30613;border-radius:6px;transition:width .3s}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;text-decoration:none;border:0}
+.note{font-size:14px;color:#5C5C62;line-height:1.5;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:700px){.w{padding:0 16px}.card{padding:20px}.num{font-size:30px}#stats{gap:8px}.card.st{padding:14px 12px!important}.st .lbl{font-size:11px}.st .note{font-size:12px}.tiles{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:6px!important}.tiles button{height:54px!important}.tiles b{font-size:18px!important}}
+</style>
+</head>
+<body>
+
+<div id="demo" style="background:#FFC23D;color:#0B0B0C;font-size:14px">
+<div class="w" style="padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
+<b>Demo board · not live · sample runs filled in</b>
+<label style="display:flex;gap:8px;align-items:center">Try as
+<select id="dch" style="min-height:36px;border-radius:8px;border:1.5px solid #0B0B0C;font:inherit;padding:0 8px;background:#fff">
+<option value="d30">Daily 3K · 30 days</option><option value="d80" selected>Daily 3K · 80 days</option><option value="w50">50K Weeks</option></select></label>
+<label style="display:flex;gap:8px;align-items:center">Pretend today is
+<input id="ddate" type="date" min="2026-12-20" max="2027-03-28" value="2027-01-18" style="min-height:36px;border-radius:8px;border:1.5px solid #0B0B0C;font:inherit;padding:0 8px;background:#fff"></label>
+</div>
+</div>
+
+<header style="background:#0B0B0C;color:#F5F5F3">
+<nav class="w" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+<a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/cg-mark.png" alt="" style="height:38px;width:auto;display:block"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:22px;line-height:1;letter-spacing:1px">CHASERS</span><span style="font-size:9px;font-weight:700;line-height:1;letter-spacing:3px">#CHASERSGROUP</span></span></a>
+<div style="display:flex;align-items:center;gap:16px;font-size:15px">
+<a href="challenges.html#rules" style="text-decoration:none">Rules</a>
+<span id="who" style="display:inline-flex;align-items:center;gap:10px;font-weight:700"></span>
+</div>
+</nav>
+<section class="w" style="padding-top:28px;padding-bottom:40px">
+<p id="hchal" style="margin:0 0 10px;font-size:15px;font-weight:700;color:#FF4D5A"></p>
+<h1 id="hgreet" class="ls" style="margin:0;font-size:clamp(38px,6vw,76px);line-height:.95"></h1>
+<p id="hsub" style="margin:14px 0 0;font-size:18px;line-height:1.5;color:#D8D8DC;max-width:640px"></p>
+</section>
+</header>
+
+<main class="w" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
+
+<div id="stats" class="row"></div>
+
+<div id="today" class="card" style="background:#0B0B0C;color:#F5F5F3"></div>
+
+<div id="alert"></div>
+
+<section id="board" class="card"></section>
+
+<section id="cdhm" style="background:#0B0B0C;color:#F5F5F3;border-radius:22px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="flex:1 1 300px;max-width:440px;display:block"><img src="assets/poster-chase-delhi.jpg" alt="Chase Delhi Half Marathon poster: 14 March 2027, Dwarka" width="1024" height="576" style="width:100%;height:auto;display:block;border-radius:14px"></a>
+<div style="flex:1 1 300px">
+<p style="margin:0;font-size:13px;font-weight:800;color:#FF8A00;text-transform:uppercase;letter-spacing:.06em">The peak of your challenge</p>
+<h2 class="ls" style="margin:6px 0 10px;font-size:clamp(26px,3vw,36px)">Chase Delhi Half Marathon</h2>
+<p id="cdtxt" style="margin:0;font-size:16px;line-height:1.55;color:#D8D8DC"></p>
+<a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" class="pill" style="background:#FF8A00;color:#0B0B0C;margin-top:18px">Register · 40% off till 28 Feb</a>
+</div>
+</section>
+
+<section class="card">
+<p class="lbl">How you finish</p>
+<div class="row" style="margin-top:14px;gap:12px">
+<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>1. Run on Strava</b><p class="note" style="margin-top:4px">Keep your activities visible to everyone.</p></div>
+<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>2. Tick it off here</b><p class="note" style="margin-top:4px">Today or yesterday. Older days lock at midnight.</p></div>
+<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava.</p></div>
+</div>
+</section>
+
+</main>
+
+<footer style="background:#0B0B0C;color:#A8A8AE">
+<div class="w" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px">
+<img src="assets/cg-lockup.png" alt="Chasers · #ChasersGroup" style="width:160px;height:auto;display:block">
+<p style="margin:0;align-self:center">Questions? WhatsApp us · © 2026 Chasers Group</p>
+</div>
+</footer>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0B0B0C;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
+
+<script>
+{
+const S=Date.UTC(2027,0,1),DAY=864e5;
+const iso=i=>new Date(S+i*DAY).toISOString().slice(0,10);
+const idx=s=>Math.round((Date.parse(s+'T00:00:00Z')-S)/DAY);
+const fmt=(i,o)=>new Date(S+i*DAY).toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o||{weekday:'short',day:'numeric',month:'short'}));
+const RACES={30:{n:'Green Noida HM',c:'#8BC53F'},72:{n:'Chase Delhi HM',c:'#FF8A00'}};
+const CH={
+ d30:{type:'daily',n:30,name:'Daily 3K · 30 days'},
+ d80:{type:'daily',n:80,name:'Daily 3K · 80 days'},
+ w50:{type:'weekly',n:73,name:'50K Weeks'}};
+const BLOCKS=[{name:'Kick-off',s:0,e:2,km:20,days:3}];
+for(let k=1;k<=10;k++)BLOCKS.push({name:'Week '+k,s:3+7*(k-1),e:9+7*(k-1),km:50,days:5});
+const RUN_MIN=2;
+
+const runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678'};
+let st={ch:'d80',t:idx('2027-01-18'),ticks:{},km:{}};
+
+function seed(){
+  st.ticks={};st.km={};
+  const t=st.t;
+  for(let i=0;i<Math.min(t-1,80);i++){ if(i!==9)st.ticks[i]=true; }
+  const pat=[8,0,10,6,12,0,15];
+  for(let i=0;i<Math.min(t-1,73);i++){
+    if(i<3){st.km[i]=[6,7,8][i];continue}
+    st.km[i]=pat[(i-3)%7];
+  }
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const e=$('toast');e.textContent=m;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2200)}
+const editable=(i,n)=>i>=0&&i<n&&i<=st.t&&i>=st.t-1;
+
+function stat(label,val,sub){return `<div class="card st" style="flex:1 1 100px;padding:20px 22px"><p class="lbl">${label}</p><div class="num">${val}</div>${sub?`<p class="note" style="margin-top:6px">${sub}</p>`:''}</div>`}
+
+function header(c){
+  const first=runner.name.split(' ')[0];
+  $('who').innerHTML=`<span>${esc(first)}</span><a href="${esc(runner.strava)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:#FC4C02;text-decoration:none">Strava ↗</a>`;
+  $('hchal').textContent=c.name;
+  const t=st.t;
+  if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
+  else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent='The challenge is over. Your board is with the Chasers team for approval.';}
+  else{$('hgreet').textContent='Keep chasing, '+first+'.';$('hsub').textContent=c.type==='daily'?`Day ${t+1} of ${c.n}. 3 km, every day.`:`${blockOf(t).name} · ${fmt(blockOf(t).s)} to ${fmt(blockOf(t).e)}.`;}
+  const ct=st.t<72?`Sunday 14 March, Dwarka. ${72-Math.max(st.t,0)} days to go.`:'Sunday 14 March, Dwarka.';
+  $('cdtxt').textContent=(c.type==='weekly'?'Race day is your finish line: it closes week 10. ':c.n===80?'Race day is day 73 of your challenge. ':'Done with January? Keep the habit going to race day. ')+ct;
+}
+const blockOf=i=>BLOCKS.find(b=>i>=b.s&&i<=b.e)||BLOCKS[BLOCKS.length-1];
+
+/* ---------- Daily 3K ---------- */
+function renderDaily(c){
+  const n=c.n,t=st.t,last=Math.min(t,n-1);
+  let done=0,missed=[];
+  for(let i=0;i<n;i++){if(st.ticks[i])done++;else if(i<t-1&&i<n)missed.push(i)}
+  let streak=0;for(let i=(st.ticks[last]?last:last-1);i>=0&&st.ticks[i];i--)streak++;
+  const left=Math.max(0,n-Math.max(t+1,0));
+  $('stats').innerHTML=stat('Days done',`${done}<span style="font-size:.5em;color:#8A8A90">/${n}</span>`,`<span class="bar" style="display:block;margin-top:4px"><i style="width:${done/n*100}%"></i></span>`)+stat('Current streak',streak,streak?'days in a row':'tick today to start one')+stat('Days left',left,t>=n?'challenge over':`finish ${fmt(n-1)}`);
+
+  const tc=$('today');
+  if(t<0){tc.innerHTML=`<p class="lbl" style="color:#A8A8AE">Day 1</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Friday 1 January</h2><p class="note" style="color:#C4C4C9">Starts in ${-t} day${-t>1?'s':''}.</p>`}
+  else if(t>=n){tc.innerHTML=`<p class="lbl" style="color:#A8A8AE">Status</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Waiting for approval</h2><p class="note" style="color:#C4C4C9">The Chasers team is checking your board against Strava. We'll email you the result.</p>`}
+  else{
+    const on=!!st.ticks[t];
+    tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+<div><p class="lbl" style="color:#A8A8AE">Today · ${fmt(t,{weekday:'long',day:'numeric',month:'long'})}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(30px,4vw,44px)">Day ${t+1} of ${n}</h2>${RACES[t]?`<p style="margin:8px 0 0;font-weight:800;color:${RACES[t].c}">Race day: ${RACES[t].n}. It counts!</p>`:''}</div>
+<button id="tickToday" class="pill" style="min-height:60px;font-size:17px;padding:0 28px;background:${on?'#F5F5F3':'#E30613'};color:${on?'#0B0B0C':'#fff'}">${on?'✓ Done today · tap to undo':'I ran 3 km today'}</button></div>
+${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#FFC23D;font-weight:700">Forgot yesterday? Tick ${fmt(t-1)} below before midnight tonight.</p>`:'<p class="note" style="color:#A8A8AE">One continuous run of 3 km or more, recorded on Strava.</p>'}`;
+    $('tickToday').onclick=()=>toggle(t,n);
+  }
+  $('alert').innerHTML=missed.length&&t<n?`<div class="card" style="border:2px solid #E30613"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b><p class="note">Missed days can't be ticked any more, so this challenge can't be completed. Keep going: every day you run still counts on the leaderboard.</p></div>`:'';
+
+  let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="ls" style="margin:0;font-size:30px">Your ${n}-day board</h2><p class="note" style="margin:0">Tap today or yesterday to tick it.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#E30613','#E30613','Done')}${legend('#fff','#0B0B0C','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#F5F5F3','#8BC53F','Green Noida')}${legend('#F5F5F3','#FF8A00','Chase Delhi')}</div>`;
+  const months=[['January',0,30],['February',31,58],['March',59,89]];
+  for(const [m,a,b] of months){
+    if(a>=n)break;
+    h+=`<p class="lbl" style="margin:22px 0 10px">${m}</p><div class="tiles" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">`;
+    for(let i=a;i<=Math.min(b,n-1);i++)h+=tile(i,n);
+    h+='</div>';
+  }
+  $('board').innerHTML=h;
+  $('board').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>toggle(+b.dataset.i,n));
+}
+function legend(bg,bd,t){return `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:${bg};border:2px solid ${bd}"></i>${t}</span>`}
+function tile(i,n){
+  const t=st.t,on=!!st.ticks[i],ed=editable(i,n),fut=i>t,miss=!on&&i<t-1,race=RACES[i];
+  let bg='#F5F5F3',fg='#0B0B0C',bd='#E4E4E2',op=1,mark='';
+  if(on){bg='#E30613';fg='#fff';bd='#E30613';mark='✓'}
+  else if(ed){bg='#fff';bd='#0B0B0C'}
+  else if(miss){fg='#A8A8AE';mark='✕'}
+  else if(fut){op=.55}
+  if(race&&!on)bd=race.c;
+  const today=i===t?'box-shadow:0 0 0 3px #FFC23D;':'';
+  const lab=`${fmt(i,{weekday:'long',day:'numeric',month:'long'})}, day ${i+1}${on?', done':ed?', can tick':miss?', missed':''}${race?', '+race.n:''}`;
+  return `<button type="button" ${ed?`data-i="${i}"`:'disabled'} aria-label="${lab}" aria-pressed="${on}" style="height:64px;border-radius:12px;border:2px solid ${bd};background:${bg};color:${fg};opacity:${op};${today}cursor:${ed?'pointer':'default'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
+<b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1">${new Date(S+i*DAY).getUTCDate()}</b><span style="font-size:11px;font-weight:700;opacity:.8">${mark||fmt(i,{weekday:'short'})}</span></button>`;
+}
+function toggle(i,n){
+  if(!editable(i,n))return;
+  st.ticks[i]=!st.ticks[i];
+  toast(st.ticks[i]?`Day ${i+1} ticked. Keep chasing!`:`Day ${i+1} unticked.`);
+  render();
+}
+
+/* ---------- 50K Weeks ---------- */
+function blockSum(b){let km=0,days=0;for(let i=b.s;i<=b.e;i++){const v=+st.km[i]||0;km+=v;if(v>=RUN_MIN)days++}return{km:Math.round(km*10)/10,days}}
+function blockState(b){
+  const s=blockSum(b),ok=s.km>=b.km&&s.days>=b.days,t=st.t;
+  if(t<b.s)return['Upcoming','#8A8A90','#F5F5F3'];
+  if(ok)return['Done','#fff','#E30613'];
+  if(t>b.e+1)return['Short','#C2001D','#FCEBEB'];
+  if(t===b.e+1)return['Closes tonight','#0B0B0C','#FFC23D'];
+  return['In progress','#0B0B0C','#FFC23D'];
+}
+function renderWeekly(c){
+  const t=st.t,cur=t<0?BLOCKS[0]:t>72?BLOCKS[10]:blockOf(t);
+  let total=0,doneB=0;BLOCKS.forEach(b=>{const s=blockSum(b);total+=s.km;if(s.km>=b.km&&s.days>=b.days)doneB++});
+  total=Math.round(total*10)/10;
+  $('stats').innerHTML=stat('Total km',`${total}<span style="font-size:.5em;color:#8A8A90">/520</span>`,`<span class="bar" style="display:block;margin-top:4px"><i style="width:${Math.min(100,total/520*100)}%"></i></span>`)+stat('Blocks done',`${doneB}<span style="font-size:.5em;color:#8A8A90">/11</span>`,'kick-off + 10 weeks')+stat('Race day',t<72?`${72-Math.max(t,0)} days`:'Done','Chase Delhi · finish line');
+
+  const s=blockSum(cur);
+  const tc=$('today');
+  if(t<0){tc.innerHTML=`<p class="lbl" style="color:#A8A8AE">Kick-off</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Fri 1 – Sun 3 January</h2><p class="note" style="color:#C4C4C9">Run all three days, 20 km in total. Starts in ${-t} day${-t>1?'s':''}.</p>`}
+  else if(t>72){tc.innerHTML=`<p class="lbl" style="color:#A8A8AE">Status</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Waiting for approval</h2><p class="note" style="color:#C4C4C9">The Chasers team is checking your board against Strava. We'll email you the result.</p>`}
+  else{
+    let days='';
+    const first=(t-1>=0&&t-1<cur.s)?t-1:cur.s;
+    for(let i=first;i<=cur.e;i++){
+      const ed=editable(i,73),v=st.km[i],race=RACES[i],fut=i>t;
+      days+=`<label style="flex:1 1 92px;display:flex;flex-direction:column;gap:6px;background:${i===t?'#1F1F22':'transparent'};border:1.5px solid ${race?race.c:'#2A2A2E'};border-radius:14px;padding:10px;opacity:${fut?.5:1}">
+<span style="font-size:13px;font-weight:700;color:${i===t?'#FFC23D':'#A8A8AE'}">${i===t?'Today':fmt(i,{weekday:'short'})} ${new Date(S+i*DAY).getUTCDate()}${i<cur.s?` · ${blockOf(i).name}`:''}</span>
+<span style="display:flex;align-items:baseline;gap:4px"><input type="number" inputmode="decimal" min="0" max="60" step="0.1" data-i="${i}" ${ed?'':'disabled'} value="${v?v:''}" placeholder="${fut?'–':'0'}" aria-label="Km on ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid ${ed?'#F5F5F3':'#2A2A2E'};background:${ed?'#fff':'transparent'};color:${ed?'#0B0B0C':'#F5F5F3'};font:800 20px 'League Spartan',sans-serif;padding:0 8px"><small style="color:#A8A8AE">km</small></span>
+${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</span>`:''}</label>`;
+    }
+    tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline"><div><p class="lbl" style="color:#A8A8AE">${cur.name} · ${fmt(cur.s)} – ${fmt(cur.e)}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(28px,4vw,40px)">${s.km} / ${cur.km} km</h2></div><p style="margin:0;font-weight:800">${s.days} / ${cur.days} run days</p></div>
+<div class="bar" style="margin:14px 0 6px;background:#2A2A2E"><i style="width:${Math.min(100,s.km/cur.km*100)}%"></i></div>
+<div class="bar" style="height:6px;margin-bottom:18px;background:#2A2A2E"><i style="width:${Math.min(100,s.days/cur.days*100)}%;background:#F5F5F3"></i></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">${days}</div>
+<p class="note" style="color:#A8A8AE">Enter today's or yesterday's km. A day counts as a run day from ${RUN_MIN} km. ${cur.km-s.km>0?`<b style="color:#F5F5F3">${Math.round((cur.km-s.km)*10)/10} km to go this ${cur.name==='Kick-off'?'kick-off':'week'}.</b>`:'<b style="color:#F5F5F3">Target hit. Nice.</b>'}</p>`;
+    tc.querySelectorAll('input[data-i]').forEach(inp=>inp.onchange=()=>{
+      const v=Math.max(0,Math.min(60,parseFloat(inp.value)||0));st.km[+inp.dataset.i]=v;
+      toast(v?`${v} km logged for ${fmt(+inp.dataset.i)}.`:'Cleared.');render();});
+  }
+  const short=BLOCKS.filter(b=>t>b.e+1&&!(blockSum(b).km>=b.km&&blockSum(b).days>=b.days));
+  $('alert').innerHTML=short.length&&t<=72?`<div class="card" style="border:2px solid #E30613"><b>${short.map(b=>b.name).join(', ')} came up short.</b><p class="note">Kilometres don't carry over, so this challenge can't be completed. Keep going: your km still count on the leaderboard.</p></div>`:'';
+
+  let rows='';
+  for(const b of BLOCKS){
+    const x=blockSum(b),[lab,fg,bg]=blockState(b),race=Object.keys(RACES).find(r=>r>=b.s&&r<=b.e);
+    rows+=`<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid #EDEDEA;${b===cur?'font-weight:700':''}">
+<b style="flex:0 0 84px">${b.name}</b><span style="flex:1 1 120px;font-size:14px;color:#47474D">${fmt(b.s,{day:'numeric',month:'short'})} – ${fmt(b.e,{day:'numeric',month:'short'})}${race?`<br><small style="color:${RACES[race].c};font-weight:800">${RACES[race].n}</small>`:''}</span>
+<span style="flex:1 1 150px;font-size:14px">${t<b.s?`${b.km} km`:`${x.km} / ${b.km} km · ${x.days}/${b.days} days`}</span>
+<span style="font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;color:${fg};background:${bg};white-space:nowrap">${lab}</span></div>`;
+  }
+  $('board').innerHTML=`<h2 class="ls" style="margin:0 0 6px;font-size:30px">Your weeks</h2><p class="note" style="margin:0 0 6px">Weeks run Monday to Sunday. Each needs ${50} km and ${5} run days.</p>${rows}`;
+}
+
+function render(){const c=CH[st.ch];header(c);c.type==='daily'?renderDaily(c):renderWeekly(c)}
+
+$('dch').onchange=e=>{st.ch=e.target.value;render()};
+$('ddate').onchange=e=>{if(!e.target.value)return;st.t=idx(e.target.value);seed();render()};
+seed();render();
+}
+</script>
+</body>
+</html>
