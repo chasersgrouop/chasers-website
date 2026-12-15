@@ -151,7 +151,10 @@ const INSTAGRAM = 'https://www.instagram.com/chasersgroup';
 const IMG = SITE + '/assets/email/';
 
 /** Builds the email for one runner. kind: 'welcome' or 'again'. */
-function buildEmail_(r, kind) {
+/** info: { num: this runner's sign-up number, joined: total sign-ups so far } */
+function buildEmail_(r, kind, info) {
+  info = info || {};
+  const num = +info.num || 0, joined = +info.joined || 0, left = Math.max(0, MAX_RUNNERS - joined);
   // full name as typed, tidied: extra spaces removed; all-lowercase or ALL-CAPS names get capitals
   let nm = String(r['Name']).replace(/^'/, '').trim().replace(/\s+/g, ' ');
   if (nm === nm.toLowerCase() || nm === nm.toUpperCase()) nm = nm.toLowerCase().replace(/(^|[\s\-'.])(\S)/g, (m, p, c) => p + c.toUpperCase());
@@ -159,8 +162,8 @@ function buildEmail_(r, kind) {
   const ch = String(r['Challenge']);
   const c = CHALLENGES[ch] || { type: 'daily', n: 30 };
   const link = BOARD_URL + '?t=' + r['Token'];
-  const left = -todayIdx_();
-  const when = left > 1 ? `${left} days to go.` : left === 1 ? 'Starts tomorrow!' : left === 0 ? 'Day 1 is today!' : 'Your board is live.';
+  const left0 = -todayIdx_();
+  const when = left0 > 1 ? `${left0} days to go.` : left0 === 1 ? 'Starts tomorrow!' : left0 === 0 ? 'Day 1 is today!' : 'Your board is live.';
   const tee = String(r['T-shirt'] || '').replace(/^'/, '');
 
   const btn = (href, text, bg, fg) => `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:15px 28px;border-radius:999px">${text}</a>`;
@@ -205,6 +208,7 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
 <tr><td style="background:#0B0B0C;padding:28px 28px 32px;color:#F5F5F3">
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:36px;line-height:1.02;text-transform:uppercase;margin:0">You're in,<br>${first}.</div>
 <div style="width:140px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 16px"></div>
+${num ? `<div style="display:inline-block;background:#F5F5F3;color:#0B0B0C;border-radius:999px;padding:8px 16px;margin:0 0 16px;font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase">Chaser #${num} of ${MAX_RUNNERS}</div>` : ''}
 <div style="font-size:17px;line-height:1.5;color:#D8D8DC">Day 1 is <b style="color:#fff">Friday 1 January</b>. ${when} Run it anywhere: your street, a park or a treadmill.</div>
 <div style="margin-top:24px">${btn(link, 'Open my board', '#E30613', '#ffffff')}</div>
 <div style="font-size:13px;color:#A8A8AE;margin-top:12px">This button is your private link. Keep this email, or bookmark your board.</div>
@@ -214,6 +218,16 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
 <p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:12px 6px 0">${plan}</p>
 ${c.type === 'weekly' ? `<p style="font-size:15px;line-height:1.55;margin:10px 6px 0;background:#ffffff;border-radius:12px;padding:12px 14px"><b>Your Chasers T-shirt${tee ? ' (size ' + esc_(tee) + ')' : ''}</b> comes with 50K Weeks. We'll share the details soon.</p>` : ''}
 </td></tr>
+${joined ? `<tr><td style="padding:18px 22px 0"><div style="background:#0B0B0C;border-radius:18px;padding:18px 16px 14px;color:#F5F5F3">
+<div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase;padding:0 6px 8px">The pack so far · Chasers pulse</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="33%" style="padding:4px 6px;vertical-align:top"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1">${joined}<span style="font-size:15px;color:#A8A8AE">/${MAX_RUNNERS}</span></div><div style="font-size:12px;color:#C4C4C9;margin-top:4px">Chasers joined</div></td>
+<td width="33%" style="padding:4px 6px;vertical-align:top"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1;color:${left <= 20 ? '#FF4D5A' : '#F5F5F3'}">${left}</div><div style="font-size:12px;color:#C4C4C9;margin-top:4px">spots left</div></td>
+<td width="33%" style="padding:4px 6px;vertical-align:top"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:30px;line-height:1">${left0 > 0 ? left0 : 'Day ' + (1 - left0)}</div><div style="font-size:12px;color:#C4C4C9;margin-top:4px">${left0 > 0 ? 'days to Day 1' : 'of the challenge today'}</div></td>
+</tr></table>
+<div style="height:8px;border-radius:4px;background:#2A2A2E;margin:12px 6px 8px;overflow:hidden"><div style="height:8px;width:${Math.min(100, Math.round(joined / MAX_RUNNERS * 100))}%;background:#E30613;border-radius:4px"></div></div>
+<div style="font-size:13px;color:#C4C4C9;padding:0 6px">Only ${MAX_RUNNERS} Chasers get in. Watch the live pulse on <a href="${link}" style="color:#fff;font-weight:700">your board</a>.</div>
+</div></td></tr>` : ''}
 <tr><td style="padding:22px 28px 6px"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:24px;text-transform:uppercase;margin-bottom:14px">How it works</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${step(1, 'Run and record on Strava', 'Use Strava, or any watch or app that syncs to it. Keep your activities visible to everyone.')}
@@ -226,7 +240,7 @@ ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks 
 <p style="margin:0 0 12px">${btn(WHATSAPP, 'Join us on WhatsApp', '#25D366', '#0B0B0C')}</p>
 <p style="font-size:14px;color:#5C5C62;margin:0 0 18px">Daily reminders, running buddies and race alerts from 10,000+ Chasers.</p>
 <p style="margin:0 0 12px">${btn('https://wa.me/?text=' + shareText, 'Challenge a friend', '#0B0B0C', '#ffffff')}</p>
-<p style="font-size:14px;color:#5C5C62;margin:0">Send the challenge to one friend. It's free for them too.</p>
+<p style="font-size:14px;color:#5C5C62;margin:0">Send the challenge to one friend. It's free for them too${joined ? `, but only ${left} spot${left === 1 ? '' : 's'} are left` : ''}.</p>
 </div></td></tr>
 <tr><td style="padding:26px 28px 8px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;color:#E30613;text-transform:uppercase">Give your challenge a race day</div>
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:26px;line-height:1.05;text-transform:uppercase;margin:6px 0 16px">Two big mornings on your calendar</div>
@@ -242,7 +256,7 @@ ${race(IMG + 'chase-delhi.jpg', 'Chase Delhi Half Marathon', cdLine, 'Dwarka, De
 function sendEmail_(sh, row, kind) {
   const r = rowObj_(sh, row);
   if (MailApp.getRemainingDailyQuota() < 1) { sh.getRange(row, C['Email sent']).setValue('Pending'); return false; }
-  const m = buildEmail_(r, kind);
+  const m = buildEmail_(r, kind, { num: row - 1, joined: sh.getLastRow() - 1 });
   try {
     MailApp.sendEmail({ to: r['Email'], subject: m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
     if (kind === 'welcome') sh.getRange(row, C['Email sent']).setValue('Yes');
@@ -256,7 +270,7 @@ function sendEmail_(sh, row, kind) {
 /** Run this by hand to see the three welcome emails in the groupchasers inbox. */
 function sendTestEmails() {
   Object.keys(CHALLENGES).forEach(ch => {
-    const m = buildEmail_({ Name: 'Test Chaser', Challenge: ch, Token: '0'.repeat(32), 'T-shirt': 'M', Email: REPLY_TO }, 'welcome');
+    const m = buildEmail_({ Name: 'Test Chaser', Challenge: ch, Token: '0'.repeat(32), 'T-shirt': 'M', Email: REPLY_TO }, 'welcome', { num: 37, joined: 37 });
     MailApp.sendEmail({ to: REPLY_TO, subject: '[TEST] ' + m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
   });
 }
