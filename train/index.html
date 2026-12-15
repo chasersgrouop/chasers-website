@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train for your race · Chasers Group</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Free tools for Chasers runners: a week-by-week training plan counted down to your race day, a race-time predictor and a pace planner with km splits.">
+<meta property="og:title" content="Train for your race · Chasers Group">
+<meta property="og:description" content="Your week-by-week plan to race day, a finish-time predictor and a pace planner with km splits.">
+<meta property="og:image" content="https://chasersgroup.com/assets/poster-green-noida-wide.jpg">
+<meta property="og:url" content="https://chasersgroup.com/train/">
+<link rel="icon" type="image/png" href="../assets/cg-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--p:#141416;--p2:#1C1C20;--line:#2A2A2E;--tx:#F5F5F3;--mut:#A8A8AE;--soft:#C9C9CE;--red:#E30613;--acc:#D4F213;--ink:#0B1730}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.d{font-family:'League Spartan',sans-serif;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:.95;margin:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.stripe{position:relative;display:inline-block;white-space:nowrap}
+.stripe::after{content:"";position:absolute;left:1%;right:-4%;bottom:-.05em;height:.085em;background:linear-gradient(90deg,var(--red) 0%,var(--red) 55%,transparent 100%);transform:skewX(-30deg)}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:16px;min-height:72px}
+header .home img{height:40px;width:auto;display:block}
+header .r{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:600}
+header .r a{text-decoration:none;padding:10px 0}
+.hero{padding:56px 0 28px;overflow-x:clip}
+.hero h1{font-size:clamp(40px,6vw,78px)}
+.hero p{margin:20px 0 0;font-size:18px;line-height:1.55;color:var(--soft);max-width:680px}
+.tabs{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:10px;padding-top:12px;padding-bottom:12px}
+.tabs a{flex:1 1 0;max-width:360px;text-decoration:none;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line)}
+.tabs b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase}
+.tabs small{display:block;margin-top:3px;font-size:13px;color:var(--mut);font-weight:600}
+.tabs a[aria-selected="true"]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.tabs a[aria-selected="true"] small{color:#47474D}
+body:not(.show-pace) .t-pace{display:none!important}body.show-pace .t-plan{display:none!important}
+section.blk{padding:40px 0 80px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h2{font-family:'League Spartan',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;margin:0 0 18px}
+.f{margin-bottom:18px}
+.f>label,.f>span.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+select,input[type=number]{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--p2);color:var(--tx);font:600 16px Inter,sans-serif;padding:0 14px}
+select:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--p2);color:var(--tx);font:700 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.time{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time div{position:relative}
+.time input{padding-right:34px}
+.time span{position:absolute;right:12px;top:14px;color:var(--mut);font-weight:700;font-size:14px}
+.note{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+.out{min-width:0}
+.sum{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.sum div{flex:1 1 150px;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sum b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:34px;line-height:1;color:var(--acc)}
+.sum span{display:block;margin-top:6px;font-size:13.5px;color:var(--soft);line-height:1.4}
+.alert{margin-bottom:16px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--acc);background:rgba(212,242,19,.07);font-size:15px;line-height:1.5}
+.alert b{color:var(--acc)}
+.phases{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:0 0 8px}
+.phases i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-bottom:18px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.weeks{display:flex;flex-direction:column;gap:10px}
+.wk{display:grid;grid-template-columns:120px 1fr 130px;gap:16px;align-items:center;background:var(--p);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px}
+.wk.now{outline:2px solid var(--tx)}
+.wk .when b{display:block;font-weight:800;font-size:15px}
+.wk .when span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.wk .ph{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.wk .key{margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.wk .km{text-align:right}
+.wk .km b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:24px;line-height:1}
+.wk .km span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
+td.n{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
+tr.hl td{background:rgba(212,242,19,.06)}
+tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+.tbl{background:var(--p);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tbl+.tbl,.tbl+h3,.panel+.tbl{margin-top:18px}
+.out h3{font-family:'League Spartan',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;margin:28px 0 12px}
+.splits{max-height:520px;overflow:auto}
+.bus{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--tx);color:var(--bg)}
+.bus b{font-family:'League Spartan',sans-serif;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
+.bus span{font-size:15px;line-height:1.45;font-weight:600}
+.small{font-size:13px;color:var(--mut);line-height:1.5}
+footer{border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--mut)}
+footer img{width:140px;height:auto;display:block}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration:none;padding:6px 0}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .w{padding:0 18px}header .r{display:none}
+ .hero{padding:36px 0 20px}.hero p{font-size:16px}
+ .tabs .w{gap:8px}.tabs a{padding:10px 12px}.tabs b{font-size:15px}.tabs small{font-size:11.5px}
+ .panel{padding:20px}
+ .wk{grid-template-columns:1fr auto;gap:8px 12px;padding:12px 14px}
+ .wk .when{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}
+ .wk .when span{margin:0}
+ .btn{width:100%}
+ th,td{padding:10px}
+}
+@media print{
+ header,.tabs,.hero p,.panel,.acts,footer,.no-print{display:none!important}
+ body{background:#fff;color:#000}.wk,.sum div{background:#fff;border-color:#ccc;break-inside:avoid}.grid{display:block}
+ .wk .key,.sum span,.wk .when span,.wk .km span{color:#333}.sum b{color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="home" href="../index.html"><img src="../assets/cg-lockup.png" alt="Chasers Group home"></a>
+<div class="r"><a href="../index.html#calendar">Races</a><a href="../results.html">Results</a><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a></div>
+</div></header>
+
+<section class="hero"><div class="w">
+<p class="eyebrow">Free tools for Chasers</p>
+<h1 class="d">Train for <span class="stripe">your race.</span></h1>
+<p>Pick your race and get a week-by-week plan counted down to race day. Then predict your finish time and plan your pace, km by km.</p>
+</div></section>
+
+<nav class="tabs" aria-label="Training tools"><div class="w">
+<a href="#plan" data-t="plan" aria-selected="true"><b>Race plan</b><small>Week by week to race day</small></a>
+<a href="#pace" data-t="pace" aria-selected="false"><b>Time &amp; pace</b><small>Predict your time · plan your splits</small></a>
+</div></nav>
+
+<!-- ============ PLAN ============ -->
+<section class="blk t-plan" id="plan"><div class="w grid">
+<div class="panel">
+<h2>Your race</h2>
+<div class="f"><label for="race">Race</label><select id="race"></select></div>
+<div class="f"><span class="lb">Distance</span><div class="chips" id="dist"></div></div>
+<div class="f"><span class="lb">Your running so far</span><div class="chips" id="lvl">
+<button type="button" data-v="0" aria-pressed="false">New to running</button>
+<button type="button" data-v="1" aria-pressed="true">I run regularly</button>
+<button type="button" data-v="2" aria-pressed="false">Experienced racer</button></div></div>
+<div class="f"><span class="lb">Runs per week</span><div class="chips" id="rpw">
+<button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="6" aria-pressed="false">6</button></div></div>
+<p class="note">General guidance, not medical advice. If you're new to exercise or have a health condition, see a doctor before you start. Stop and rest if something hurts.</p>
+</div>
+<div class="out" id="planOut"></div>
+</div></section>
+
+<!-- ============ PACE ============ -->
+<section class="blk t-pace" id="pace"><div class="w grid">
+<div>
+<div class="panel">
+<h2>Predict your time</h2>
+<div class="f"><span class="lb">A recent race or time trial</span><div class="chips" id="pd"></div></div>
+<div class="f"><span class="lb">Your time</span><div class="time">
+<div><input type="number" id="ph" min="0" max="9" inputmode="numeric" aria-label="Hours"><span>h</span></div>
+<div><input type="number" id="pm" min="0" max="59" inputmode="numeric" aria-label="Minutes"><span>m</span></div>
+<div><input type="number" id="ps" min="0" max="59" inputmode="numeric" aria-label="Seconds"><span>s</span></div></div></div>
+<p class="note">Uses the Riegel formula (T2 = T1 × (D2 ÷ D1)<sup>1.06</sup>). It's a guide, not a promise: longer races also need long runs in training.</p>
+</div>
+<div class="panel" style="margin-top:18px">
+<h2>Plan your pace</h2>
+<div class="f"><span class="lb">Race distance</span><div class="chips" id="td"></div></div>
+<div class="f"><span class="lb">Target time</span><div class="time">
+<div><input type="number" id="th" min="0" max="9" inputmode="numeric" aria-label="Target hours"><span>h</span></div>
+<div><input type="number" id="tm" min="0" max="59" inputmode="numeric" aria-label="Target minutes"><span>m</span></div>
+<div><input type="number" id="ts" min="0" max="59" inputmode="numeric" aria-label="Target seconds"><span>s</span></div></div></div>
+<div class="f"><span class="lb">How to run it</span><div class="chips" id="sp">
+<button type="button" data-v="even" aria-pressed="true">Even pace</button><button type="button" data-v="neg" aria-pressed="false">Faster second half</button></div></div>
+<button type="button" class="btn ghost" id="usePred" style="width:100%">Use my predicted time</button>
+</div>
+</div>
+<div class="out" id="paceOut"></div>
+</div></section>
+
+<footer><div class="w">
+<a href="../index.html"><img src="../assets/cg-lockup.png" alt="Chasers · #ChasersGroup"></a>
+<nav><a href="../green-noida-half-marathon.html">Green Noida HM</a><a href="../chase-delhi-half-marathon.html">Chase Delhi HM</a><a href="../chase-10k-noida.html">Chase 10K Noida</a><a href="https://www.instagram.com/chasersgroup">Instagram @chasersgroup</a></nav>
+<span>© 2026 Chasers Group</span>
+</div></footer>
+
+<script>
+(function(){
+var RACES=[
+ {id:'gn',name:'Green Noida Half Marathon 2.0',short:'Green Noida HM',date:'2027-01-31',acc:'#D4F213',page:'../green-noida-half-marathon.html',reg:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434',dists:[[21.0975,'21.1K'],[10.5,'10.5K'],[5,'5K'],[2,'2K fun run']]},
+ {id:'cd',name:'Chase Delhi Half Marathon 2027',short:'Chase Delhi HM',date:'2027-03-14',acc:'#FF8A00',page:'../chase-delhi-half-marathon.html',reg:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236',dists:[[21.0975,'21.1K'],[10,'10K'],[5,'5K'],[3,'3K fun run']]},
+ {id:'c10',name:'Chase 10K Noida 3.0',short:'Chase 10K Noida',date:'2027-09-19',acc:'#19C6F5',page:'../chase-10k-noida.html',reg:'',dists:[[10,'10K'],[5,'5K'],[2,'2K fun run']]}
+];
+var PH={base:'#6B7280',build:'#E30613',peak:'#D4F213',taper:'#19C6F5',race:'#F5F5F3'};
+var PN={base:'Base',build:'Build',peak:'Peak',taper:'Taper',race:'Race week'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function $(i){return document.getElementById(i)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('cg-train-'+k));localStorage.setItem('cg-train-'+k,JSON.stringify(v))}catch(e){return null}}
+function fmtD(d){return d.getDate()+' '+MON[d.getMonth()]}
+function day0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
+function chips(el,cb){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb(b.dataset.v)})}
+function sel(el){var b=el.querySelector('[aria-pressed="true"]');return b?b.dataset.v:null}
+function setSel(el,v){var hit=false;[].forEach.call(el.querySelectorAll('button'),function(x){var on=String(x.dataset.v)===String(v);if(on)hit=true;x.setAttribute('aria-pressed',on?'true':'false')});if(!hit&&el.firstElementChild)el.firstElementChild.setAttribute('aria-pressed','true')}
+function r1(x){return Math.round(x*2)/2}
+
+/* ---------- PLAN ---------- */
+var raceSel=$('race'),distEl=$('dist'),lvlEl=$('lvl'),rpwEl=$('rpw');
+var today=day0(new Date());
+RACES.forEach(function(r){if(day0(r.date+'T00:00:00')>=today){var o=document.createElement('option');o.value=r.id;o.textContent=r.name+' · '+fmtD(new Date(r.date+'T00:00:00'))+' '+r.date.slice(0,4);raceSel.appendChild(o)}});
+function race(){return RACES.filter(function(r){return r.id===raceSel.value})[0]}
+function fillDist(keep){var r=race();distEl.innerHTML='';r.dists.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.dataset.v=d[0];b.textContent=d[1];b.setAttribute('aria-pressed',i===0?'true':'false');distEl.appendChild(b)});if(keep)setSel(distEl,keep)}
+var s0=store('plan')||{};
+if(s0.race&&[].some.call(raceSel.options,function(o){return o.value===s0.race}))raceSel.value=s0.race;
+fillDist(s0.dist);if(s0.lvl!=null)setSel(lvlEl,s0.lvl);if(s0.rpw)setSel(rpwEl,s0.rpw);
+raceSel.addEventListener('change',function(){fillDist();plan()});
+chips(distEl,plan);chips(lvlEl,plan);chips(rpwEl,plan);
+
+function keyRun(ph,lvl,fun){
+ if(ph==='race')return 'Two short, easy runs early in the week. Rest the day before. Race day is Sunday: start slower than you want to.';
+ if(ph==='taper')return 'Run less, keep it easy, with a few short bursts at race pace. Sleep well and eat well.';
+ if(ph==='down')return 'An easier week: shorter runs so your body can recover and get stronger.';
+ if(fun)return ['Walk-run: 1 min easy jog, 1 min walk. Have fun with it.','Jog a little longer each time; walk whenever you need to.','Try jogging the full distance at an easy pace.'][ph==='base'?0:ph==='build'?1:2];
+ var T={base:['Walk-run: 2 min run, 1 min walk. Easy enough to talk.','Easy runs, plus 6 × 20 s quick strides once a week.','Easy runs, plus 8 × 20 s strides and one hilly run.'],
+  build:['Once a week: 4–6 × 1 min a little faster, 2 min easy between.','Tempo: 15–20 min comfortably hard, once a week.','Tempo: 20–30 min comfortably hard, or 6–8 hill repeats.'],
+  peak:['Run 1–2 km at your race pace in the middle of one run.','Race pace: 3 × 2 km at goal pace, 2 min easy between.','Race pace: 4–5 × 2 km at goal pace, or a steady 8–10 km.']};
+ return T[ph][lvl];
+}
+function plan(){
+ var r=race(),D=parseFloat(sel(distEl)),lvl=+sel(lvlEl),rpw=+sel(rpwEl),label=distEl.querySelector('[aria-pressed="true"]').textContent;
+ store('plan',{race:r.id,dist:D,lvl:lvl,rpw:rpw});
+ document.documentElement.style.setProperty('--acc',r.acc);
+ var rd=day0(r.date+'T00:00:00'),days=Math.round((rd-today)/864e5),wk=Math.max(1,Math.ceil((days+1)/7));
+ var fun=D<=3,hm=D>20;
+ var peakT=fun?[3,4,5][lvl]:D<=5?[5,7,9][lvl]:D<=10.5?[10,13,15][lvl]:[16,19,22][lvl];
+ if(fun)peakT=Math.max(peakT,D+1);
+ var startL=Math.max(fun?1.5:2,peakT*[0.4,0.55,0.65][lvl]);
+ var maxW=hm?18:D>=10?12:D>=5?10:6,minW=hm?[12,10,8][lvl]:D>=10?[8,6,5][lvl]:D>=5?[6,5,4][lvl]:3;
+ var taperN=hm?2:1,shown=Math.min(wk,maxW),trainN=Math.max(0,shown-taperN),step=Math.max(1,peakT*0.12);
+ var weeks=[],prev=null,i;
+ for(i=0;i<trainN;i++){
+  var f=trainN===1?1:i/(trainN-1),t=startL+(peakT-startL)*f,down=(i+1)%4===0&&i<trainN-1;
+  if(prev!==null&&!down)t=Math.min(t,prev+step);
+  var L=down?(prev||t)*0.8:t;if(!down)prev=L;
+  var ph=trainN<3?(i===trainN-1?'peak':'build'):(f<0.4?'base':f<0.75?'build':'peak');
+  weeks.push({ph:ph,down:down,long:r1(L)});
+ }
+ var peakReached=prev===null?startL:prev;
+ if(hm&&shown>=2)weeks.push({ph:'taper',long:r1(peakReached*0.65)});
+ if(!hm&&shown>=2&&taperN>1)weeks.push({ph:'taper',long:r1(peakReached*0.6)});
+ weeks.push({ph:'race',long:D});
+ while(weeks.length>shown)weeks.shift();
+ var share={3:0.45,4:0.36,5:0.3,6:0.26}[rpw];
+ var first=new Date(rd);first.setDate(first.getDate()-7*weeks.length+1);
+ var html='',cnt={base:0,build:0,peak:0,taper:0,race:0},maxLong=0;
+ weeks.forEach(function(w,k){
+  cnt[w.ph]++;if(w.ph!=='race')maxLong=Math.max(maxLong,w.long);
+  var st=new Date(first);st.setDate(st.getDate()+7*k);var en=new Date(st);en.setDate(en.getDate()+6);
+  var isNow=today>=day0(st)&&today<=day0(en),tot=w.ph==='race'?null:Math.max(w.long+2,Math.round(w.long/share));
+  var c=PH[w.ph],lab=w.down?'Easier week':PN[w.ph];
+  html+='<div class="wk'+(isNow?' now':'')+'" style="--c:'+c+'"><div class="when"><b>Week '+(k+1)+(isNow?' · now':'')+'</b><span>'+fmtD(st)+' – '+fmtD(en)+'</span></div>'+
+   '<div><span class="ph">'+lab+'</span><div class="key">'+keyRun(w.down?'down':w.ph,lvl,fun)+'</div></div>'+
+   (w.ph==='race'?'<div class="km"><b>'+label+'</b><span>race on '+fmtD(rd)+'</span></div>':'<div class="km"><b>'+w.long+' km</b><span>long run · about '+tot+' km in the week</span></div>')+'</div>';
+ });
+ var tot=weeks.length,bar=['base','build','peak','taper','race'].filter(function(p){return cnt[p]}).map(function(p){return '<i style="width:'+(cnt[p]/tot*100)+'%;background:'+PH[p]+'"></i>'}).join('');
+ var leg=['base','build','peak','taper','race'].filter(function(p){return cnt[p]}).map(function(p){return '<span style="--c:'+PH[p]+'">'+PN[p]+' · '+cnt[p]+' wk</span>'}).join('');
+ var alert='';
+ if(wk>maxW){var sd=new Date(first);alert='<div class="alert"><b>You have time.</b> This plan starts on '+fmtD(sd)+'. Until then, run easy 2–3 times a week and keep it fun.</div>'}
+ else if(wk<minW){alert='<div class="alert"><b>Only '+wk+' week'+(wk>1?'s':'')+' to go.</b> That\'s short for the '+label+' at this level, so the plan builds gently and your longest run stays at '+maxLong+' km. Run the race at a comfortable pace and walk when you need to'+(D>5&&r.dists.length>2?', or think about a shorter distance':'')+'.</div>'}
+ var reg=r.reg?'<a class="btn red" href="'+r.reg+'">Register for '+r.short+'</a>':'<a class="btn red" href="'+r.page+'">See '+r.short+'</a>';
+ $('planOut').innerHTML='<div class="sum"><div><b>'+Math.max(0,days)+'</b><span>days to '+r.short+'</span></div><div><b>'+tot+'</b><span>week plan to race day</span></div><div><b>'+maxLong+' km</b><span>your longest training run</span></div></div>'+alert+
+  '<div class="phases">'+bar+'</div><div class="legend">'+leg+'</div><div class="weeks">'+html+'</div>'+
+  '<div class="acts"><button type="button" class="btn ghost" onclick="window.print()">Print or save as PDF</button>'+reg+'<a class="btn ghost" href="#pace" data-go="pace">Plan my race pace</a></div>'+
+  '<p class="note">Long runs are at an easy, chatty pace. "About X km in the week" is your total over '+rpw+' runs. Miss a week? Don\'t make it up: carry on from where the plan is now.</p>';
+}
+
+/* ---------- PACE ---------- */
+var DLIST=[[5,'5K'],[10,'10K'],[10.5,'10.5K'],[21.0975,'Half marathon'],[42.195,'Marathon']];
+var pd=$('pd'),td=$('td');
+DLIST.forEach(function(d,i){[pd,td].forEach(function(el,j){if(el===pd&&d[0]===10.5)return;var b=document.createElement('button');b.type='button';b.dataset.v=d[0];b.textContent=d[1];b.setAttribute('aria-pressed','false');el.appendChild(b)})});
+var BUS={21.0975:[[2,0],[2,10],[2,20],[2,30],[2,40]],10:[[1,0],[1,5],[1,10],[1,15]],10.5:[[1,0],[1,5],[1,10],[1,15]],5:[[0,25],[0,30],[0,35],[0,40]]};
+function secs(h,m,s){return (+$(h).value||0)*3600+(+$(m).value||0)*60+(+$(s).value||0)}
+function hms(t,force){t=Math.round(t);var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h||force?h+':'+('0'+m).slice(-2):m)+':'+('0'+s).slice(-2)}
+function pace(t,d){return hms(t/d)+'/km'}
+function hm(t){t=Math.round(t/60);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function setT(p,t){t=Math.round(t);$(p+'h').value=Math.floor(t/3600);$(p+'m').value=Math.floor(t%3600/60);$(p+'s').value=t%60}
+var s1=store('pace')||{d1:5,t1:1800,d2:21.0975,t2:null,sp:'even'};
+setSel(pd,s1.d1);setT('p',s1.t1);setSel(td,s1.d2);setSel($('sp'),s1.sp);
+var pred=function(d2){var d1=+sel(pd),t1=secs('ph','pm','ps');return t1>0?t1*Math.pow(d2/d1,1.06):0};
+setT('t',s1.t2||pred(+s1.d2)||0);
+chips(pd,calc);chips(td,function(){calc()});chips($('sp'),calc);
+['ph','pm','ps','th','tm','ts'].forEach(function(i){$(i).addEventListener('input',calc)});
+$('usePred').addEventListener('click',function(){var p=pred(+sel(td));if(p){setT('t',p);calc()}});
+function calc(){
+ var d1=+sel(pd),t1=secs('ph','pm','ps'),d2=+sel(td),t2=secs('th','tm','ts'),sp=sel($('sp'));
+ store('pace',{d1:d1,t1:t1,d2:d2,t2:t2,sp:sp});
+ var out='';
+ if(t1>0){
+  out+='<h3 style="margin-top:0">Your predicted times</h3><div class="tbl"><table><thead><tr><th>Distance</th><th>Predicted time</th><th>Pace</th></tr></thead><tbody>';
+  DLIST.forEach(function(d){var t=t1*Math.pow(d[0]/d1,1.06);out+='<tr'+(d[0]===d2?' class="hl"':'')+'><td>'+d[1]+(d[0]===d1?' (your race)':'')+'</td><td class="n">'+hms(t,d[0]>20)+'</td><td class="n">'+pace(t,d[0])+'</td></tr>'});
+  out+='</tbody></table></div>';
+ }
+ if(t2>0){
+  var lab=td.querySelector('[aria-pressed="true"]').textContent,avg=t2/d2,full=Math.floor(d2),rows='',cum=0,half=d2/2;
+  var pk=function(km){return sp==='neg'?(km<=half?avg*1.015:avg*0.985):avg};
+  var marks=[];for(var k=1;k<=full;k++)marks.push(k);if(d2-full>0.01)marks.push(d2);
+  var last=0;marks.forEach(function(m){var seg=m-last,mid=last+seg/2;cum+=pk(mid)*seg;last=m;
+   var big=(m%5===0&&m>0)||m===d2||(d2>20&&Math.abs(m-half)<0.6&&m===Math.round(half));
+   rows+='<tr'+(big?' class="hl"':'')+'><td>'+(m===d2?'Finish ('+(Math.round(d2*100)/100)+' km)':m+' km')+'</td><td class="n">'+hms(pk(mid))+'</td><td class="n">'+hms(cum,d2>20)+'</td></tr>'});
+  var kmh=(d2/(t2/3600)).toFixed(1);
+  out+='<h3>Your pace plan · '+lab+' in '+hms(t2,d2>20)+'</h3><div class="sum"><div><b>'+hms(avg)+'</b><span>average pace per km</span></div><div><b>'+kmh+'</b><span>km per hour</span></div>'+(sp==='neg'?'<div><b>'+hms(avg*1.015)+' → '+hms(avg*0.985)+'</b><span>first half → second half, per km</span></div>':'')+'</div>';
+  var b=BUS[d2];
+  if(b){var best=null;b.forEach(function(x){var s=x[0]*3600+x[1]*60;if(best===null||Math.abs(s-t2)<Math.abs(best-t2))best=s});
+   var all=b.map(function(x){var t=x[0]*3600+x[1]*60;return d2>20?hm(t):Math.round(t/60)+' min'}).join(', ');
+   out+='<div class="bus"><b>'+(d2>20?hm(best):Math.round(best/60)+' min')+'</b><span>is the Chasers pacer bus closest to your target. Look for the pacer flag at the start. Pacer buses for this distance: '+all+'.</span></div>';}
+  out+='<h3>Split by split</h3><div class="tbl splits"><table><thead><tr><th>At</th><th>Pace</th><th>Clock time</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  out+='<p class="note">Tip: start the first 2 km a little slower than plan, settle into your pace, then push in the last 3 km.</p>';
+ }
+ if(!out)out='<div class="panel"><p class="small" style="margin:0">Enter a recent race time on the left to see your predicted times, or a target time to get your splits.</p></div>';
+ $('paceOut').innerHTML=out;
+}
+
+/* ---------- TABS ---------- */
+var tabs=[].slice.call(document.querySelectorAll('.tabs a'));
+function setTab(t){document.body.classList.toggle('show-pace',t==='pace');tabs.forEach(function(a){a.setAttribute('aria-selected',a.dataset.t===t?'true':'false')});
+ document.title=(t==='pace'?'Time & pace planner':'Race plan')+' · Train for your race · Chasers Group'}
+function go(t,href){history.replaceState(null,'',href);setTab(t);var y=document.querySelector('.tabs').offsetTop;if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
+tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.t,a.getAttribute('href'))})});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go,a.getAttribute('href'))});
+var qs=new URLSearchParams(location.search);
+if(qs.get('race')&&[].some.call(raceSel.options,function(o){return o.value===qs.get('race')})){raceSel.value=qs.get('race');fillDist()}
+setTab(location.hash==='#pace'?'pace':'plan');
+plan();calc();
+})();
+</script>
+</body>
+</html>
