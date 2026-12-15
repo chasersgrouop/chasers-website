@@ -192,7 +192,7 @@ Chasers Challenge 2027 is free and virtual. You got this email because you signe
   }
 
   const inner = `
-<tr><td style="padding:0"><img src="${IMG}hero.jpg" width="600" alt="Chasers at the start line of Green Noida Half Marathon" style="display:block;width:100%;height:auto;border:0"></td></tr>
+<tr><td style="padding:0"><img src="${IMG}hero-chasers.jpg" width="600" alt="Chasers runners in CHASER T-shirts, thumbs up before the start" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="background:#0B0B0C;padding:28px 28px 32px;color:#F5F5F3">
 <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase">Chasers Challenge 2027 · ${esc_(ch)}</div>
 <div style="font-size:34px;line-height:1.05;font-weight:900;text-transform:uppercase;margin:10px 0 12px">You're in, ${first}.</div>
