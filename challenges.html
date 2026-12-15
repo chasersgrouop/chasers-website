@@ -85,9 +85,9 @@ form>.f{flex:none}
 </nav>
 <section class="w" style="padding-top:48px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end">
 <div style="flex:999 1 560px;min-width:0">
-<p style="margin:0 0 18px;font-size:15px;font-weight:600;color:#A8A8AE">Chasers Challenge 2027 · starts Friday, 1 January</p>
+<p style="margin:0 0 18px;font-size:15px;font-weight:600;color:#A8A8AE">Chasers Challenge 2027 · virtual, run from anywhere · starts Friday, 1 January</p>
 <h1 class="ls" style="margin:0;font-size:clamp(48px,7.5vw,108px);line-height:.92">Show up.<br><span class="cg-stripe" style="color:#F5F5F3">Keep chasing.</span></h1>
-<p style="margin:24px 0 0;max-width:600px;font-size:19px;line-height:1.55;color:#D8D8DC">Two ways to chase the new year: run 3 km every day with no days off, or stack 50 km a week with two rest days built in. 50K Weeks finishes on the start line of Chase Delhi Half Marathon on 14 March.</p>
+<p style="margin:24px 0 0;max-width:600px;font-size:19px;line-height:1.55;color:#D8D8DC">Two ways to chase the new year: run 3 km every day with no days off, or stack 50 km a week with two rest days built in. Run wherever you are: your street, a park or a treadmill. 50K Weeks closes on 14 March, Chase Delhi Half Marathon race day.</p>
 </div>
 <div style="flex:1 1 320px;min-width:0;border:1px solid #2A2A2E;border-radius:22px;padding:28px">
 <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#A8A8AE">Day 1 starts in</p>
@@ -140,7 +140,7 @@ form>.f{flex:none}
 <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0">
 <p style="margin:0;font-size:14px;font-weight:800;color:#FF8A00;text-transform:uppercase;letter-spacing:.06em">The peak of your challenge</p>
 <h2 class="ls" style="margin:8px 0 12px;font-size:clamp(28px,3.4vw,44px)">Finish your chase at Chase Delhi</h2>
-<p style="margin:0;font-size:17px;line-height:1.55;color:#D8D8DC">Sunday 14 March 2027, Dwarka. Ten weeks of showing up, then one big morning. For 50K Weeks, race day is the finish line: it closes your final week. For Daily 3K, it's day 73, with one last week to go after it.</p>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#D8D8DC">Want a race to aim for? Sunday 14 March 2027, Dwarka. Ten weeks of showing up, then one big morning. For 50K Weeks, race day is the finish line: it closes your final week. For Daily 3K, it's day 73, with one last week to go after it.</p>
 <p style="margin:10px 0 0;font-size:15px;color:#A8A8AE">21K, 10K, 5K and 3K fun run · 40% off until 28 February</p>
 <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" class="pill" style="background:#FF8A00;color:#0B0B0C;margin-top:22px">Register for Chase Delhi</a>
 </div>
@@ -200,6 +200,7 @@ form>.f{flex:none}
 <h2 class="ls">Rules for <span class="cg-stripe">everyone</span></h2>
 <div class="card">
 <ul class="rules">
+<li><b>This is a virtual challenge.</b> Run anywhere: your street, a park, a track or a treadmill.</li>
 <li><b>A day runs from 12:00 AM to 11:59 PM India time.</b> A run counts on the day it starts.</li>
 <li><b>Every run must be on Strava.</b> Record with Strava itself, or with any watch or app that syncs to Strava (Garmin, Apple Watch, Nike Run Club and others). Treadmill runs count if your watch records the distance.</li>
 <li><b>Keep your Strava activities visible to everyone</b> until the challenge is approved, so the Chasers team can check them.</li>
@@ -311,7 +312,7 @@ form>.f{flex:none}
     window.location.href='mailto:groupchasers@gmail.com?subject='+encodeURIComponent('Challenge sign-up: '+g('name')+' ('+picks.join(' + ')+')')+'&body='+encodeURIComponent(body);
     f.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
     document.getElementById('jok1').textContent="You're in, "+(g('name').split(' ')[0]||'Chaser')+'. '+picks.join(' + ')+'.';
-    document.getElementById('jok2').innerHTML=(g('cdhm')==='Yes'?'See you at the start line. Make Chase Delhi on 14 March the peak of your challenge too. ':'Make Chase Delhi on 14 March the peak of your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">register here</a>. ')+'Your email app has opened with your details: press Send to confirm your spot.';
+    document.getElementById('jok2').innerHTML='Your email app has opened with your details: press Send to confirm your spot. Your challenge starts on Friday 1 January, wherever you run. '+(g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">see the race</a>.');
   });
 })();
 </script>
