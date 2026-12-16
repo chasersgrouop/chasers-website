@@ -250,7 +250,7 @@ ${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks 
 <tr><td style="padding:22px 28px 4px"><div style="background:#0B0B0C;border-radius:18px;padding:24px 22px;color:#F5F5F3;text-align:center">
 <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase">Tell the world</div>
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase;margin:6px 0 14px">Your Challenge Accepted poster</div>
-<a href="${posterLink}"><img src="${IMG}poster-sample.jpg" width="260" alt="Sample Challenge Accepted poster with a runner, name and virtual bib" style="display:block;margin:0 auto;width:260px;max-width:80%;height:auto;border:0;border-radius:12px"></a>
+<a href="${posterLink}"><img src="${IMG}poster-sample.jpg" width="260" alt="Challenge Accepted poster template: add your photo, name and virtual bib" style="display:block;margin:0 auto;width:260px;max-width:80%;height:auto;border:0;border-radius:12px"></a>
 <p style="font-size:15px;line-height:1.55;color:#D8D8DC;margin:16px 0 18px">Add your photo and your poster is ready for Instagram and WhatsApp, with your name${num ? ' and virtual bib' : ''} already on it. Post it, tag <b style="color:#fff">@chasersgroup</b> and use <b style="color:#fff">#ChasersChallenge2027</b>.</p>
 ${btn(posterLink, 'Make my poster', '#E30613', '#ffffff')}
 </div></td></tr>
