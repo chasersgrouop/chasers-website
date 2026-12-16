@@ -35,6 +35,12 @@ a{color:inherit}
 .cc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 40% at 100% 0%,#E30613aa 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#9a9aa870 0%,transparent 70%);filter:blur(30px)}
 .cc--light::after{background:radial-gradient(45% 40% at 100% 0%,#E3061366 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#0b0b0c30 0%,transparent 70%)}
 .cc>*{position:relative;z-index:1}
+/* faint race photos behind some sections (16 Dec, Abhishek: "10–15% visible, just through the shades") */
+.cc>.ph{position:absolute;inset:0;z-index:0;background:var(--ph) center/cover no-repeat;filter:grayscale(1) contrast(1.1);opacity:.17;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%)}
+.cc>.ph.r{-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 60%),linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 15%,#000 60%),linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-composite:intersect}
+.cc--light>.ph{opacity:.13;mix-blend-mode:multiply}
+@media (max-width:700px){.cc>.ph,.cc>.ph.r{opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%)}.cc--light>.ph,.cc--light>.ph.r{opacity:.12}}
 .sec{padding:84px 0}
 .cc-h{font-family:var(--cc-head);font-weight:800;letter-spacing:-.025em;line-height:1.06;margin:0}
 .cc-h--xl{font-size:clamp(48px,8vw,104px)}
@@ -137,6 +143,7 @@ form>.f{flex:none}
 </div></div>
 
 <header class="cc">
+<div class="ph r" aria-hidden="true" style="--ph:url(assets/photos/hero-start-mono.jpg)"></div>
 <nav class="w nav">
 <a href="index.html" aria-label="Chasers Group home"><img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup"></a>
 <div class="cg-sublinks">
@@ -204,6 +211,7 @@ form>.f{flex:none}
 </section>
 
 <section class="cc sec">
+<div class="ph" aria-hidden="true" style="--ph:url(assets/photos/hero-crowd-mono.jpg)"></div>
 <div class="w">
 <h2 class="cc-h cc-h--l">Your <span class="cc-u">calendar.</span></h2>
 <p class="lead" style="margin-top:14px">The dates to know, for each challenge.</p>
@@ -267,6 +275,7 @@ form>.f{flex:none}
 </section>
 
 <section id="join" class="cc sec">
+<div class="ph" aria-hidden="true" style="--ph:url(assets/photos/hero-medals-mono.jpg)"></div>
 <div class="w">
 <h2 class="cc-h cc-h--l">Join the <span class="cc-u">challenge.</span></h2>
 <p class="lead" style="margin-top:14px">Free. Takes two minutes. Your virtual bib and private board link arrive by email.</p>
@@ -306,6 +315,7 @@ form>.f{flex:none}
 </section>
 
 <section class="cc cc--light sec">
+<div class="ph r" aria-hidden="true" style="--ph:url(assets/photos/hero-team-mono.jpg)"></div>
 <div class="w">
 <h2 class="cc-h cc-h--l">Only <span style="color:var(--cc-red)">200</span> spots.</h2>
 <div class="cc-boxes" style="margin-top:30px">
