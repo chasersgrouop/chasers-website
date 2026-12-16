@@ -16,235 +16,266 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+/* Chasers Challenge 2027 · "Line" theme (approved 16 Dec 2026) */
+:root{--cc-black:#0B0B0C;--cc-white:#F5F5F3;--cc-red:#E30613;--cc-grey:#A8A8AE;--cc-radius-box:22px;--cc-radius-pill:999px;
+  --cc-head:'Plus Jakarta Sans',system-ui,sans-serif;--cc-body:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-#jbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0B0B0C;color:#F5F5F3;border-bottom:1px solid #2A2A2E;transform:translateY(-100%);transition:transform .25s ease}
-#jbar.on{transform:none}
-#jbar .t3{display:none}
-#jbar .in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:14px}
-#jbar .jl{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
-#jbar .jt{font-family:'League Spartan',sans-serif;font-weight:900;font-size:17px;text-transform:uppercase;white-space:nowrap}
-#jbar .js{font-size:13px;color:#A8A8AE}
-#jbar .jj{background:#E30613;color:#fff;min-height:44px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none}
-#jbar .jr{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 12px;border-radius:999px;border:1.5px solid #3A3A40;text-decoration:none;color:#F5F5F3;flex:none}
-#jbar .jr i{width:10px;height:10px;border-radius:50%;flex:none}
-#jbar .jr span{display:flex;flex-direction:column;line-height:1.15}
-#jbar .jr small{font-size:11px;font-weight:700;color:#A8A8AE;text-transform:uppercase;letter-spacing:.05em}
-#jbar .jr b{font-size:14px;white-space:nowrap}
-#jbar .jr em{font-style:normal;font-size:20px;color:#A8A8AE}
-@media (max-width:700px){#jbar .in{padding:8px 12px;gap:8px}#jbar .jl{display:none}#jbar .jj{margin-right:auto;padding:0 16px;font-size:13px}#jbar .jr{padding:3px 10px 3px 10px;gap:8px}#jbar .jr b{font-size:13px}#jbar .jr small{font-size:10px}}
-@media (max-width:430px){#jbar .jr em{display:none}}
-@media (max-width:360px){#jbar .jj{padding:0 12px;font-size:12px}}
-@media (max-width:340px){#jbar .in{padding:8px 8px;gap:6px}#jbar .jr small{display:none}#jbar .jr{padding:3px 10px}#jbar .jr b{font-size:12px}#jbar .jj{padding:0 10px;font-size:11px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jbar{transition:none}}
-body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}a:hover{opacity:.85}
-.w{max-width:1280px;margin:0 auto;padding:0 32px}
-.ls{font-family:'League Spartan',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.025em}
-h2.ls{margin:0 0 24px;font-size:clamp(30px,3.8vw,48px);line-height:1}
-.cg-stripe{position:relative;display:inline-block;white-space:nowrap}
-.cg-stripe::after{content:"";position:absolute;left:1%;right:-4%;bottom:-.05em;height:.085em;border-radius:.05em;background:linear-gradient(90deg,#E30613 0%,#E30613 55%,transparent 100%);transform:skewX(-30deg);pointer-events:none}
-.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;text-decoration:none}
-.card{background:#fff;border-radius:22px;padding:32px}
-.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#0B0B0C;color:#F5F5F3}
-.big{font-family:'League Spartan',sans-serif;font-weight:900;font-size:64px;line-height:.9}
-.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.rules li{position:relative;padding-left:28px;font-size:16px;line-height:1.55}
-.rules li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:4px;background:#E30613;transform:skewX(-30deg)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E4E4E2;vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5C5C62}
-tr.kick td{background:#F5F5F3}
-tr.race td{background:#FFF3E3}
-tr.race td:first-child{box-shadow:inset 4px 0 0 #FF8A00}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--cc-black);color:var(--cc-white);font-family:var(--cc-body);overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+.cc{position:relative;overflow:hidden;background:var(--cc-black);color:var(--cc-white);font-family:var(--cc-body)}
+.cc--light{background:var(--cc-white);color:var(--cc-black)}
+.cc::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-60deg,transparent 0 58px,#ffffff0a 58px 60px)}
+.cc--light::before{background:repeating-linear-gradient(-60deg,transparent 0 58px,#0000000a 58px 60px)}
+.cc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 40% at 100% 0%,#E30613aa 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#9a9aa870 0%,transparent 70%);filter:blur(30px)}
+.cc--light::after{background:radial-gradient(45% 40% at 100% 0%,#E3061366 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#0b0b0c30 0%,transparent 70%)}
+.cc>*{position:relative;z-index:1}
+.sec{padding:84px 0}
+.cc-h{font-family:var(--cc-head);font-weight:800;letter-spacing:-.025em;line-height:1.06;margin:0}
+.cc-h--xl{font-size:clamp(48px,8vw,104px)}
+.cc-h--l{font-size:clamp(36px,5vw,64px)}
+.cc-h--m{font-size:clamp(28px,3.2vw,40px)}
+.cc-num{font-family:var(--cc-head);font-weight:800;color:var(--cc-red);letter-spacing:-.04em;line-height:1}
+.cc-u{position:relative;white-space:nowrap}
+.cc-u::after{content:"";position:absolute;left:0;right:-2%;bottom:-.08em;height:.11em;background:linear-gradient(90deg,var(--cc-red) 65%,transparent);transform:skewX(-30deg)}
+.cc-pill{display:inline-flex;align-items:center;gap:10px;border-radius:var(--cc-radius-pill);font-family:var(--cc-head);font-weight:700;white-space:nowrap;padding:.6em 1.1em .5em;font-size:16px;text-decoration:none}
+.cc-pill--red{background:var(--cc-red);color:#fff}
+.cc-pill--line{border:2px solid #ffffff55}
+.cc--light .cc-pill--line{border-color:#0b0b0c55}
+.cc-pill--solid{background:var(--cc-white);color:var(--cc-black)}
+.cc--light .cc-pill--solid{background:var(--cc-black);color:var(--cc-white)}
+.cc-cta{display:inline-flex;align-items:center;border-radius:999px;background:var(--cc-red);color:#fff;font-family:var(--cc-head);font-weight:700;font-size:18px;padding:16px 28px 14px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.cc-cta:hover{filter:brightness(1.1)}
+.cc-boxes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cc-box{border-radius:var(--cc-radius-box);padding:22px 26px;border:2px solid #ffffff30;background:#ffffff0a;min-width:0}
+.cc--light .cc-box{border-color:#0b0b0c26;background:#0b0b0c08}
+.cc-box>b{display:block;font-family:var(--cc-head);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.cc-box>span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--cc-grey)}
+.cc--light .cc-box>span{color:#55555B}
+.cc-box.hot{border-color:var(--cc-red)}
+.cc-streak{display:flex;gap:6px}
+.cc-streak i{flex:1;height:44px;border-radius:3px;transform:skewX(-20deg);background:#ffffff26}
+.cc--light .cc-streak i{background:#0b0b0c22}
+.cc-streak i.on{background:var(--cc-red)}
+.cc-streak+small{display:block;margin-top:10px;font:600 14px var(--cc-body);color:var(--cc-grey)}
+.lead{font-size:19px;line-height:1.55;color:#D8D8DC;max-width:620px;margin:22px 0 0}
+.cc--light .lead{color:#3A3A40}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.panel{border-radius:28px;padding:30px;border:2px solid #0b0b0c26;background:#ffffffb3;display:flex;flex-direction:column;gap:20px;min-width:0}
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.kick{font-size:14px}
+.tag-mini{display:inline-block;margin-top:10px;font:700 12px var(--cc-head);letter-spacing:.02em;border-radius:999px;padding:4px 10px 3px;border:1.5px solid currentColor}
+.tag-mini.red{background:var(--cc-red);border-color:var(--cc-red);color:#fff}
+.med{width:1.15em;height:1.15em;flex:none}
+/* countdown */
 .cd{display:flex;gap:18px}
 .cd div{text-align:center}
-.cd b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:48px;line-height:1;color:#E30613}
-.cd span{font-size:12px;color:#A8A8AE;text-transform:uppercase;letter-spacing:.06em}
-.ms{display:flex;flex-direction:column;border-left:3px solid #E4E4E2;margin-left:6px}
-.m{position:relative;padding:0 0 18px 22px;display:grid;grid-template-columns:110px 1fr;gap:2px 12px}
-.m:last-child{padding-bottom:0}
-.m::before{content:"";position:absolute;left:-8.5px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #0B0B0C}
-.m b{font-size:16px}.m span{font-size:13px;font-weight:700;color:#5C5C62;align-self:center}
-.m p{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:#47474D}
-.m.fin::before{background:#E30613;border-color:#E30613}.m.fin p{color:#0B0B0C;font-weight:700}
-.m.race::before{background:#FF8A00;border-color:#FF8A00}.m.race p{color:#0B0B0C;font-weight:700}
-.m.race2::before{background:#8BC53F;border-color:#8BC53F}
-tr.race2 td{background:#F1F8E6}tr.race2 td:first-child{box-shadow:inset 4px 0 0 #8BC53F}
-td small{font-size:13px;color:#47474D}
-td:first-child{white-space:nowrap}
-.ch{padding:0 32px}
-@media (max-width:700px){.ch{padding:0 22px}}
-label{font-size:14px;font-weight:700}
-input,select,textarea{min-height:54px;padding:0 16px;border-radius:12px;border:1.5px solid #D0D0CC;background:#fff;font:inherit;font-size:16px;width:100%}
+.cd b{display:block;font-family:var(--cc-head);font-weight:800;font-size:46px;line-height:1;letter-spacing:-.03em}
+.cd span{font-size:12px;color:var(--cc-grey);text-transform:uppercase;letter-spacing:.06em}
+/* header */
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.nav img{height:46px;width:auto;display:block}
+.cg-sublinks{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:500}
+.cg-sublinks a{text-decoration:none;padding:12px 0}
+.cg-sublinks a:hover{color:#fff}
+.cg-sublinks a.cur{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--cc-red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end;padding-top:40px;padding-bottom:84px}
+/* sticky bar */
+#jbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0B0B0Cf2;color:var(--cc-white);border-bottom:1px solid #ffffff1f;transform:translateY(-100%);transition:transform .25s ease;backdrop-filter:blur(6px)}
+#jbar.on{transform:none}
+#jbar .in{max-width:1240px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:14px}
+#jbar .jl{display:flex;flex-direction:column;line-height:1.2;margin-right:auto;min-width:0}
+#jbar .jt{font-family:var(--cc-head);font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+#jbar .js{font-size:13px;color:var(--cc-grey)}
+#jbar .jj{font-size:15px;padding:12px 20px 10px;flex:none}
+#jbar .jr{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 12px;border-radius:999px;border:2px solid #ffffff40;text-decoration:none;flex:none}
+#jbar .jr i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--cc-red)}
+#jbar .jr span{display:flex;flex-direction:column;line-height:1.15}
+#jbar .jr small{font-size:11px;font-weight:600;color:var(--cc-grey)}
+#jbar .jr b{font-family:var(--cc-head);font-size:14px;white-space:nowrap}
+#jbar .jr em{font-style:normal;font-size:20px;color:var(--cc-grey)}
+/* calendar */
+.weeks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.weeks .cc-box{padding:16px 18px}
+.weeks .cc-box b{font-size:18px}
+.weeks .cc-box span{font-size:14px;margin-top:4px}
+/* form (on dark) */
+label{font-size:14px;font-weight:600}
+input,select,textarea{min-height:54px;padding:0 16px;border-radius:14px;border:2px solid #ffffff30;background:#F5F5F3;color:#0B0B0C;font:inherit;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--cc-red);outline-offset:1px}
 textarea{padding:14px 16px;line-height:1.5;resize:vertical}
 .f{display:flex;flex-direction:column;gap:8px;flex:1 1 240px;min-width:0}
+.f small{font-size:13px;color:var(--cc-grey);line-height:1.45}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 form>.f{flex:none}
-.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #0B0B0C;border-radius:16px;padding:16px 18px;cursor:pointer;flex:1 1 260px;background:#fff}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #ffffff40;border-radius:var(--cc-radius-box);padding:16px 18px;cursor:pointer;flex:1 1 260px;background:#ffffff0a}
 .opt input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#E30613}
-.opt b{display:block;font-size:17px}
-.opt.off{opacity:.38;cursor:not-allowed;border-style:dashed}
-.opt.on{background:#0B0B0C;color:#F5F5F3}.opt.on small{color:#C4C4C9}
-.opt small{display:block;font-size:14px;color:#5C5C62;margin-top:2px;line-height:1.4}
-@media (max-width:700px){.w{padding:0 18px}.card{padding:22px}.cg-sublinks{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important}.cd b{font-size:36px}.big{font-size:52px}th,td{padding:10px 8px;font-size:14px}}
+.opt b{display:block;font-family:var(--cc-head);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.opt small{display:block;font-size:14px;color:var(--cc-grey);margin-top:2px;line-height:1.4}
+.opt.off{opacity:.35;cursor:not-allowed;border-style:dashed}
+.opt.on{background:var(--cc-white);color:var(--cc-black);border-color:var(--cc-white)}.opt.on small{color:#55555B}
+@media (max-width:900px){.hero{grid-template-columns:1fr;align-items:start}}
+@media (max-width:700px){.w{padding:0 18px}.sec{padding:60px 0}.cc-box>b{font-size:20px}.cg-sublinks{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important}.nav .cc-cta{font-size:15px;padding:12px 18px 10px}.nav img{height:40px}.cd b{font-size:36px}.cd{gap:14px}.panel{padding:20px;border-radius:22px}.cc-box{padding:18px 20px}.cc-streak{gap:4px}.cc-streak i{height:34px}.lead{font-size:17px}
+  #jbar .in{padding:8px 12px;gap:8px}#jbar .jl{display:none}#jbar .jj{margin-right:auto;padding:11px 16px 9px;font-size:14px}#jbar .jr{padding:3px 10px;gap:8px}#jbar .jr b{font-size:13px}#jbar .jr small{font-size:10px}}
+@media (max-width:430px){#jbar .jr em{display:none}}
+@media (max-width:360px){#jbar .jj{padding:10px 12px 8px;font-size:13px}}
+@media (max-width:340px){#jbar .in{padding:8px;gap:6px}#jbar .jr small{display:none}#jbar .jr b{font-size:12px}#jbar .jj{padding:9px 10px 7px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jbar{transition:none}}
 </style>
 </head>
 <body>
 
 <div id="jbar" aria-hidden="true"><div class="in">
-<div class="jl"><b class="jt">Chasers Challenge<span class="t2"> 2027</span></b><span class="t2 js">Free · finisher medal · starts Friday 1 January</span></div>
-<a href="#join" tabindex="-1" class="pill jj">Join the challenge</a>
+<div class="jl"><b class="jt">Chasers Challenge 2027</b><span class="js">Free · finisher medal · starts Friday 1 January</span></div>
+<a href="#join" tabindex="-1" class="cc-cta jj">Join free →</a>
 <a id="jrace" href="#" target="_blank" rel="noopener" tabindex="-1" class="jr" hidden><i id="jrdot"></i><span><small id="jrwhen">Upcoming race</small><b id="jrname"></b></span><em>›</em></a>
 </div></div>
-<header style="background:#0B0B0C;color:#F5F5F3;overflow-x:clip">
-<nav class="w" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/cg-mark.png" alt="" style="height:40px;width:auto;display:block"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;line-height:1;letter-spacing:1px">CHASERS</span><span style="font-size:9.5px;font-weight:700;line-height:1;letter-spacing:3.1px">#CHASERSGROUP</span></span></a>
-<div class="cg-sublinks" style="display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:500">
-<a href="index.html#races" style="text-decoration:none;padding:12px 0">Races</a>
-<a href="results.html" style="text-decoration:none;padding:12px 0">Results</a>
-<a href="challenges.html" style="text-decoration:none;padding:12px 0;color:#FF4D5A">Challenge</a>
-<a href="index.html#club" style="text-decoration:none;padding:12px 0">Be a Chaser</a>
-<a href="partners.html" style="text-decoration:none;padding:12px 0">Partners</a>
-<a href="event-management.html" style="text-decoration:none;padding:12px 0;color:#FFC23D;font-weight:800">Organise your event</a>
+
+<header class="cc">
+<nav class="w nav">
+<a href="index.html" aria-label="Chasers Group home"><img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup"></a>
+<div class="cg-sublinks">
+<a href="index.html#races">Races</a>
+<a href="results.html">Results</a>
+<a href="challenges.html" class="cur" aria-current="page">Challenge</a>
+<a href="index.html#club">Be a Chaser</a>
+<a href="partners.html">Partners</a>
+<a href="event-management.html" style="font-weight:700">Organise your event</a>
 </div>
-<a href="#join" class="pill" style="background:#E30613;color:#fff">Join the challenge</a>
+<a href="#join" class="cc-cta" style="font-size:16px;padding:13px 22px 11px">Join free →</a>
 </nav>
-<section class="w" style="padding-top:48px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end">
-<div style="flex:999 1 560px;min-width:0">
-<p style="margin:0 0 18px;font-size:15px;font-weight:600;color:#A8A8AE">Chasers Challenge 2027 · free to join · virtual, run from anywhere · starts Friday, 1 January</p>
-<h1 class="ls" style="margin:0;font-size:clamp(48px,7.5vw,108px);line-height:.92">Show up.<br><span class="cg-stripe" style="color:#F5F5F3">Keep chasing.</span></h1>
-<p style="margin:24px 0 0;max-width:600px;font-size:19px;line-height:1.55;color:#D8D8DC">Two ways to chase the new year: run 3 km every day with no days off, or stack 50 km a week with two rest days built in. Run wherever you are: your street, a park or a treadmill. 50K Weeks closes on 14 March, Chase Delhi Half Marathon race day.</p>
-<p style="margin:22px 0 0;display:inline-flex;align-items:center;gap:10px;background:#FFC23D;color:#0B0B0C;border-radius:999px;padding:10px 18px 10px 12px;font-size:16px;font-weight:800"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#E30613"/><circle cx="12" cy="15" r="6.5" fill="#FFC23D" stroke="#B8860B" stroke-width="1.2"/><path d="M12 11.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg><span>Finish it and earn a Chasers finisher medal</span></p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a href="#join" class="pill" style="background:#E30613;color:#fff;min-height:54px;padding:0 30px;font-size:17px">Join the challenge</a><a href="#rules" class="pill" style="border:1.5px solid #4A4A50;color:#F5F5F3">Read the rules</a></div>
+<section class="w hero">
+<div style="min-width:0">
+<div class="pills"><span class="cc-pill cc-pill--line">Free · Virtual · Starts 1 Jan 2027</span><span class="cc-pill cc-pill--solid"><svg class="med" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#E30613"/><circle cx="12" cy="15" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg>Finisher medal for every finisher</span></div>
+<p style="margin:26px 0 18px"><span class="cc-pill cc-pill--red">Chasers Challenge 2027</span></p>
+<h1 class="cc-h cc-h--xl">Show up. Keep <span class="cc-u">chasing.</span></h1>
+<p class="lead">Two ways to chase the new year: 3 km every day with no days off, or 50 km a week with two rest days built in. Run anywhere: your street, a park or a treadmill.</p>
+<div style="margin-top:30px;max-width:640px"><div class="cc-streak" id="streak" aria-hidden="true"></div><small id="streaktxt">Your streak starts Fri 1 Jan · one tick a day</small></div>
+<div class="pills" style="margin-top:30px;gap:12px"><a href="#join" class="cc-cta">Join free →</a><a href="#rules" class="cc-pill cc-pill--line" style="font-size:17px">Read the rules</a></div>
 </div>
-<div style="flex:1 1 320px;min-width:0;border:1px solid #2A2A2E;border-radius:22px;padding:28px">
-<p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#A8A8AE">Day 1 starts in</p>
+<div class="cc-box" style="padding:26px 28px">
+<p style="margin:0 0 14px;font:700 15px var(--cc-head);color:var(--cc-grey)">Day 1 starts in</p>
 <div class="cd" id="cd" data-to="2027-01-01T00:00:00+05:30"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
-<div id="spots" hidden style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700"><span id="spots1"></span><span id="spots2" style="color:#FF4D5A"></span></div><div style="height:8px;border-radius:4px;background:#2A2A2E;margin-top:8px;overflow:hidden"><i id="spotsbar" style="display:block;height:100%;width:0;background:#E30613"></i></div></div>
+<div id="spots" hidden style="margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600"><span id="spots1"></span><span id="spots2" style="font-family:var(--cc-head);font-weight:800;color:#fff"></span></div><div style="height:8px;border-radius:4px;background:#ffffff26;margin-top:8px;overflow:hidden"><i id="spotsbar" style="display:block;height:100%;width:0;background:var(--cc-red)"></i></div></div>
+<p style="margin:16px 0 0"><span class="cc-pill cc-pill--line" style="font-size:14px">Only 200 spots</span></p>
 </div>
 </section>
 </header>
 
-<section class="w" style="padding-top:80px;padding-bottom:24px">
-<h2 class="ls">Pick your <span class="cg-stripe">chase</span></h2>
-<div class="row" style="gap:20px">
+<section class="cc cc--light sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">Kaunsa <span class="cc-u">chase?</span></h2>
+<p class="lead" style="margin-top:14px">Pick one challenge. Both start on Friday 1 January.</p>
+<div class="two" style="margin-top:34px">
 
-<div class="card" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
-<span class="tag" style="align-self:flex-start">Challenge 1</span>
-<div><div class="big">Daily 3K</div><p style="margin:10px 0 0;font-size:18px;font-weight:700">Run at least 3 km. Every single day.</p><p style="margin:10px 0 0;font-size:15px;font-weight:800;color:#B8860B;display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#E30613"/><circle cx="12" cy="15" r="6.5" fill="#FFC23D" stroke="#B8860B" stroke-width="1.2"/><path d="M12 11.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>Finisher medal</p></div>
+<div class="panel">
+<div><span class="cc-pill cc-pill--red kick">Challenge 01 · Build the habit</span></div>
+<div><h3 class="cc-h cc-h--m">Daily 3K</h3><p style="margin:8px 0 0;font-size:17px;font-weight:600">Run at least 3 km. Every single day.</p></div>
+<div class="cc-boxes" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div class="cc-box"><b>30 days</b><span>Fri 1 Jan → Sat 30 Jan</span></div>
+<div class="cc-box"><b>80 days</b><span>Fri 1 Jan → Sun 21 Mar</span></div>
+<div class="cc-box"><b>3 km in one go</b><span>One continuous run. Short runs don't add up.</span></div>
+<div class="cc-box"><b>No rest days</b><span>Miss a day and it can't be completed, but every run still counts in your total.</span></div>
+<div class="cc-box"><b>Day 73 is race day</b><span>80-day Chasers: Chase Delhi HM, Sun 14 Mar.</span></div>
+<div class="cc-box hot"><b>Finisher medal</b><span>For every approved finisher.</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div><span class="cc-pill cc-pill--red kick">Challenge 02 · Go the distance</span></div>
+<div><h3 class="cc-h cc-h--m">50K Weeks</h3><p style="margin:8px 0 0;font-size:17px;font-weight:600">50 km a week, at least 5 run days, all the way to Chase Delhi race day.</p></div>
+<div class="cc-boxes" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div class="cc-box"><b>Kick-off</b><span>Fri 1 – Sun 3 Jan: run all 3 days, 20 km in total.</span></div>
+<div class="cc-box"><b>10 weeks</b><span>Mon 4 Jan → Sun 14 Mar, Chase Delhi race day.</span></div>
+<div class="cc-box"><b>50 km · 5 run days</b><span>Every Monday–Sunday week. A run day is 2 km or more.</span></div>
+<div class="cc-box"><b>No carry-over</b><span>Extra km can't make up a short week.</span></div>
+<div class="cc-box"><b>520 km</b><span>Minimum: 20 km kick-off + 10 × 50 km.</span></div>
+<div class="cc-box hot"><b>Finisher medal + T-shirt</b><span>Chasers T-shirt comes with 50K Weeks.</span></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="cc sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">Your <span class="cc-u">calendar.</span></h2>
+<p class="lead" style="margin-top:14px">The dates to know, for each challenge.</p>
+<p style="margin:34px 0 14px"><span class="cc-pill cc-pill--line">Daily 3K</span></p>
+<div class="cc-boxes" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+<div class="cc-box"><b>Fri 1 Jan</b><span>Day 1 · challenge starts</span></div>
+<div class="cc-box"><b>Sat 30 Jan</b><span>Day 30 · 30-day Chasers finish</span><i class="tag-mini red" style="font-style:normal">Finish</i></div>
+<div class="cc-box"><b>Sun 31 Jan</b><span>Day 31 · Green Noida HM</span><i class="tag-mini" style="font-style:normal">Race day counts</i></div>
+<div class="cc-box"><b>Sun 14 Mar</b><span>Day 73 · Chase Delhi HM</span><i class="tag-mini" style="font-style:normal">Race day counts</i></div>
+<div class="cc-box"><b>Sun 21 Mar</b><span>Day 80 · 80-day Chasers finish</span><i class="tag-mini red" style="font-style:normal">Finish</i></div>
+</div>
+<p style="margin:40px 0 14px"><span class="cc-pill cc-pill--line">50K Weeks · weeks run Monday to Sunday</span></p>
+<div class="weeks">
+<div class="cc-box"><b>Kick-off</b><span>Fri 1 – Sun 3 Jan · all 3 days · 20 km</span></div>
+<div class="cc-box"><b>Week 1</b><span>Mon 4 – Sun 10 Jan · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 2</b><span>Mon 11 – Sun 17 Jan · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 3</b><span>Mon 18 – Sun 24 Jan · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 4</b><span>Mon 25 – Sun 31 Jan · 50 km · 5 days</span><i class="tag-mini" style="font-style:normal">Green Noida HM counts</i></div>
+<div class="cc-box"><b>Week 5</b><span>Mon 1 – Sun 7 Feb · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 6</b><span>Mon 8 – Sun 14 Feb · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 7</b><span>Mon 15 – Sun 21 Feb · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 8</b><span>Mon 22 – Sun 28 Feb · 50 km · 5 days</span></div>
+<div class="cc-box"><b>Week 9</b><span>Mon 1 – Sun 7 Mar · 50 km · 5 days</span></div>
+<div class="cc-box hot"><b>Week 10</b><span>Mon 8 – Sun 14 Mar · 50 km · 5 days</span><i class="tag-mini red" style="font-style:normal">Finish on Chase Delhi race day</i></div>
+</div>
+</div>
+</section>
+
+<section class="cc cc--light sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">How <span class="cc-u">tracking</span> works.</h2>
+<div class="cc-boxes" style="margin-top:34px">
+<div class="cc-box"><div class="cc-num" style="font-size:64px">1</div><b style="margin-top:10px">Run and record on Strava</b><span>Use Strava, or any watch or app that syncs to it. Keep your activities visible to everyone.</span></div>
+<div class="cc-box"><div class="cc-num" style="font-size:64px">2</div><b style="margin-top:10px">Tick it off on your board</b><span>Tick each day you run. 50K Weeks Chasers add the km. Your board opens on 1 January.</span></div>
+<div class="cc-box"><div class="cc-num" style="font-size:64px">3</div><b style="margin-top:10px">We check and approve</b><span>When the challenge ends, the Chasers team checks your Strava against your board. Approved finishers earn the Chasers finisher medal.</span></div>
+</div>
+</div>
+</section>
+
+<section id="rules" class="cc sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">Rules for <span class="cc-u">everyone.</span></h2>
+<div class="cc-boxes" style="margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))">
+<div class="cc-box"><b>Free and virtual</b><span>No entry fee. Run anywhere: your street, a park, a track or a treadmill.</span></div>
+<div class="cc-box"><b>Midnight to midnight</b><span>A day runs 12:00 AM to 11:59 PM India time. A run counts on the day it starts.</span></div>
+<div class="cc-box"><b>Every run on Strava</b><span>Record with Strava or any watch or app that syncs to it (Garmin, Apple Watch, Nike Run Club and others). Treadmill runs count if your watch records the distance.</span></div>
+<div class="cc-box"><b>Activities visible to everyone</b><span>Keep them public until your challenge is approved, so the Chasers team can check them.</span></div>
+<div class="cc-box"><b>Run, jog or walk</b><span>All count. Cycling and other sports don't.</span></div>
+<div class="cc-box"><b>Daily 3K: one go</b><span>The 3 km must be one continuous activity, not several short ones added together.</span></div>
+<div class="cc-box"><b>Tick by next midnight</b><span>Tick each day on your board by 11:59 PM the next day. 50K Weeks Chasers also enter the km for each run.</span></div>
+<div class="cc-box"><b>Approval</b><span>After the challenge ends, the team checks Strava against your board. A ticked day with no matching run doesn't count. Approved finishers earn the finisher medal.</span></div>
+<div class="cc-box"><b>Race days count</b><span>A Chasers race, or any race you run during the challenge, counts like a normal run.</span></div>
+<div class="cc-box"><b>Fair play</b><span>Your own runs only, on your own feet. The team may ask for more proof and can remove runs that look wrong.</span></div>
+<div class="cc-box"><b>Listen to your body</b><span>By joining, you confirm you're fit to take part. Unwell or injured? Stop and see a doctor. No challenge is worth an injury.</span></div>
+</div>
+</div>
+</section>
+
+<section class="cc cc--light sec" id="pulsesec" hidden>
+<div class="w"><div id="pulse" hidden aria-live="polite"></div></div>
+</section>
+
+<section id="join" class="cc sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">Join the <span class="cc-u">challenge.</span></h2>
+<p class="lead" style="margin-top:14px">Free. Takes two minutes. Your virtual bib and private board link arrive by email.</p>
+<form id="jf" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:980px;margin-top:30px">
+<div class="f" style="flex:none"><span style="font-size:14px;font-weight:600">Your challenge (pick one)</span>
 <div class="row">
-<div style="flex:1 1 160px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><div class="ls" style="font-size:40px">30 days</div><p style="margin:4px 0 0;font-size:15px;color:#47474D">Fri 1 Jan – Sat 30 Jan 2027</p></div>
-<div style="flex:1 1 160px;border:2px solid #0B0B0C;border-radius:16px;padding:16px;background:#0B0B0C;color:#F5F5F3"><div class="ls" style="font-size:40px">80 days</div><p style="margin:4px 0 0;font-size:15px;color:#C4C4C9">Fri 1 Jan – Sun 21 Mar 2027</p></div>
-</div>
-<ul class="rules">
-<li>Every day from 1 January, record a run of <b>at least 3 km</b>.</li>
-<li><b>No rest days.</b> Miss a day and the challenge can't be completed, but keep running: every day you run still counts in your total.</li>
-<li>80-day Chasers: race day at Chase Delhi (Sun 14 Mar) is your <b>day 73</b>.</li>
-</ul>
-</div>
-
-<div class="card" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
-<span class="tag" style="align-self:flex-start">Challenge 2</span>
-<div><div class="big">50K Weeks</div><p style="margin:10px 0 0;font-size:18px;font-weight:700">50 km a week. At least 5 run days a week. All the way to Chase Delhi race day.</p><p style="margin:10px 0 0;font-size:15px;font-weight:800;color:#B8860B;display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M7 2h4l1 5-3 1zM17 2h-4l-1 5 3 1z" fill="#E30613"/><circle cx="12" cy="15" r="6.5" fill="#FFC23D" stroke="#B8860B" stroke-width="1.2"/><path d="M12 11.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>Finisher medal <span style="color:#E30613">+ Chasers T-shirt</span></p></div>
-<div class="row">
-<div style="flex:1 1 160px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><div class="ls" style="font-size:40px">Kick-off</div><p style="margin:4px 0 0;font-size:15px;color:#47474D">Fri 1 – Sun 3 Jan: run all 3 days, 20 km in total</p></div>
-<div style="flex:1 1 160px;border:2px solid #0B0B0C;border-radius:16px;padding:16px;background:#0B0B0C;color:#F5F5F3"><div class="ls" style="font-size:40px">10 weeks</div><p style="margin:4px 0 0;font-size:15px;color:#C4C4C9">Mon 4 Jan – Sun 14 Mar 2027, race day</p></div>
-</div>
-<ul class="rules">
-<li><b>Kick-off (1–3 Jan):</b> run on all three days and cover at least 20 km between them. These days don't count towards week 1.</li>
-<li><b>Every week (Monday to Sunday):</b> at least 50 km in total, with runs on at least 5 different days. A day counts as a run day when you cover at least 2 km.</li>
-<li>Kilometres don't carry over. Extra km in one week can't make up a short week.</li>
-<li><b>The challenge closes on Chase Delhi race day, Sun 14 March.</b> Your race-day km count towards week 10.</li>
-<li>Minimum for the whole challenge: <b>520 km</b> (20 km kick-off + 10 × 50 km).</li>
-</ul>
-</div>
-
-</div>
-<p style="margin:18px 0 0;font-size:15px;color:#47474D">Pick one challenge.</p>
-</section>
-
-<section class="w" style="padding-top:56px;padding-bottom:24px">
-<h2 class="ls">Your <span class="cg-stripe">calendar</span></h2>
-<div class="row" style="gap:20px;align-items:flex-start">
-
-<div class="card" style="flex:1 1 380px;min-width:0">
-<span class="tag">Daily 3K</span>
-<p style="margin:14px 0 18px;font-size:16px;color:#47474D">3 km every day. These are the dates to know.</p>
-<div class="ms">
-<div class="m"><b>Fri 1 Jan</b><span>Day 1</span><p>Challenge starts</p></div>
-<div class="m fin"><b>Sat 30 Jan</b><span>Day 30</span><p>30-day Chasers finish</p></div>
-<div class="m race2"><b>Sun 31 Jan</b><span>Day 31</span><p>Green Noida Half Marathon: race day counts</p></div>
-<div class="m race"><b>Sun 14 Mar</b><span>Day 73</span><p>Chase Delhi Half Marathon: race day counts</p></div>
-<div class="m fin"><b>Sun 21 Mar</b><span>Day 80</span><p>80-day Chasers finish</p></div>
-</div>
-</div>
-
-<div class="card" style="flex:1 1 480px;min-width:0;padding:32px 0 12px">
-<div class="ch"><span class="tag">50K Weeks</span>
-<p style="margin:14px 0 8px;font-size:16px;color:#47474D">Kick-off, then 10 weeks of 50 km. Weeks run Monday to Sunday.</p></div>
-<table>
-<thead><tr><th>Block</th><th>Dates</th><th>Target</th></tr></thead>
-<tbody>
-<tr class="kick"><td><b>Kick-off</b></td><td>Fri 1 – Sun 3 Jan</td><td>Run all 3 days · 20 km in total</td></tr>
-<tr><td><b>Week 1</b></td><td>Mon 4 – Sun 10 Jan</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 2</b></td><td>Mon 11 – Sun 17 Jan</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 3</b></td><td>Mon 18 – Sun 24 Jan</td><td>50 km · 5 run days</td></tr>
-<tr class="race2"><td><b>Week 4</b></td><td>Mon 25 – Sun 31 Jan</td><td>50 km · 5 run days<br><small>Green Noida HM on Sun 31 Jan counts</small></td></tr>
-<tr><td><b>Week 5</b></td><td>Mon 1 – Sun 7 Feb</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 6</b></td><td>Mon 8 – Sun 14 Feb</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 7</b></td><td>Mon 15 – Sun 21 Feb</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 8</b></td><td>Mon 22 – Sun 28 Feb</td><td>50 km · 5 run days</td></tr>
-<tr><td><b>Week 9</b></td><td>Mon 1 – Sun 7 Mar</td><td>50 km · 5 run days</td></tr>
-<tr class="race"><td><b>Week 10</b></td><td>Mon 8 – Sun 14 Mar</td><td>50 km · 5 run days<br><small><b>Finish on Chase Delhi race day, Sun 14 Mar</b></small></td></tr>
-</tbody>
-</table>
-</div>
-
-</div>
-</section>
-
-<section class="w" style="padding-top:56px;padding-bottom:24px">
-<h2 class="ls">How <span class="cg-stripe">tracking</span> works</h2>
-<div class="row" style="gap:20px">
-<div class="card" style="flex:1 1 260px;min-width:0"><div class="ls" style="font-size:44px;color:#E30613">1</div><h3 style="margin:8px 0 6px;font-size:21px">Run and record on Strava</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#47474D">Use Strava, or any watch or app that syncs to it. Keep your activities visible to everyone.</p></div>
-<div class="card" style="flex:1 1 260px;min-width:0"><div class="ls" style="font-size:44px;color:#E30613">2</div><h3 style="margin:8px 0 6px;font-size:21px">Tick it off on your board</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#47474D">Day 1, day 2, day 3… tick each day you run. 50K Weeks Chasers add the km. Your board opens on 1 January.</p></div>
-<div class="card" style="flex:1 1 260px;min-width:0"><div class="ls" style="font-size:44px;color:#E30613">3</div><h3 style="margin:8px 0 6px;font-size:21px">We check and approve</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#47474D">When the challenge ends, the Chasers team checks your Strava against your board. Approved finishers earn the Chasers finisher medal.</p></div>
-</div>
-</section>
-
-<section id="rules" class="w" style="padding-top:56px;padding-bottom:24px">
-<h2 class="ls">Rules for <span class="cg-stripe">everyone</span></h2>
-<div class="card">
-<ul class="rules">
-<li><b>This is a free, virtual challenge.</b> No entry fee. Run anywhere: your street, a park, a track or a treadmill.</li>
-<li><b>A day runs from 12:00 AM to 11:59 PM India time.</b> A run counts on the day it starts.</li>
-<li><b>Every run must be on Strava.</b> Record with Strava itself, or with any watch or app that syncs to Strava (Garmin, Apple Watch, Nike Run Club and others). Treadmill runs count if your watch records the distance.</li>
-<li><b>Keep your Strava activities visible to everyone</b> until the challenge is approved, so the Chasers team can check them.</li>
-<li><b>Running, jogging or walking all count.</b> Cycling and other sports don't.</li>
-<li><b>Daily 3K:</b> the 3 km must be one continuous activity, not several short ones added together.</li>
-<li><b>Tick off each day on your challenge board by 11:59 PM the next day.</b> 50K Weeks Chasers also enter the km for each run.</li>
-<li><b>Approval:</b> after the challenge ends, the Chasers team checks your Strava activities against your board and approves finishers, who earn the Chasers finisher medal. A ticked day with no matching Strava run doesn't count.</li>
-<li><b>Race days count.</b> A Chasers race or any other race you run during the challenge counts like a normal run.</li>
-<li><b>Fair play:</b> your own runs only, on your own feet. The Chasers team may ask for more proof and can remove runs that look wrong.</li>
-<li><b>Listen to your body.</b> By joining, you confirm you're fit to take part. If you're unwell or injured, stop and see a doctor. No challenge is worth an injury.</li>
-</ul>
-</div>
-</section>
-
-<section class="w" style="padding-top:56px;padding-bottom:0"><div id="pulse" class="card" hidden aria-live="polite"></div></section>
-
-<section id="join" class="w" style="padding-top:56px;padding-bottom:40px">
-<h2 class="ls">Join the <span class="cg-stripe">challenge</span></h2>
-<form id="jf" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:980px">
-<div class="f" style="flex:none"><span style="font-size:14px;font-weight:700">Your challenge (pick one)</span>
-<div class="row">
-<label class="opt"><input type="checkbox" name="ch" value="Daily 3K · 30 days"><span><b>Daily 3K · 30 days</b><small>1–30 January</small></span></label>
-<label class="opt"><input type="checkbox" name="ch" value="Daily 3K · 80 days"><span><b>Daily 3K · 80 days</b><small>1 January – 21 March</small></span></label>
-<label class="opt"><input type="checkbox" name="ch" value="50K Weeks"><span><b>50K Weeks</b><small>1 January – 14 March · <span style="white-space:nowrap">Chasers T-shirt</span></small></span></label>
+<label class="opt"><input type="checkbox" name="ch" value="Daily 3K · 30 days"><span><b>Daily 3K · 30 days</b><small>1–30 January · finisher medal</small></span></label>
+<label class="opt"><input type="checkbox" name="ch" value="Daily 3K · 80 days"><span><b>Daily 3K · 80 days</b><small>1 January – 21 March · finisher medal</small></span></label>
+<label class="opt"><input type="checkbox" name="ch" value="50K Weeks"><span><b>50K Weeks</b><small>1 January – 14 March · medal + <span style="white-space:nowrap">Chasers T-shirt</span></small></span></label>
 </div></div>
 <div class="row">
 <div class="f"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
@@ -254,47 +285,42 @@ form>.f{flex:none}
 <div class="row">
 <div class="f"><label for="c-dob">Date of birth</label><input id="c-dob" name="dob" type="date" autocomplete="bday" required></div>
 <div class="f"><label for="c-gender">Gender</label><select id="c-gender" name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
-<div class="f" id="c-size-f" hidden><label for="c-size">T-shirt size <span style="font-weight:500;color:#5C5C62">(50K Weeks)</span></label><select id="c-size" name="size"><option value="">Select</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+<div class="f" id="c-size-f" hidden><label for="c-size">T-shirt size <span style="font-weight:400;color:var(--cc-grey)">(50K Weeks)</span></label><select id="c-size" name="size"><option value="">Select</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
 </div>
-<div class="f"><label for="c-address">Address </label><textarea id="c-address" name="address" rows="3" autocomplete="street-address" required placeholder="House or flat, street, area, city, PIN code"></textarea></div>
-<div class="f"><label for="c-strava">Strava profile link</label><input id="c-strava" name="strava" type="url" inputmode="url" required placeholder="https://www.strava.com/athletes/12345678"><small style="font-size:13px;color:#5C5C62;line-height:1.45">In the Strava app: tap your profile, then Share, then Copy link. Make sure your activities are visible to everyone.</small></div>
+<div class="f"><label for="c-address">Address</label><textarea id="c-address" name="address" rows="3" autocomplete="street-address" required placeholder="House or flat, street, area, city, PIN code"></textarea></div>
+<div class="f"><label for="c-strava">Strava profile link</label><input id="c-strava" name="strava" type="url" inputmode="url" required placeholder="https://www.strava.com/athletes/12345678"><small>In the Strava app: tap your profile, then Share, then Copy link. Make sure your activities are visible to everyone.</small></div>
 <div class="f"><label for="c-cdhm">Are you running any of our events?</label><select id="c-cdhm" name="cdhm" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
-<label style="display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.5"><input type="checkbox" id="c-fit" style="width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#E30613"><span>I'm fit to take part, I've read the rules above, and I take part at my own risk.</span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5"><input type="checkbox" id="c-fit" style="width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#E30613"><span>I'm fit to take part, I've read the rules above, and I take part at my own risk.</span></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<button type="submit" style="min-height:54px;padding:0 28px;border:0;border-radius:12px;background:#0B0B0C;color:#F5F5F3;font:inherit;font-weight:800;font-size:16px;cursor:pointer">Join the challenge</button>
-<p id="jhint" style="margin:0;font-size:15px;color:#5C5C62">Free to join. Your email app opens with your details. Press Send to confirm your spot.</p>
+<button type="submit" class="cc-cta">Join the challenge</button>
+<p id="jhint" style="margin:0;font-size:15px;color:var(--cc-grey)">Free to join. Your email app opens with your details. Press Send to confirm your spot.</p>
 </div>
-<p id="jerr" role="alert" style="margin:0;font-size:15px;font-weight:700;color:#C2001D"></p>
+<p id="jerr" role="alert" style="margin:0;font-size:15px;font-weight:700;color:#FF6B74"></p>
 </form>
-<div id="jok" hidden style="background:#0B0B0C;color:#F5F5F3;border-radius:18px;padding:24px 28px;max-width:980px">
-<p id="jok1" style="margin:0;font-size:20px;font-weight:800"></p>
-<p id="jok2" style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#C4C4C9"></p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a id="jboard" hidden href="#" class="pill" style="background:#E30613;color:#fff">Open my board</a><a id="jgroup" hidden href="#" target="_blank" rel="noopener" class="pill" style="background:#25D366;color:#0B0B0C">Join the WhatsApp group</a></div>
+<div id="jok" hidden class="cc-box" style="max-width:980px;margin-top:30px;border-color:var(--cc-red);padding:28px 30px">
+<p id="jok1" class="cc-h" style="font-size:26px"></p>
+<p id="jok2" style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#D8D8DC"></p>
+<div class="pills" style="margin-top:20px;gap:12px"><a id="jboard" hidden href="#" class="cc-cta">Open my board →</a><a id="jgroup" hidden href="#" target="_blank" rel="noopener" class="cc-pill cc-pill--solid" style="font-size:17px">Join the WhatsApp group</a></div>
+</div>
 </div>
 </section>
 
-<section class="w" style="padding-top:16px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:24px">
-<div style="flex:1 1 340px;min-width:0;background:#E30613;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px;color:#fff">
-<p style="margin:0;font-size:14px;font-weight:800">Tracking</p>
-<h3 style="margin:0;font-size:26px;font-weight:800">Tick it off. We check on Strava.</h3>
-<p style="margin:0;font-size:16px;line-height:1.55">Run, tick the day on your board, and keep going. When the challenge ends, the Chasers team checks your Strava and approves your finish.</p>
+<section class="cc cc--light sec">
+<div class="w">
+<h2 class="cc-h cc-h--l">Only <span style="color:var(--cc-red)">200</span> spots.</h2>
+<div class="cc-boxes" style="margin-top:30px">
+<div class="cc-box"><b>Tick it off. We check on Strava.</b><span>Run, tick the day on your board, keep going. When the challenge ends, the team approves your finish.</span></div>
+<div class="cc-box hot"><b>Earn your finisher medal</b><span>Complete every day, or every week, and get the Chasers finisher medal once approved. 50K Weeks adds a Chasers T-shirt.</span></div>
+<div class="cc-box"><b>Run with the pack</b><span>Chasers pulse shows who ran today and who's on track, live on this page and on your board.</span></div>
 </div>
-<div style="flex:1 1 340px;min-width:0;background:#0B0B0C;color:#F5F5F3;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:14px;font-weight:800;color:#FF4D5A">Finish it</p>
-<h3 style="margin:0;font-size:26px;font-weight:800">Earn your finisher medal</h3>
-<p style="margin:0;font-size:16px;line-height:1.55;color:#C4C4C9">Complete every day, or every week, and once the Chasers team approves your finish you earn a <b style="color:#FFC23D">Chasers finisher medal</b>. 50K Weeks Chasers also get a Chasers T-shirt.</p>
-</div>
-<div style="flex:1 1 340px;min-width:0;border:2px solid #0B0B0C;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px">
-<p style="margin:0;font-size:14px;font-weight:800;color:#5C5C62">Chasers pulse</p>
-<h3 style="margin:0;font-size:26px;font-weight:800">Run with the pack</h3>
-<p style="margin:0;font-size:16px;line-height:1.55;color:#47474D">See how many Chasers ran today, who's on track and who's catching up, live on this page and on your board.</p>
+<p style="margin:34px 0 0"><a href="#join" class="cc-cta">Join free →</a></p>
 </div>
 </section>
 
-<footer style="background:#0B0B0C;color:#A8A8AE">
-<div class="w" style="padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:14px">
-<img src="assets/cg-lockup.png" alt="Chasers · #ChasersGroup" style="width:170px;height:auto;display:block">
-<p style="margin:0;align-self:center">© 2026 Chasers Group</p>
+<footer class="cc">
+<div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--cc-grey)">
+<img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup" style="width:170px;height:auto;display:block">
+<p style="margin:0">Show up. Keep chasing. · <a href="https://www.instagram.com/chasersgroup" target="_blank" rel="noopener" style="color:var(--cc-white)">@chasersgroup</a> · © 2026 Chasers Group</p>
 </div>
 </footer>
 
@@ -312,7 +338,7 @@ form>.f{flex:none}
     a.href=r.u;a.setAttribute('aria-label','Next race: '+r.n+', '+r.w+'. Register');
     document.getElementById('jrname').textContent=r.n;
     document.getElementById('jrwhen').textContent='Next race · '+r.w;
-    document.getElementById('jrdot').style.background=r.c;a.hidden=false;
+    a.hidden=false;
   })();
   (function(){var bar=document.getElementById('jbar'),hd=document.querySelector('header'),jn=document.getElementById('join');
     var pastHead=false,atForm=false;function upd(){var on=pastHead&&!atForm;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a').forEach(function(x){x.tabIndex=on?0:-1});}
@@ -320,15 +346,20 @@ form>.f{flex:none}
       new IntersectionObserver(function(e){atForm=e[0].isIntersecting;upd()},{rootMargin:'-20% 0px -20% 0px'}).observe(jn);}
   })();
   if(window.CG_API&&window.CGPulse){CGPulse.load(window.CG_API).then(function(st){
-    if(!st||!st.ok||typeof st.joined!=='number')return;CGPulse.render(document.getElementById('pulse'),st,{});
+    if(!st||!st.ok||typeof st.joined!=='number')return;document.getElementById('pulsesec').hidden=false;CGPulse.render(document.getElementById('pulse'),st,{theme:'line'});
     var sp=document.getElementById('spots');sp.hidden=false;
     document.getElementById('spots1').textContent=st.joined+' of '+st.max+' spots taken';
     document.getElementById('spots2').textContent=st.spotsLeft?st.spotsLeft+' left':'Full';
     document.getElementById('spotsbar').style.width=Math.min(100,st.joined/st.max*100)+'%';
     if(!st.spotsLeft){var fm=document.getElementById('jf');fm.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
       document.getElementById('jok1').textContent='All '+st.max+' spots are taken.';
-      document.getElementById('jok2').innerHTML='Thank you for the love. Join us on WhatsApp to hear first about the next Chasers challenge: <a href="https://wa.me/message/7CLF2CGXNVAXG1" target="_blank" rel="noopener" style="color:#25D366;font-weight:800">join the Chasers</a>.';}
+      document.getElementById('jok2').innerHTML='Thank you for the love. Join us on WhatsApp to hear first about the next Chasers challenge: <a href="https://wa.me/message/7CLF2CGXNVAXG1" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:underline">join the Chasers</a>.';}
   }).catch(function(){});}
+  (function(){var el=document.getElementById('streak');if(!el)return;var n=30;
+    var t=Math.floor((Date.now()+5.5*3600e3-Date.UTC(2027,0,1))/864e5);var filled=Math.max(0,Math.min(n,t+1));
+    el.innerHTML=Array.from({length:n},function(_,i){return '<i class="'+(i<filled?'on':'')+'"></i>'}).join('');
+    if(t>=0&&t<80)document.getElementById('streaktxt').textContent='Day '+(t+1)+' of the challenge · keep the streak going';
+    else if(t>=80)document.getElementById('streaktxt').textContent='Chasers Challenge 2027 is complete. See you at the next one.';})();
   var cd=document.getElementById('cd'),to=new Date(cd.dataset.to).getTime();
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));
@@ -363,7 +394,7 @@ form>.f{flex:none}
     if(missing.length)return err.textContent='Please add '+missing.join(', ')+'.';
     if(!document.getElementById('c-fit').checked)return err.textContent='Please tick the box to confirm you are fit to take part.';
     var first=g('name').split(' ')[0]||'Chaser';
-    var nudge=g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#FF8A00;font-weight:800">see the race</a>.';
+    var nudge=g('cdhm')==='Yes'?'Since you race with us, make Chase Delhi on 14 March the peak of your challenge.':'Want a race to aim for? Chase Delhi on 14 March makes a great peak for your challenge: <a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:underline">see the race</a>.';
     function done(h1,h2,token,group){
       f.hidden=true;var ok=document.getElementById('jok');ok.hidden=false;
       document.getElementById('jok1').textContent=h1;document.getElementById('jok2').innerHTML=h2;
@@ -391,5 +422,6 @@ form>.f{flex:none}
   });
 })();
 </script>
+
 </body>
 </html>
