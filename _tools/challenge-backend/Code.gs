@@ -220,7 +220,8 @@ ${num ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margi
 <tr><td style="padding:24px 22px 8px"><div style="font-size:13px;font-weight:800;letter-spacing:.06em;color:#5C5C62;text-transform:uppercase;padding:0 6px 6px">Your challenge</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${stats}</tr></table>
 <p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:12px 6px 0">${plan}</p>
-${c.type === 'weekly' ? `<p style="font-size:15px;line-height:1.55;margin:10px 6px 0;background:#ffffff;border-radius:12px;padding:12px 14px"><b>Your Chasers T-shirt${tee ? ' (size ' + esc_(tee) + ')' : ''}</b> comes with 50K Weeks. We'll share the details soon.</p>` : ''}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0"><tr><td style="padding:0 6px"><div style="background:#FFC23D;border-radius:14px;padding:14px 16px;color:#0B0B0C"><div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;line-height:1.1">&#127941; Finish it, earn the medal</div><div style="font-size:15px;line-height:1.5;margin-top:6px">Complete your challenge and, once Team Chasers approves your finish, you earn the <b>Chasers finisher medal</b>.</div></div></td></tr></table>
+${c.type === 'weekly' ? `<p style="font-size:15px;line-height:1.55;margin:10px 6px 0;background:#ffffff;border-radius:12px;padding:12px 14px"><b>Your Chasers T-shirt${tee ? ' (size ' + esc_(tee) + ')' : ''}</b> also comes with 50K Weeks. We'll share the details soon.</p>` : ''}
 </td></tr>
 ${joined ? `<tr><td style="padding:18px 22px 0"><div style="background:#0B0B0C;border-radius:18px;padding:18px 16px 14px;color:#F5F5F3">
 <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#FF4D5A;text-transform:uppercase;padding:0 6px 8px">The pack so far · Chasers pulse</div>
@@ -236,7 +237,7 @@ ${joined ? `<tr><td style="padding:18px 22px 0"><div style="background:#0B0B0C;b
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${step(1, 'Run and record on Strava', 'Use Strava, or any watch or app that syncs to it. Keep your activities visible to everyone.')}
 ${step(2, 'Tick it off on your board', c.type === 'weekly' ? 'Enter your km for each run, by 11:59 PM the next day.' : 'Tick each day you run, by 11:59 PM the next day.')}
-${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks your Strava and approves finishers.')}
+${step(3, 'We check and approve', 'When the challenge ends, Team Chasers checks your Strava and approves finishers. Every approved finisher earns the Chasers finisher medal.')}
 </table></td></tr>
 <tr><td style="padding:14px 28px 10px"><div style="background:#ffffff;border-radius:18px;padding:22px">
 <div style="font-family:'League Spartan','Arial Black','Arial Bold',Gadget,Arial,sans-serif;font-weight:900;letter-spacing:-.01em;font-size:22px;text-transform:uppercase;margin-bottom:6px">Before 1 January</div>

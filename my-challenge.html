@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer}
 <div class="row" style="margin-top:14px;gap:12px">
 <div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>1. Run on Strava</b><p class="note" style="margin-top:4px">Keep your activities visible to everyone.</p></div>
 <div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>2. Tick it off here</b><p class="note" style="margin-top:4px">Today or yesterday. Older days lock at midnight.</p></div>
-<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava.</p></div>
+<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava. Approved finishers earn the <b style="color:#B8860B">Chasers finisher medal</b>.</p></div>
 </div>
 </section>
 
@@ -151,7 +151,7 @@ function header(c){
   const gw=$('wagroup');if(gw){gw.hidden=!runner.group;if(runner.group)gw.querySelector('a').href=runner.group;}
   const t=st.t;
   if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
-  else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved. You finished as a Chaser.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
+  else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved! You finished as a Chaser and earned your Chasers finisher medal.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
   else{$('hgreet').textContent='Keep chasing, '+first+'.';$('hsub').textContent=c.type==='daily'?`Day ${t+1} of ${c.n}. 3 km, every day.`:`${blockOf(t).name} · ${fmt(blockOf(t).s)} to ${fmt(blockOf(t).e)}.`;}
   renderRaces(c);
 }
