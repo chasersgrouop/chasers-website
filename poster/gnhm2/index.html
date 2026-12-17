@@ -273,7 +273,26 @@ function draw(){
   $('caption').textContent=caption();
 }
 function caption(){const done=S.mode==='done',t=$('time').value.trim();
-  return (done?`I did it. ${S.dist} done at Green Noida Half Marathon 2.0${t?' in '+t:''}. 🏅`:`I'm running the ${S.dist} at Green Noida Half Marathon 2.0 on 31 Jan 2027. 🏃`)+`\n\nEveryone is chasing something. What are you chasing?\n@chasersgroup #IAmChaser #ChasersGroup #GreenNoidaHalfMarathon #KeepChasing`}
+  const tags='@chasersgroup #IAmChaser #ChasersGroup #GreenNoidaHalfMarathon #KeepChasing';
+  if(!done)return `I am participating in Green Noida Half Marathon - 2nd Edition
+
+🌿Green Noida Half Marathon - 2nd Edition
+Chase the Clock at Greater NOIDA!
+📍Sector 153, Noida
+🗓️Sunday,31st January 2027
+⏰5:30AM
+
+🔥 Timed Runs for 21K | 10K & 5K | Fun 2K Run
+🎽 T-Shirt | 🏅 Medal | ⏱️ Timing Chip | 📸 Photos | 💃 Zumba | 🥤 Hydration & more!
+
+💚Run for fitness, celebrate the spirit of running, and be part of a greener Noida!
+
+🏁Keep Running, Keep Chasing!
+
+→ Register Now: Link in bio
+
+${tags}`;
+  return `I did it. ${S.dist} done at Green Noida Half Marathon 2.0${t?' in '+t:''}. 🏅\n\nEveryone is chasing something. What are you chasing?\n${tags}`}
 
 const fname=ext=>`i-am-chaser-green-noida-${S.dist.toLowerCase()}-${S.fmt}.${ext}`;
 const blob=(type,q)=>new Promise(r=>c.toBlob(r,type,q));
