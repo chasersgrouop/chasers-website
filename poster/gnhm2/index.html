@@ -63,6 +63,7 @@ button,input,select{font:inherit}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #4A4A50;background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.chip:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
 .chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--navy)}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
 .chip.cat b{font-family:'League Spartan',sans-serif;font-weight:900;font-size:17px}
@@ -109,8 +110,9 @@ canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;max-he
     <h3><b>3</b>Before or after the race?</h3>
     <div class="chips" id="mode" role="group" aria-label="Poster type">
       <button type="button" class="chip" data-m="run" aria-pressed="true">I'm chasing</button>
-      <button type="button" class="chip" data-m="done" aria-pressed="false">I finished</button>
+      <button type="button" class="chip" data-m="done" aria-pressed="false" disabled>I finished</button>
     </div>
+    <p class="sample" id="doneNote">"I finished" unlocks on 31 Jan at 7&nbsp;AM.</p>
     <div class="field" id="timeField" hidden style="margin-top:12px"><label for="time">Your finish time (optional)</label><input id="time" maxlength="9" placeholder="1:52:30" inputmode="numeric"></div>
   </div>
   <div class="step">
@@ -211,7 +213,8 @@ const distBox=$('dist');
 distBox.innerHTML=D.map(([d,l])=>`<button type="button" class="chip cat" data-d="${d}" aria-pressed="${d===S.dist}"><b>${d}</b>${l?`<span>${l}</span>`:''}</button>`).join('');
 function press(box,attr,val){box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
 distBox.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.dist=b.dataset.d;press(distBox,'d',S.dist);draw()};
-$('mode').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.mode=b.dataset.m;press($('mode'),'m',S.mode);$('timeField').hidden=S.mode!=='done';draw()};
+const DONE_AT=new Date('2027-01-31T07:00:00+05:30');(function(){if(Date.now()>=DONE_AT){const b=document.querySelector('[data-m=done]');b.disabled=false;$('doneNote').hidden=true}})();
+$('mode').onclick=e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;S.mode=b.dataset.m;press($('mode'),'m',S.mode);$('timeField').hidden=S.mode!=='done';draw()};
 $('fmt').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.fmt=b.dataset.f;press($('fmt'),'f',S.fmt);c.height=S.fmt==='story'?1920:1350;draw()};
 ['name','time'].forEach(id=>$(id).addEventListener('input',draw));
 $('zoom').oninput=e=>{S.zoom=+e.target.value;draw()};
