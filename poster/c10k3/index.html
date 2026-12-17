@@ -7,7 +7,7 @@
 <meta name="description" content="Running Chase 10K Noida 3.0? Upload your photo, pick your category and download your I AM CHASER poster for Instagram. Collab with @chasersgroup.">
 <meta property="og:title" content="Make your I AM CHASER poster · Chase 10K Noida 3.0">
 <meta property="og:description" content="Upload your photo, pick your category and download your Chase 10K Noida 3.0 poster for Instagram.">
-<meta property="og:image" content="https://chasersgroup.com/assets/og-poster-c10k3.jpg?v=2">
+<meta property="og:image" content="https://chasersgroup.com/assets/og-poster-c10k3.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chasersgroup.com/poster/c10k3/">
@@ -108,7 +108,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;max-he
   <div class="step">
     <h3><b>3</b>Before or after the race?</h3>
     <div class="chips" id="mode" role="group" aria-label="Poster type">
-      <button type="button" class="chip" data-m="run" aria-pressed="true">I'm running</button>
+      <button type="button" class="chip" data-m="run" aria-pressed="true">I'm chasing</button>
       <button type="button" class="chip" data-m="done" aria-pressed="false">I finished</button>
     </div>
     <div class="field" id="timeField" hidden style="margin-top:12px"><label for="time">Your finish time (optional)</label><input id="time" maxlength="9" placeholder="1:52:30" inputmode="numeric"></div>
@@ -259,7 +259,7 @@ function draw(){
   let s=fit('CHASE 10K NOIDA 3.0 · SUN 19 SEP 2027',36,W-2*M,'800',"'League Spartan'");x.fillStyle='#19C6F5';x.fillText('CHASE 10K NOIDA 3.0 · SUN 19 SEP 2027',M,y);
   y-=s+30;
   const t=$('time').value.trim(),done=S.mode==='done';
-  const dn=S.dist==='2K'?'2K FUN RUN':S.dist;const line=done?`I FINISHED THE ${dn}${t?'  ·  '+t:''}`:`I'M RUNNING THE ${dn}`;
+  const dn=S.dist==='2K'?'2K FUN RUN':S.dist;const line=done?`I FINISHED THE ${dn}${t?'  ·  '+t:''}`:`I'M CHASING THE ${dn}`;
   s=fit(line,64,W-2*M-24);const lw=x.measureText(line).width;
   x.fillStyle=done?'#19C6F5':'#FFFFFF';x.beginPath();x.roundRect(M-4,y-s+2,lw+40,s+26,14);x.fill();
   x.fillStyle='#060708';x.fillText(line,M+16,y+10);
@@ -275,7 +275,7 @@ function draw(){
   $('caption').textContent=caption();
 }
 function caption(){const done=S.mode==='done',t=$('time').value.trim();
-  return (done?`I did it. ${S.dist} done at Chase 10K Noida 3.0${t?' in '+t:''}. 🏅`:`I'm running the ${S.dist} at Chase 10K Noida 3.0 on 19 Sep 2027. 🏃`)+`\n\nEveryone is chasing something. What are you chasing?\n@chasersgroup #IAmChaser #ChasersGroup #Chase10KNoida #KeepChasing`}
+  return (done?`I did it. ${S.dist} done at Chase 10K Noida 3.0${t?' in '+t:''}. 🏅`:`I'm chasing the ${S.dist} at Chase 10K Noida 3.0 on 19 Sep 2027. 🏃`)+`\n\nEveryone is chasing something. What are you chasing?\n@chasersgroup #IAmChaser #ChasersGroup #Chase10KNoida #KeepChasing`}
 
 const fname=ext=>`i-am-chaser-chase-10k-${S.dist.toLowerCase()}-${S.fmt}.${ext}`;
 const blob=(type,q)=>new Promise(r=>c.toBlob(r,type,q));
