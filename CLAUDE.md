@@ -11,6 +11,11 @@ The HTML files in this folder are the source of truth. Since 12 Dec 2026 they ha
 
 Do **not** regenerate pages from the old Claude Design canvas or with `_tools/export.py` / `_tools/racepage.py`. Doing that on 12 Dec 2026 overwrote the homepage and the Chase Delhi page with an older version. For a small change, such as a link, a price or a date, edit that text in place. If a page must be rebuilt, compare it with the live version first and carry every change across.
 
+## Theme frozen (Abhishek, 18 Dec 2026)
+- The live site as of 17 Dec 2026 is the master: the "What are you chasing?" homepage, the calmer colours, the race order by date, and the current race, poster, sampling, challenge and training pages. Keep this theme: no colour, font or layout changes unless Abhishek asks for them.
+- The "Chasers Group website" Claude Design canvas is an older version from before 12 Dec. Never copy, sync or rebuild anything from it.
+- Show Abhishek a preview of every change, such as a private artifact or screenshots, and push to `main` only after he says go.
+
 ## Conventions
 - Show no `[BRACKET]` placeholders on the live site. Hide a section until its real content exists.
 - Photos go in `assets/photos/`, resized (1,600 px at most) with EXIF data stripped.
