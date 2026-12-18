@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partner with Green Noida Half Marathon 2.0 | Chasers Group</title>
-<meta name="description" content="Sample your product with 1,200+ runners at Green Noida Half Marathon 2.0, Sun 31 Jan 2027, NPX Tower, Sector 153, Noida. Goodie bags (barter), a race-village stall and the finish line.">
-<meta property="og:title" content="Partner with Green Noida Half Marathon 2.0: sampling and sponsorship">
-<meta property="og:description" content="Sun 31 Jan 2027, NPX Tower, Noida. Sample with 1,200+ runners, or sponsor the race as Title, Powered-by or Supported-by partner.">
+<meta name="description" content="Partner with Green Noida Half Marathon 2.0, Sun 31 Jan 2027, NPX Tower, Sector 153, Noida: sample your product with 1,200+ runners, serve them as a service partner, or sponsor the race with packages from ₹20,000.">
+<meta property="og:title" content="Partner with Green Noida Half Marathon 2.0: sampling, service partners and sponsorship">
+<meta property="og:description" content="Sun 31 Jan 2027, NPX Tower, Noida. Sample your product, serve our runners as a service partner, or sponsor the race: packages from ₹20,000 to ₹2,00,000.">
 <meta property="og:image" content="https://chasersgroup.com/assets/poster-green-noida-wide.jpg">
 <meta property="og:url" content="https://chasersgroup.com/sampling/green-noida/">
 <meta property="og:type" content="website">
@@ -93,7 +93,7 @@ section.blk p.sub{margin:18px 0 0;font-size:18px;line-height:1.55;color:var(--so
 .brands span{padding:12px 18px;border-radius:12px;background:#fff;color:var(--navy);font-weight:800;font-size:16px;letter-spacing:-.01em}
 @media (max-width:900px){.aud{grid-template-columns:1fr 1fr}}
 .hero,.blk{overflow-x:clip}
-body:not(.show-spon) .t-spon{display:none!important}body.show-spon .t-samp{display:none!important}
+body.tab-samp .t-serv:not(.t-samp),body.tab-samp .t-spon:not(.t-samp),body.tab-serv .t-samp:not(.t-serv),body.tab-serv .t-spon:not(.t-serv),body.tab-spon .t-samp:not(.t-spon),body.tab-spon .t-serv:not(.t-spon){display:none!important}
 .tabs{position:sticky;top:0;z-index:30;background:rgba(11,23,48,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tabs .w{display:flex;gap:10px;padding-top:12px;padding-bottom:12px}
 .tabs a{flex:1 1 0;max-width:340px;text-decoration:none;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line);color:#fff}
@@ -101,7 +101,7 @@ body:not(.show-spon) .t-spon{display:none!important}body.show-spon .t-samp{displ
 .tabs a small{display:block;margin-top:3px;font-size:13px;color:var(--mut);font-weight:600}
 .tabs a[aria-selected="true"]{background:var(--lime);border-color:var(--lime);color:var(--navy)}
 .tabs a[aria-selected="true"] small{color:var(--navy);opacity:.75}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
 .tier{border-radius:20px;padding:28px;border:1px solid var(--line);background:var(--navy2);display:flex;flex-direction:column}
 .tier.top{border:2px solid var(--lime)}
 .tier .slots{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
@@ -110,16 +110,41 @@ body:not(.show-spon) .t-spon{display:none!important}body.show-spon .t-samp{displ
 .tier ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
 .tier li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15px;line-height:1.45}
 .tier li::before{content:"✓";color:var(--lime);font-weight:900}
+.tier .amt{font-family:'League Spartan',sans-serif;font-weight:900;font-size:34px;line-height:1;color:var(--lime);margin:2px 0 14px}
 .tier .price{margin-top:auto;padding-top:22px;font-size:14px;font-weight:700;color:var(--mut)}
+.tier h3{font-size:26px}
+.tier .where{display:inline-block;margin:0 0 16px;padding:6px 10px;border-radius:8px;background:#091228;border:1px solid var(--line);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.svc article{border-radius:18px;padding:24px;border:1px solid var(--line);background:var(--navy2)}
+.svc h3{font-family:'League Spartan',sans-serif;font-weight:900;font-size:21px;line-height:1.05;margin:0 0 8px;text-transform:uppercase}
+.svc p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+.svc .ic{font-size:26px;display:block;margin-bottom:10px}
+.map{margin-top:40px;border-radius:20px;border:1px solid var(--line);background:#071021;padding:22px;display:flex;flex-direction:column;gap:14px}
+.map .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.map .lbl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.map .bx{border:1.5px dashed #4E5F86;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;text-align:center;line-height:1.25;color:#fff}
+.map .bx small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-top:2px}
+.map .bx.t{border-color:var(--lime);border-style:solid;font-size:17px;padding:14px 20px}
+.map .bx.race{border:0;background:var(--lime);color:var(--navy);font-family:'League Spartan',sans-serif;font-weight:900;font-size:16px}
+.map .bx.race small{color:var(--navy);opacity:.7}
+.map .art{border-radius:12px;background:linear-gradient(135deg,#13234A,#0B1730);min-height:110px;display:grid;place-items:center;color:#4E5F86;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.map .bot{border-top:1px solid var(--line);padding-top:14px}
+.map .bx.sm{padding:7px 10px;font-size:12px}
+.map .zone{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+body.tab-samp .map .ss,body.tab-serv .map .sv{border-color:var(--lime);border-style:solid;background:rgba(212,242,19,.08)}
+@media (max-width:1060px){.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.svc{grid-template-columns:1fr}.map{padding:16px}.map .bx.t{font-size:15px}}
 .cats{margin-top:20px;padding:26px 30px;border-radius:20px;border:1.5px dashed var(--line)}
 .cats p{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}.cats p b{color:#fff}
 .cats .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .cats .chips span{padding:8px 14px;border-radius:999px;background:var(--navy2);border:1px solid var(--line);font-size:14px;font-weight:700}
 .cmp{margin-top:40px;overflow-x:auto;border-radius:20px;border:1px solid var(--line)}
-.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.cmp table{width:100%;min-width:820px;border-collapse:collapse;font-size:15px}
 .cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
 .cmp thead th{background:#091228;font-family:'League Spartan',sans-serif;font-weight:900;text-transform:uppercase;font-size:16px}
 .cmp thead th:nth-child(2){color:var(--lime)}
+.cmp thead th small{display:block;font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:none;margin-top:3px}
 .cmp td:first-child{color:var(--soft);font-weight:600}
 .cmp td{font-weight:700}.cmp td.no{color:#4E5F86}
 .cmp tr:last-child td{border-bottom:0}
@@ -128,7 +153,7 @@ body:not(.show-spon) .t-spon{display:none!important}body.show-spon .t-samp{displ
 .print b{font-weight:900}
 .steps.six{grid-template-columns:repeat(6,1fr)}
 @media (max-width:1060px){.steps.six{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+@media (max-width:640px){.tiers{grid-template-columns:1fr}}
 @media (max-width:640px){.tabs .w{gap:8px}.tabs a{padding:10px 12px}.tabs a b{font-size:15px}.tabs a small{font-size:11.5px}.steps.six{grid-template-columns:1fr 1fr}}
 .faq{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .faq details{border:1px solid var(--line);border-radius:16px;background:var(--navy2);padding:0 22px}
@@ -172,20 +197,23 @@ footer nav a{text-decoration:none;padding:6px 0}
 }
 </style>
 </head>
-<body>
+<body class="tab-samp">
 <header><div class="w">
 <a class="back" href="../../green-noida-half-marathon.html"><img src="../../assets/cg-mark.png" alt="">← Green Noida Half Marathon</a>
 <div class="r">
 <a class="lnk t-samp" href="#ways">Ways to sample</a>
 <a class="lnk t-samp" href="#need">What we need</a>
 <a class="lnk t-samp" href="#how">How it works</a>
+<a class="lnk t-serv" href="#serv-who">Who we need</a>
+<a class="lnk t-serv" href="#serv-need">What we need</a>
+<a class="lnk t-serv" href="#serv-how">How it works</a>
 <a class="lnk t-spon" href="#packages">Packages</a>
 <a class="lnk t-spon" href="#logo">Where your logo goes</a>
 <a class="lnk t-spon" href="#spon-how">How it works</a>
 <a class="btn lime" href="https://wa.me/message/7CLF2CGXNVAXG1">Talk to us</a>
 </div>
 </div></header>
-<nav class="tabs" aria-label="Ways to partner"><div class="w"><a href="#sampling" data-t="samp" aria-selected="true"><b>Sampling partner</b><small>Your product in goodie bags · stall</small></a><a href="#sponsor" data-t="spon" aria-selected="false"><b>Sponsor</b><small>Title · Powered by · Supported by</small></a></div></nav>
+<nav class="tabs" aria-label="Ways to partner"><div class="w"><a href="#sampling" data-t="samp" aria-selected="true"><b>Sampling partner</b><small>Your product in goodie bags</small></a><a href="#service" data-t="serv" aria-selected="false"><b>Service partner</b><small>Physio, recovery, warm-up &amp; more</small></a><a href="#sponsor" data-t="spon" aria-selected="false"><b>Sponsor</b><small>4 packages · ₹20,000 to ₹2,00,000</small></a></div></nav>
 
 <section class="hero t-samp" id="sampling"><div class="w">
 <div>
@@ -213,6 +241,20 @@ footer nav a{text-decoration:none;padding:6px 0}
 </div>
 </div>
 <figure><img class="ph" src="../../assets/photos/gn1-podium-women.jpg" alt="Women podium finishers lifting their trophies on stage at Green Noida Half Marathon Edition 1" style="object-position:42% center"><div class="logo"><img src="../../assets/logo-green-noida.png" alt="Green Noida Half Marathon, Edition 2"></div></figure>
+</div></section>
+
+<section class="hero t-serv" id="service"><div class="w">
+<div>
+<p class="eyebrow">Service partners · Edition 2</p>
+<h1 class="d">Look after <span class="stripe" style="color:var(--lime)">1,200+</span> runners on race morning.</h1>
+<p class="lead">Not every partner has a product to hand out. Physiotherapists, recovery and sports-massage teams, clinics, coaches, fitness studios and photographers can partner with us by serving our runners on race day, and meet them face to face.</p>
+<div class="meta"><span>Sun 31 Jan 2027</span><span>NPX Tower, Sector 153, Noida</span><span>21K · 10.5K · 5K · 2K</span></div>
+<div class="cta">
+<a class="btn lime" href="https://wa.me/message/7CLF2CGXNVAXG1">Chat on WhatsApp</a>
+<a class="btn ghost" href="mailto:groupchasers@gmail.com?subject=Service%20partner%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">Email us</a>
+</div>
+</div>
+<figure><img class="ph" src="../../assets/photos/gn1-zumba.jpg" alt="Runners dancing at the Zumba session in the race village at Green Noida Half Marathon Edition 1"><div class="logo"><img src="../../assets/logo-green-noida.png" alt="Green Noida Half Marathon, Edition 2"></div></figure>
 </div></section>
 
 <div class="stats"><div class="w">
@@ -261,10 +303,10 @@ footer nav a{text-decoration:none;padding:6px 0}
 <li><span><b>Your logo and artwork.</b> Logo files (PNG or SVG) by Sun 17 Jan, for our partner backdrop and posts.</span></li>
 <li><span><b>One contact on race day.</b> A name and phone number our team can reach on the morning.</span></li>
 </ul></div>
-<div class="card lime"><h3>What you get</h3><p class="grp">Every sampling partner</p><ul><li>Your product in the goodie bag of 1,200+ runners</li><li>Your logo on the partner backdrop at the race village, with our other partners</li><li>Your logo on this page and the Green Noida race page</li><li>A thank-you post or story on @chasersgroup Instagram, plus a mention in our WhatsApp community</li><li>Mentions from the stage on race morning</li><li>Photos and the number of samples handed out, sent within a week</li></ul><p class="grp">Add a stall · ₹5,000</p><ul><li>A 10×10 ft gazebo with 2 tables and 2 chairs in the race village</li><li>Face-to-face sampling with runners and families on race morning</li></ul><p class="note">Stall space is only for partners who book a stall, because we book every stall with the venue.</p></div>
+<div class="card lime"><h3>What you get</h3><p class="grp">Every sampling partner</p><ul><li>Your product in the goodie bag of 1,200+ runners</li><li>Your logo in the partner strip at the bottom of the race branding: stage backdrop, partner wall, banners and race posters</li><li>Your logo on this page and the Green Noida race page</li><li>A thank-you post or story on @chasersgroup Instagram, plus a mention in our WhatsApp community</li><li>Mentions from the stage on race morning</li><li>Photos and the number of samples handed out, sent within a week</li></ul><p class="grp">Add a stall · ₹5,000</p><ul><li>A 10×10 ft gazebo with 2 tables and 2 chairs in the race village</li><li>Face-to-face sampling with runners and families on race morning</li></ul><p class="note">Stall space is only for partners who book a stall, because we book every stall with the venue.</p></div>
 </div>
 <div class="barter">
-<p><b>Goodie-bag sampling is a barter partnership: there's no fee.</b> You bring the product, we bring the runners. A stall in the race village is ₹5,000. Want a bigger presence? See our sponsorship packages: Title, Powered-by and Supported-by partner. Anything else is as per mutual understanding.</p>
+<p><b>Goodie-bag sampling is a barter partnership: there's no fee.</b> You bring the product, we bring the runners. A stall in the race village is ₹5,000. Want your logo at the top of the banners? See our four sponsorship packages, from ₹20,000. Anything else is as per mutual understanding.</p>
 <a class="btn ghost" href="#sponsor" data-go="spon">See sponsorship packages</a>
 </div>
 </div></section>
@@ -285,53 +327,130 @@ footer nav a{text-decoration:none;padding:6px 0}
 <details><summary>Do you share runners' contact details?</summary><p>No. We never share runners' phone numbers or emails. At your stall you can collect sign-ups from runners who choose to give them to you.</p></details>
 <details><summary>Can we add a flyer or coupon to the goodie bag?</summary><p>Yes, one flyer or coupon per runner, alongside your product.</p></details>
 <details><summary>Our product needs to stay cold. Can we still sample?</summary><p>Yes, at a stall or at the finish line on race morning. Goodie bags are handed out the day before, so they aren't the right place for chilled products.</p></details>
-<details><summary>Can we get space without booking a stall?</summary><p>No. We book every stall with the venue, so race-village space comes with the ₹5,000 stall. Without a stall, your logo still goes on the backdrop and our pages with the other partners.</p></details>
+<details><summary>Can we get space without booking a stall?</summary><p>No. We book every stall with the venue, so race-village space comes with the ₹5,000 stall. Without a stall, your logo still goes in the partner strip on our branding and on our pages.</p></details>
 <details><summary>Can we sell at our stall?</summary><p>The stall is for sampling. If you'd like to sell as well, tell us when we talk and we'll let you know what's possible.</p></details>
 <details><summary>Can we sample at other Chasers races too?</summary><p>Yes. Next up are Chase Delhi Half Marathon on Sun 14 Mar 2027 in Dwarka, and Chase 10K Noida 3.0 on Sun 19 Sep 2027.</p></details>
 </div>
 </div></section>
 
+<section class="blk t-serv" id="serv-who"><div class="w">
+<p class="eyebrow">Who we're looking for</p>
+<h2 class="d">Your service. <span class="stripe">Our runners.</span></h2>
+<p class="sub">One partner per service, so each one stands out. Your team serves runners free on race morning, and runners see who looked after them. Pick the one that fits you, or tell us your idea.</p>
+<div class="svc">
+<article><span class="ic">🩺</span><h3>Physio &amp; recovery zone</h3><p>Stretching, taping and help with cramps at the finish, for 1,200+ tired legs.</p></article>
+<article><span class="ic">💆</span><h3>Sports massage</h3><p>Quick post-run massages in the race village, the most-queued spot after the medals.</p></article>
+<article><span class="ic">🏥</span><h3>Hospital or clinic</h3><p>Medical support on the course and at the finish, as the race's official medical partner.</p></article>
+<article><span class="ic">🔥</span><h3>Warm-up &amp; Zumba</h3><p>Lead the warm-up before the start or the Zumba party after it, on stage, in front of everyone.</p></article>
+<article><span class="ic">🥗</span><h3>Nutrition &amp; coaching</h3><p>A quick-advice desk for runners: diet, training plans, injury checks or a fitness test.</p></article>
+<article><span class="ic">📸</span><h3>Photography</h3><p>Photos of runners on the course and at the finish, with your name on every shared photo.</p></article>
+</div>
+</div></section>
+
+<section class="blk t-serv" id="serv-need" style="padding-top:0"><div class="w">
+<p class="eyebrow">The partnership</p>
+<h2 class="d">What we need. <span class="stripe">What you get.</span></h2>
+<div class="two">
+<div class="card need"><h3>What we need from you</h3><ul>
+<li><span><b>Your team on race morning.</b> Enough qualified people for 1,200+ runners, ready by 5:00 AM and there until the last runner finishes. For a physio zone, that's at least 4 physiotherapists.</span></li>
+<li><span><b>Free for runners on the day.</b> Your service is free to every runner on race morning. You're welcome to offer them a discount for later visits.</span></li>
+<li><span><b>Qualified professionals.</b> Registered physiotherapists, doctors or certified trainers, as the service needs.</span></li>
+<li><span><b>Your own equipment.</b> Massage tables, mats, tape, sprays and anything else your team uses.</span></li>
+<li><span><b>Your logo and artwork.</b> Logo files (PNG or SVG) by Sun 17 Jan, for our partner backdrop and posts.</span></li>
+<li><span><b>One contact on race day.</b> A name and phone number our team can reach on the morning.</span></li>
+</ul></div>
+<div class="card lime"><h3>What you get</h3><p class="grp">Every service partner</p><ul><li>An official title, such as "Official physio partner of Green Noida Half Marathon"</li><li>Your own service area in the race village, which we set up: a 10×10 ft gazebo with 2 tables and 2 chairs</li><li>Your logo in the partner strip at the bottom of the race branding: stage backdrop, partner wall, banners and race posters</li><li>Your offer card or flyer in the goodie bag of 1,200+ runners</li><li>Your logo on this page and the Green Noida race page</li><li>A thank-you post or story on @chasersgroup Instagram, plus a mention in our WhatsApp community</li><li>Mentions from the stage that send runners to your zone</li><li>Photos of your team at work, sent within a week</li></ul></div>
+</div>
+<div class="barter">
+<p><b>A service partnership is a barter partnership: there's no fee either way.</b> You look after our runners, we put you in front of them. Want your logo at the top of the banners? See our four sponsorship packages, from ₹20,000. Anything else is as per mutual understanding.</p>
+<a class="btn ghost" href="#sponsor" data-go="spon">See sponsorship packages</a>
+</div>
+</div></section>
+
+<section class="blk t-serv" id="serv-how" style="padding-top:0"><div class="w">
+<p class="eyebrow">How it works</p>
+<h2 class="d">From hello to <span class="stripe">race day.</span></h2>
+<ol class="steps">
+<li><b>Talk to us</b><span>Tell us your service and how your team can help runners.</span><em>Now</em></li>
+<li><b>We confirm</b><span>Your service, your space in the race village and your team size.</span><em>Within a few days</em></li>
+<li><b>Send your logo</b><span>Logo files and your offer card for the goodie bag.</span><em>By Sun 17 Jan</em></li>
+<li><b>Offer cards in</b><span>Printed offer cards or flyers, if you have one.</span><em>By Thu 28 Jan</em></li>
+<li><b>Race morning</b><span>Your team is set up and ready from 5:00 AM.</span><em>Sun 31 Jan</em></li>
+<li><b>Your report</b><span>Photos of your team at work and the runners you served.</span><em>Within a week</em></li>
+</ol>
+<div class="faq">
+<details><summary>Do we pay anything?</summary><p>No. A service partnership is barter: your team serves our runners and we give you the space, the title and the visibility. If you'd also like your logo at the top of the banners, see our sponsorship packages.</p></details>
+<details><summary>Can we promote our clinic or studio on the day?</summary><p>Yes. Bring your banner for your service area, add an offer card to the goodie bags, and talk to runners about follow-up visits.</p></details>
+<details><summary>Do you share runners' contact details?</summary><p>No. We never share runners' phone numbers or emails. Runners you serve can choose to give you their details.</p></details>
+<details><summary>Can we partner at other Chasers races too?</summary><p>Yes. Next up are Chase Delhi Half Marathon on Sun 14 Mar 2027 in Dwarka, and Chase 10K Noida 3.0 on Sun 19 Sep 2027.</p></details>
+</div>
+</div></section>
 <section class="blk t-spon" id="packages"><div class="w">
 <p class="eyebrow">Sponsorship packages</p>
-<h2 class="d">Three ways to <span class="stripe">lead the race.</span></h2>
-<p class="sub">Every package is shaped around your goals and priced on request. We keep the number of sponsors small, so each one gets noticed.</p>
+<h2 class="d">Four ways to <span class="stripe">lead the race.</span></h2>
+<p class="sub">Pick the package that fits your budget. We keep the number of sponsors small, so each one gets noticed. Every package includes a stall in the race village and a place in the goodie bag.</p>
 <div class="tiers">
-<article class="tier top"><span class="slots">1 brand only</span><h3>Title partner</h3><p class="tag">Your name in the race name: "[Your brand] Green Noida Half Marathon".</p><ul>
+<article class="tier top"><span class="slots">1 brand only</span><h3>Title partner</h3><p class="amt">₹2,00,000</p><span class="where">Top of every banner · in the race name</span><p class="tag">Your name in the race name: "[Your brand] Green Noida Half Marathon".</p><ul>
 <li>Your brand in the race name on every poster, post, bib, medal and certificate</li>
+<li>The biggest logo, at the top of all race branding</li>
 <li>Logo on the front of the race T-shirt</li>
 <li>Centre spot on the start and finish arch and the stage backdrop</li>
 <li>Your leader flags off the race and gives the main prizes</li>
-<li>The biggest stall in the race village</li>
-<li>Lead feature in our Instagram, WhatsApp and email campaign</li>
-<li>Free race entries for your team</li>
-</ul><p class="price">Price on request</p></article>
-<article class="tier"><span class="slots">1 brand only</span><h3>Powered by</h3><p class="tag">"Green Noida Half Marathon, powered by [your brand]", next to the race logo.</p><ul>
-<li>"Powered by" with the race logo on posters, bibs and the website</li>
-<li>Logo on the T-shirt sleeve and the medal ribbon</li>
-<li>Logo on the stage backdrop</li>
+<li>The biggest stall in the race village: two 10×10 ft gazebos</li>
+<li>Lead feature in our campaign: a reel, posts, stories, WhatsApp and email</li>
+<li>10 free race entries for your team</li>
+</ul></article>
+<article class="tier"><span class="slots">1 brand only</span><h3>Powered by</h3><p class="amt">₹1,00,000</p><span class="where">Top of every banner · next to the race logo</span><p class="tag">"Green Noida Half Marathon, powered by [your brand]".</p><ul>
+<li>"Powered by" next to the race logo, at the top of all race branding</li>
+<li>Logo on the T-shirt sleeve, the bib and the medal ribbon</li>
+<li>Logo on the start and finish arch and the stage backdrop</li>
 <li>Presents prizes at the ceremony</li>
-<li>A stall in the race village</li>
-<li>Featured posts in our Instagram and WhatsApp campaign</li>
-<li>Free race entries for your team</li>
-</ul><p class="price">Price on request</p></article>
-<article class="tier"><span class="slots">A few brands</span><h3>Supported by</h3><p class="tag">Your logo with the race, from the T-shirt to the stage.</p><ul>
+<li>A 10×10 ft stall in the race village</li>
+<li>2 featured posts and stories on Instagram, plus WhatsApp and email</li>
+<li>6 free race entries for your team</li>
+</ul></article>
+<article class="tier"><span class="slots">Up to 3 brands</span><h3>Supporting partner</h3><p class="amt">₹50,000</p><span class="where">Top of every banner · "Supported by" row</span><p class="tag">Your logo in the "Supported by" row, under the race logo.</p><ul>
+<li>Logo in the "Supported by" row at the top of all race branding</li>
 <li>Logo on the back of the race T-shirt and on the bib</li>
 <li>Logo on the stage backdrop</li>
-<li>A stall in the race village</li>
-<li>A thank-you post on Instagram and a WhatsApp mention</li>
-<li>Mentions from the stage on race morning</li>
-<li>Free race entries for your team</li>
-</ul><p class="price">Price on request</p></article>
+<li>A 10×10 ft stall in the race village</li>
+<li>Your product or flyer in the goodie bag</li>
+<li>A featured post and story on Instagram, plus a WhatsApp mention</li>
+<li>4 free race entries for your team</li>
+</ul></article>
+<article class="tier"><span class="slots">Up to 5 brands</span><h3>Associate partner</h3><p class="amt">₹20,000</p><span class="where">Partner strip · first row</span><p class="tag">A bigger logo in the partner strip, plus a stall to meet runners.</p><ul>
+<li>A large logo in the first row of the partner strip on all race branding</li>
+<li>Logo on the stage backdrop</li>
+<li>A 10×10 ft stall in the race village</li>
+<li>Your product or flyer in the goodie bag</li>
+<li>A story on Instagram and a WhatsApp mention</li>
+<li>2 free race entries for your team</li>
+</ul></article>
 </div>
-<div class="cats"><p><b>Own a category.</b> Become the race's official partner for your category, with your product, your service or a fee, as per mutual understanding.</p>
+<div class="cats"><p><b>Own a category.</b> Add an official title to any package, such as "Official hydration partner of Green Noida Half Marathon". One brand per category, as per mutual understanding.</p>
 <div class="chips"><span>Hydration partner</span><span>Nutrition partner</span><span>Health partner</span><span>Medical partner</span><span>Recovery partner</span><span>Apparel partner</span><span>Gifting partner</span><span>Media partner</span></div></div>
+</div></section>
+
+<section class="blk" id="branding" style="padding-top:0"><div class="w">
+<p class="eyebrow">Where your logo sits</p>
+<h2 class="d">Top of the banner, <span class="stripe">or the partner strip.</span></h2>
+<p class="sub">Every banner, backdrop, standee and race poster follows the same layout. Sponsors sit at the top with the race logo. Associate, sampling and service partners sit in the partner strip along the bottom.</p>
+<div class="map" aria-label="Layout of race branding showing where each partner's logo goes">
+<span class="zone">Top of the banner</span>
+<div class="row"><div class="bx t">Title partner<small>₹2,00,000 · in the race name</small></div><div class="bx race">Green Noida Half Marathon<small>Race logo</small></div><div class="bx">Powered by<small>₹1,00,000</small></div></div>
+<div class="row"><span class="lbl">Supported by</span><div class="bx">Supporting partner<small>₹50,000</small></div><div class="bx">Supporting partner<small>₹50,000</small></div><div class="bx">Supporting partner<small>₹50,000</small></div></div>
+<div class="art">Race artwork</div>
+<span class="zone">Partner strip, along the bottom</span>
+<div class="row"><span class="lbl">Associate partners</span><div class="bx">Associate<small>₹20,000</small></div><div class="bx">Associate<small>₹20,000</small></div><div class="bx">Associate<small>₹20,000</small></div></div>
+<div class="row bot"><span class="lbl">Sampling &amp; service partners</span><div class="bx sm ss">Sampling partner</div><div class="bx sm ss">Sampling partner</div><div class="bx sm sv">Physio partner</div><div class="bx sm sv">Service partner</div><div class="bx sm ss">Sampling partner</div></div>
+</div>
 </div></section>
 
 <section class="blk t-spon" id="logo" style="padding-top:0"><div class="w">
 <p class="eyebrow">Where your logo goes</p>
 <h2 class="d">Seen before, during <span class="stripe">and after.</span></h2>
-<div class="cmp"><table><thead><tr><th>What you get</th><th>Title</th><th>Powered by</th><th>Supported by</th></tr></thead><tbody><tr><td>Your brand in the race name</td><td>✓</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Race T-shirt</td><td>Front</td><td>Sleeve</td><td>Back</td></tr><tr><td>Bib</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Medal ribbon</td><td>✓</td><td>✓</td><td class="no">–</td></tr><tr><td>Finisher certificate</td><td>✓</td><td>✓</td><td class="no">–</td></tr><tr><td>Start and finish arch</td><td>✓</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Stage backdrop</td><td>Centre</td><td>✓</td><td>✓</td></tr><tr><td>Race-village stall</td><td>Biggest spot</td><td>✓</td><td>✓</td></tr><tr><td>Product in the goodie bag</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Flag-off and prize ceremony</td><td>Flag-off and main prizes</td><td>Presents prizes</td><td class="no">–</td></tr><tr><td>Website and race page</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Instagram, WhatsApp and email</td><td>Lead feature</td><td>Featured posts</td><td>Thank-you post</td></tr><tr><td>Stage mentions on race morning</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Free race entries for your team</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Post-race report with photos</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>
-<p class="note">Exact deliverables and numbers are confirmed in your proposal. Anything else is as per mutual understanding.</p>
+<div class="cmp"><table><thead><tr><th>What you get</th><th>Title</th><th>Powered by</th><th>Supporting</th><th>Associate</th><th>Sampling &amp; service</th></tr></thead><tbody><tr><td>Price</td><td>₹2,00,000</td><td>₹1,00,000</td><td>₹50,000</td><td>₹20,000</td><td>Barter</td></tr><tr><td>Brands</td><td>1</td><td>1</td><td>Up to 3</td><td>Up to 5</td><td>One per product or service</td></tr><tr><td>Your brand in the race name</td><td>✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Logo on all race branding</td><td>Top, biggest</td><td>Top, next to race logo</td><td>Top, "Supported by" row</td><td>Partner strip, first row</td><td>Partner strip</td></tr><tr><td>Race T-shirt</td><td>Front</td><td>Sleeve</td><td>Back</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Bib</td><td>✓</td><td>✓</td><td>✓</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Medal ribbon</td><td>✓</td><td>✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Finisher certificate</td><td>✓</td><td>✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Start and finish arch</td><td>Centre</td><td>✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Stage backdrop</td><td>Centre</td><td>✓</td><td>✓</td><td>✓</td><td>Partner strip</td></tr><tr><td>Race-village stall</td><td>Two 10×10 ft</td><td>10×10 ft</td><td>10×10 ft</td><td>10×10 ft</td><td>Sampling: ₹5,000 · Service: free</td></tr><tr><td>In the goodie bag</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>Product or offer card</td></tr><tr><td>Flag-off and prizes</td><td>Flag-off and main prizes</td><td>Presents prizes</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr><tr><td>Website and race page</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Instagram, WhatsApp and email</td><td>Lead feature</td><td>2 posts and stories</td><td>Post and story</td><td>Story</td><td>Thank-you post</td></tr><tr><td>Stage mentions on race morning</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Free race entries for your team</td><td>10</td><td>6</td><td>4</td><td>2</td><td class="no">–</td></tr><tr><td>Post-race report with photos</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+<p class="note" style="color:var(--mut);font-size:14px;margin-top:14px">Exact deliverables are confirmed in your proposal. Anything else is as per mutual understanding.</p>
 <div class="print"><span>⏱</span><span><b>Want your logo on the T-shirt, bib and medal?</b> These go to print in early January 2027, so confirm your sponsorship by the end of December 2026.</span></div>
 </div></section>
 
@@ -339,8 +458,8 @@ footer nav a{text-decoration:none;padding:6px 0}
 <p class="eyebrow">How it works</p>
 <h2 class="d">From hello to <span class="stripe">race day.</span></h2>
 <ol class="steps six">
-<li><b>Talk to us</b><span>Tell us your brand, your goals and your budget.</span><em>Now</em></li>
-<li><b>Get your proposal</b><span>Your package, deliverables and price, in writing.</span><em>Within a few days</em></li>
+<li><b>Talk to us</b><span>Tell us your brand, your goals and the package you like.</span><em>Now</em></li>
+<li><b>Get your proposal</b><span>Your package and deliverables, in writing.</span><em>Within a few days</em></li>
 <li><b>Confirm</b><span>Sign the agreement and pay the advance to lock your spot.</span><em>By end of December</em></li>
 <li><b>Send artwork</b><span>Logo files for the T-shirt, bib, medal and backdrop.</span><em>Early January</em></li>
 <li><b>Race morning</b><span>Your brand on the start line, stage and stall.</span><em>Sun 31 Jan</em></li>
@@ -357,12 +476,14 @@ footer nav a{text-decoration:none;padding:6px 0}
 <section class="end"><div class="w">
 <div>
 <h2 class="d t-samp">Let's get your brand <span class="stripe" style="color:var(--lime)">on the start line.</span></h2>
+<h2 class="d t-serv">Let's look after <span class="stripe" style="color:var(--lime)">our runners.</span></h2>
 <h2 class="d t-spon">Let's make it <span class="stripe" style="color:var(--lime)">your race.</span></h2>
 <p class="t-samp">Message us on WhatsApp or write to groupchasers@gmail.com, and tell us about your product.</p>
+<p class="t-serv">Message us on WhatsApp or write to groupchasers@gmail.com, and tell us about your service.</p>
 <p class="t-spon">Message us on WhatsApp or write to groupchasers@gmail.com, and we'll send you a proposal.</p>
 <div class="cta">
 <a class="btn lime" href="https://wa.me/message/7CLF2CGXNVAXG1">Chat on WhatsApp</a>
-<a class="btn ghost t-samp" href="mailto:groupchasers@gmail.com?subject=Sampling%20partner%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">groupchasers@gmail.com</a><a class="btn ghost t-spon" href="mailto:groupchasers@gmail.com?subject=Sponsorship%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">groupchasers@gmail.com</a>
+<a class="btn ghost t-samp" href="mailto:groupchasers@gmail.com?subject=Sampling%20partner%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">groupchasers@gmail.com</a><a class="btn ghost t-serv" href="mailto:groupchasers@gmail.com?subject=Service%20partner%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">groupchasers@gmail.com</a><a class="btn ghost t-spon" href="mailto:groupchasers@gmail.com?subject=Sponsorship%20%E2%80%93%20Green%20Noida%20Half%20Marathon%202.0">groupchasers@gmail.com</a>
 </div>
 </div>
 <div class="qr"><img src="../../assets/cg-whatsapp-qr.png" alt="QR code to chat with Chasers Group on WhatsApp"><span><b>Scan to chat on WhatsApp</b><span>Point your phone camera here to message the Chasers team.</span></span></div>
@@ -374,11 +495,13 @@ footer nav a{text-decoration:none;padding:6px 0}
 <span>© 2026 Chasers Group</span>
 </div></footer>
 <script>
-(function(){var b=document.body,tabs=[].slice.call(document.querySelectorAll('.tabs a'));
-function set(t){b.classList.toggle('show-spon',t==='spon');tabs.forEach(function(a){a.setAttribute('aria-selected',a.dataset.t===t?'true':'false')});
- document.title=(t==='spon'?'Sponsorship':'Sampling partners')+' · Green Noida Half Marathon 2.0 | Chasers Group';}
-function fromHash(){var h=location.hash.slice(1);if(!h||h==='sampling'){set('samp');return}if(h==='sponsor'){set('spon');return}
- var el=document.getElementById(h);if(el){set(el.closest('.t-spon')?'spon':'samp');el.scrollIntoView();}}
+(function(){var b=document.body,tabs=[].slice.call(document.querySelectorAll('.tabs a')),
+ T={samp:'Sampling partners',serv:'Service partners',spon:'Sponsorship'},H={sampling:'samp',service:'serv',sponsor:'spon'};
+function set(t){b.classList.remove('tab-samp','tab-serv','tab-spon');b.classList.add('tab-'+t);
+ tabs.forEach(function(a){a.setAttribute('aria-selected',a.dataset.t===t?'true':'false')});
+ document.title=T[t]+' · Green Noida Half Marathon 2.0 | Chasers Group';}
+function fromHash(){var h=location.hash.slice(1);if(!h||H[h]){set(H[h]||'samp');return}
+ var el=document.getElementById(h);if(el){var s=el.closest('.t-spon,.t-serv,.t-samp');set(s?(s.classList.contains('t-spon')?'spon':s.classList.contains('t-serv')?'serv':'samp'):'samp');el.scrollIntoView();}else set('samp');}
 function go(t,href){history.replaceState(null,'',href);set(t);window.scrollTo({top:0,behavior:'smooth'});}
 tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.t,a.getAttribute('href'))})});
 [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.go,a.getAttribute('href'))})});
