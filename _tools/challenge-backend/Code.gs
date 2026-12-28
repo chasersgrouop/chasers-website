@@ -265,6 +265,117 @@ ${race(IMG + 'chase-delhi.jpg', 'Chase Delhi Half Marathon', cdLine, 'Dwarka, De
   return { subject: `You're in, ${nm || 'Chaser'}! ${ch} starts Friday 1 January`, html: wrap(inner, true) };
 }
 
+/* ---------- countdown reminder (Line theme), 28 Dec 2026 ---------- */
+/** Builds the reminder for one runner: name, challenge, virtual bib, spots left and a refer-a-friend block. */
+function buildReminder_(r, info) {
+  const num = +info.num || 0, joined = +info.joined || 0, left = Math.max(0, MAX_RUNNERS - joined);
+  let nm = String(r['Name']).replace(/^'/, '').trim().replace(/\s+/g, ' ');
+  if (nm === nm.toLowerCase() || nm === nm.toUpperCase()) nm = nm.toLowerCase().replace(/(^|[\s\-'.])(\S)/g, (m, p, c) => p + c.toUpperCase());
+  const name = esc_(nm || 'Chaser');
+  const ch = String(r['Challenge']);
+  const c = CHALLENGES[ch] || { type: 'daily', n: 30 };
+  const link = BOARD_URL + '?t=' + r['Token'];
+  const code = c.type === 'weekly' ? 'w50' : c.n === 80 ? 'd80' : 'd30';
+  const posterLink = POSTER + '?c=' + code + '&name=' + encodeURIComponent(nm.slice(0, 24)) + (num ? '&bib=' + bib_(num) : '');
+  const d = -todayIdx_();
+  const count = d > 1 ? d + ' days to go' : d === 1 ? '1 day to go' : 'Day 1 is today';
+  const H = "font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.02em";
+  const btn = (href, text, bg, fg, border) => `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;${H};font-size:16px;letter-spacing:0;padding:15px 26px;border-radius:999px;${border ? 'border:2px solid ' + border + ';' : ''}">${text}</a>`;
+  const box = (b, t, dark) => `<td class="bx" width="33%" style="padding:5px;vertical-align:top"><div style="border:2px solid ${dark ? '#ffffff30' : '#0b0b0c22'};background:${dark ? '#ffffff0d' : '#ffffff'};border-radius:18px;padding:14px 14px"><div style="${H};font-size:22px;line-height:1.1;color:${dark ? '#F5F5F3' : '#0B0B0C'}">${b}</div><div style="font-size:13px;line-height:1.4;color:${dark ? '#A8A8AE' : '#55555B'};margin-top:4px">${t}</div></div></td>`;
+
+  let boxes, rule;
+  if (c.type === 'weekly') {
+    boxes = box('Fri 1 – Sun 3 Jan', 'Kick-off: run all 3 days, 20 km in total') + box('50 km a week', 'At least 5 run days, Monday to Sunday') + box('Sun 14 Mar', 'Your finish: Chase Delhi race day');
+    rule = 'Kick-off starts Friday. Then 50 km every week with at least 5 run days, all the way to Chase Delhi race day.';
+  } else {
+    boxes = box('3 km a day', 'In one go, every day, no days off') + box(c.n + ' days', 'Fri 1 Jan to ' + (c.n === 30 ? 'Sat 30 Jan' : 'Sun 21 Mar')) + box('Finisher medal', 'For every approved finisher');
+    rule = `Run at least 3 km in one go, every single day for ${c.n} days. Miss a day and the challenge can't be completed, so plan your runs now.`;
+  }
+  const lines = 'background:#0B0B0C;background-image:repeating-linear-gradient(-60deg,transparent 0 58px,rgba(255,255,255,.04) 58px 60px)';
+  const share = encodeURIComponent(`I'm running the Chasers Challenge 2027 from 1 January (${ch}). It's free and virtual, every finisher gets a medal, and only ${left} spot${left === 1 ? '' : 's'} are left. Join me: ${SITE}/challenges.html`);
+
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"><style>@media (max-width:480px){.bx{display:block!important;width:100%!important;box-sizing:border-box}.big{font-size:46px!important}.mid{font-size:27px!important}.left{font-size:38px!important}}</style></head>
+<body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:24px;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif;color:#0B0B0C">
+<tr><td style="${lines};padding:24px 28px 30px;color:#F5F5F3">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/assets/cg-lockup.png" width="130" alt="Chasers #ChasersGroup" style="display:block;border:0"></td>
+<td align="right"><span style="display:inline-block;background:#E30613;color:#fff;${H};letter-spacing:0;font-size:13px;padding:8px 14px;border-radius:999px">Chasers Challenge 2027</span></td></tr></table>
+<div class="big" style="${H};font-size:64px;line-height:.95;color:#E30613;margin-top:30px">${count}.</div>
+<div class="mid" style="${H};font-size:34px;line-height:1.08;margin-top:10px">Get ready, ${name}.</div>
+<div style="width:150px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 18px;transform:skewX(-30deg)"></div>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+${num ? `<td style="padding-right:12px;vertical-align:top"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#F5F5F3;border-radius:12px;border-top:8px solid #E30613;padding:8px 20px 10px;text-align:center;color:#0B0B0C"><div style="font-size:11px;font-weight:700;color:#55555B">Your virtual bib</div><div style="${H};font-size:44px;line-height:1">${bib_(num)}</div></td></tr></table></td>` : ''}
+<td style="vertical-align:middle"><div style="font-size:12px;font-weight:700;color:#A8A8AE">Your challenge</div><div style="${H};font-size:24px;line-height:1.15;margin-top:2px">${esc_(ch)}</div><div style="font-size:13px;color:#A8A8AE;margin-top:4px">Day 1: Friday, 1 January 2027</div></td>
+</tr></table>
+<div style="margin-top:24px">${btn(link, 'Open my board →', '#E30613', '#ffffff')}</div>
+<div style="font-size:12px;color:#A8A8AE;margin-top:10px">Your private link. Tick off every run here from 1 January.</div>
+</td></tr>
+<tr><td style="padding:26px 23px 6px"><div style="${H};font-size:24px;padding:0 5px 8px">Your plan</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${boxes}</tr></table>
+<p style="font-size:15px;line-height:1.55;color:#2A2A2E;margin:10px 5px 0">${rule}</p></td></tr>
+<tr><td style="padding:18px 28px 4px"><div style="${H};font-size:24px;margin-bottom:10px">Before Friday</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5;color:#2A2A2E">
+<tr><td width="34" style="vertical-align:top;padding:0 0 10px;${H};color:#E30613;font-size:18px">1</td><td style="padding:0 0 10px"><b>Check Strava.</b> Your watch or app syncs to it, and your activities are visible to everyone.</td></tr>
+<tr><td width="34" style="vertical-align:top;padding:0 0 10px;${H};color:#E30613;font-size:18px">2</td><td style="padding:0 0 10px"><b>Bookmark your board</b> with the red button above.</td></tr>
+<tr><td width="34" style="vertical-align:top;padding:0 0 10px;${H};color:#E30613;font-size:18px">3</td><td style="padding:0 0 10px"><b>Join the challenge WhatsApp group</b> for daily reminders and running buddies.</td></tr>
+<tr><td width="34" style="vertical-align:top;padding:0 0 10px;${H};color:#E30613;font-size:18px">4</td><td style="padding:0 0 10px"><b>Post your Challenge accepted poster</b> with your name and bib already on it.</td></tr>
+</table>
+<p style="margin:6px 0 10px">${btn(WA_GROUP, 'Join the WhatsApp group', '#0B0B0C', '#ffffff')}</p>
+<p style="margin:0 0 6px">${btn(posterLink, 'Make my poster', '#F5F5F3', '#0B0B0C', '#0B0B0C')}</p>
+</td></tr>
+<tr><td style="padding:18px 28px 8px"><div style="${lines};border-radius:22px;padding:24px 24px 26px;color:#F5F5F3">
+<div style="font-size:13px;font-weight:700;color:#A8A8AE">Bring a friend · the pack so far</div>
+<div class="left" style="${H};font-size:46px;line-height:1;margin-top:8px"><span style="color:#E30613">${left}</span> spot${left === 1 ? '' : 's'} left.</div>
+<div style="font-size:15px;color:#D8D8DC;margin-top:8px">${joined} of ${MAX_RUNNERS} Chasers are already in. When the ${MAX_RUNNERS} are full, sign-ups close.</div>
+<div style="height:10px;border-radius:5px;background:#ffffff26;margin:16px 0 18px;overflow:hidden"><div style="height:10px;width:${Math.min(100, Math.round(joined / MAX_RUNNERS * 100))}%;background:#E30613;border-radius:5px"></div></div>
+<div style="font-size:15px;line-height:1.55;color:#D8D8DC;margin-bottom:18px">Know someone who should run with you? It's free for them too. Send them the challenge before the spots run out.</div>
+${btn('https://wa.me/?text=' + share, 'Invite a friend on WhatsApp', '#E30613', '#ffffff')}
+<div style="font-size:13px;color:#A8A8AE;margin-top:12px">Or share the link: <a href="${SITE}/challenges.html" style="color:#fff;font-weight:700">chasersgroup.com/challenges</a></div>
+</div></td></tr>
+<tr><td style="padding:18px 28px 28px;font-size:16px;line-height:1.55;color:#2A2A2E">See you on the board, ${name}.<br><b>Show up. Keep chasing.<br>Team Chasers</b></td></tr>
+<tr><td style="background:#0B0B0C;padding:22px 28px;color:#A8A8AE;font-size:13px;line-height:1.6">
+<b style="color:#F5F5F3">Questions?</b> <a href="${WHATSAPP}" style="color:#F5F5F3;font-weight:700">Chat with Team Chasers on WhatsApp</a>, or reply to this email.<br>
+<a href="${INSTAGRAM}" style="color:#F5F5F3">Instagram @chasersgroup</a> · <a href="${SITE}" style="color:#F5F5F3">chasersgroup.com</a><br>
+You got this email because you signed up for the Chasers Challenge 2027.</td></tr>
+</table></td></tr></table></body></html>`;
+  return { subject: `${count}, ${nm || 'Chaser'}! Bib ${num ? bib_(num) : ''} · ${ch}`.replace('Bib  · ', ''), html };
+}
+
+/** Run by hand: sends the countdown reminder to everyone who signed up, once each.
+ *  Stays inside Gmail's daily limit (keeps 10 for new sign-ups). If some are left,
+ *  it schedules itself to carry on in 24 hours. Safe to run again: nobody gets it twice. */
+function sendReminderEmails() {
+  const KEY = 'reminder1_sent', props = PropertiesService.getScriptProperties();
+  const done = JSON.parse(props.getProperty(KEY) || '{}');
+  const sh = sheet_(), last = sh.getLastRow();
+  if (last < 2) return;
+  const joined = last - 1;
+  let sent = 0, waiting = 0;
+  for (let row = 2; row <= last; row++) {
+    const r = rowObj_(sh, row);
+    if (!r['Email'] || !r['Token'] || done[r['Token']]) continue;
+    if (MailApp.getRemainingDailyQuota() <= 10) { waiting++; continue; }
+    const m = buildReminder_(r, { num: row - 1, joined: joined });
+    try {
+      MailApp.sendEmail({ to: r['Email'], subject: m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
+      done[r['Token']] = 1; sent++;
+    } catch (x) { waiting++; }
+  }
+  props.setProperty(KEY, JSON.stringify(done));
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'sendReminderEmails').forEach(t => ScriptApp.deleteTrigger(t));
+  if (waiting) ScriptApp.newTrigger('sendReminderEmails').timeBased().after(24 * 60 * 60 * 1000).create();
+  Logger.log('Reminders sent now: ' + sent + ' · still waiting: ' + waiting + (waiting ? ' (will continue in 24 hours)' : ' · all done'));
+}
+
+/** Run by hand first: sends one reminder per challenge to the groupchasers inbox to check. */
+function sendTestReminder() {
+  const joined = sheet_().getLastRow() - 1;
+  Object.keys(CHALLENGES).forEach((ch, i) => {
+    const m = buildReminder_({ Name: 'Test Chaser', Challenge: ch, Token: '0'.repeat(32) }, { num: 7 + i, joined: joined });
+    MailApp.sendEmail({ to: REPLY_TO, subject: '[TEST] ' + m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
+  });
+}
+
 function sendEmail_(sh, row, kind) {
   const r = rowObj_(sh, row);
   if (MailApp.getRemainingDailyQuota() < 1) { sh.getRange(row, C['Email sent']).setValue('Pending'); return false; }
