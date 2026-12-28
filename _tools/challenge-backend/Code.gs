@@ -298,13 +298,12 @@ function sendReminderEmails() {
   Logger.log('Reminders sent now: ' + sent + ' · still waiting: ' + waiting + (waiting ? ' (will continue in 24 hours)' : ' · all done'));
 }
 
-/** Run by hand first: sends one reminder per challenge to the groupchasers inbox to check. */
+/** Run by hand first: sends the real reminder for sheet row 2 (bib 001, Abhishek) to that runner's own email, marked [SAMPLE].
+ *  It does not count as sent, so sendReminderEmails() still sends the real one later. */
 function sendTestReminder() {
-  const joined = sheet_().getLastRow() - 1;
-  Object.keys(CHALLENGES).forEach((ch, i) => {
-    const m = buildReminder_({ Name: 'Test Chaser', Challenge: ch, Token: '0'.repeat(32) }, { num: 7 + i, joined: joined });
-    MailApp.sendEmail({ to: REPLY_TO, subject: '[TEST] ' + m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
-  });
+  const sh = sheet_(), r = rowObj_(sh, 2);
+  const m = buildReminder_(r, { num: 1, joined: sh.getLastRow() - 1 });
+  MailApp.sendEmail({ to: r['Email'], subject: '[SAMPLE] ' + m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
 }
 
 function sendEmail_(sh, row, kind) {
