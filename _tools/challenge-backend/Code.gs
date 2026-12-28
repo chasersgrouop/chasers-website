@@ -280,8 +280,8 @@ function buildReminder_(r, info) {
   const d = -todayIdx_();
   const count = d > 1 ? d + ' days to go' : d === 1 ? '1 day to go' : 'Day 1 is today';
   const H = "font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.02em";
-  const btn = (href, text, bg, fg, border) => `<a href="${href}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;${H};font-size:16px;letter-spacing:0;padding:15px 26px;border-radius:999px;${border ? 'border:2px solid ' + border + ';' : ''}">${text}</a>`;
-  const box = (b, t, dark) => `<td class="bx" width="33%" style="padding:5px;vertical-align:top"><div style="border:2px solid ${dark ? '#ffffff30' : '#0b0b0c22'};background:${dark ? '#ffffff0d' : '#ffffff'};border-radius:18px;padding:14px 14px"><div style="${H};font-size:22px;line-height:1.1;color:${dark ? '#F5F5F3' : '#0B0B0C'}">${b}</div><div style="font-size:13px;line-height:1.4;color:${dark ? '#A8A8AE' : '#55555B'};margin-top:4px">${t}</div></div></td>`;
+  const btn = (href, text, bg, fg, border) => `<a href="${href}" style="display:inline-block;background-color:${bg};color:${fg};text-decoration:none;${H};font-size:16px;letter-spacing:0;padding:15px 26px;border-radius:999px;${border ? 'border:2px solid ' + border + ';' : ''}">${text}</a>`;
+  const box = (b, t, dark) => `<td class="bx" width="33%" style="padding:5px;vertical-align:top"><div style="border:2px solid ${dark ? '#4A4A4D' : '#DADAD7'};background-color:${dark ? '#1A1A1C' : '#FFFFFF'};border-radius:18px;padding:14px 14px"><div style="${H};font-size:22px;line-height:1.1;color:${dark ? '#F5F5F3' : '#0B0B0C'}">${b}</div><div style="font-size:13px;line-height:1.4;color:${dark ? '#A8A8AE' : '#55555B'};margin-top:4px">${t}</div></div></td>`;
 
   let boxes, rule;
   if (c.type === 'weekly') {
@@ -291,20 +291,20 @@ function buildReminder_(r, info) {
     boxes = box('3 km a day', 'In one go, every day, no days off') + box(c.n + ' days', 'Fri 1 Jan to ' + (c.n === 30 ? 'Sat 30 Jan' : 'Sun 21 Mar')) + box('Finisher medal', 'For every approved finisher');
     rule = `Run at least 3 km in one go, every single day for ${c.n} days. Miss a day and the challenge can't be completed, so plan your runs now.`;
   }
-  const lines = 'background:#0B0B0C;background-image:repeating-linear-gradient(-60deg,transparent 0 58px,rgba(255,255,255,.04) 58px 60px)';
+  const lines = 'background-color:#0B0B0C'; // solid only: Gmail drops gradients
   const share = encodeURIComponent(`I'm running the Chasers Challenge 2027 from 1 January (${ch}). It's free and virtual, every finisher gets a medal, and only ${left} spot${left === 1 ? '' : 's'} are left. Join me: ${SITE}/challenges.html`);
 
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"><style>@media (max-width:480px){.bx{display:block!important;width:100%!important;box-sizing:border-box}.big{font-size:46px!important}.mid{font-size:27px!important}.left{font-size:38px!important}}</style></head>
-<body style="margin:0;padding:0;background:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDEDEA"><tr><td align="center" style="padding:20px 10px">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#F5F5F3;border-radius:24px;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif;color:#0B0B0C">
-<tr><td style="${lines};padding:24px 28px 30px;color:#F5F5F3">
+<body style="margin:0;padding:0;background-color:#EDEDEA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EDEDEA" style="background-color:#EDEDEA"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#F5F5F3" style="width:100%;max-width:600px;background-color:#F5F5F3;border-radius:24px;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif;color:#0B0B0C">
+<tr><td bgcolor="#0B0B0C" style="${lines};padding:24px 28px 30px;color:#F5F5F3">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/assets/cg-lockup.png" width="130" alt="Chasers #ChasersGroup" style="display:block;border:0"></td>
-<td align="right"><span style="display:inline-block;background:#E30613;color:#fff;${H};letter-spacing:0;font-size:13px;padding:8px 14px;border-radius:999px">Chasers Challenge 2027</span></td></tr></table>
+<td align="right"><span style="display:inline-block;background-color:#E30613;color:#fff;${H};letter-spacing:0;font-size:13px;padding:8px 14px;border-radius:999px">Chasers Challenge 2027</span></td></tr></table>
 <div class="big" style="${H};font-size:64px;line-height:.95;color:#E30613;margin-top:30px">${count}.</div>
 <div class="mid" style="${H};font-size:34px;line-height:1.08;margin-top:10px">Get ready, ${name}.</div>
-<div style="width:150px;height:6px;background:#E30613;border-radius:3px;margin:12px 0 18px;transform:skewX(-30deg)"></div>
+<div style="width:150px;height:6px;background-color:#E30613;border-radius:3px;margin:12px 0 18px;font-size:0;line-height:0">&nbsp;</div>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-${num ? `<td style="padding-right:12px;vertical-align:top"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#F5F5F3;border-radius:12px;border-top:8px solid #E30613;padding:8px 20px 10px;text-align:center;color:#0B0B0C"><div style="font-size:11px;font-weight:700;color:#55555B">Your virtual bib</div><div style="${H};font-size:44px;line-height:1">${bib_(num)}</div></td></tr></table></td>` : ''}
+${num ? `<td style="padding-right:12px;vertical-align:top"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:12px;border-top:8px solid #E30613;padding:8px 20px 10px;text-align:center;color:#0B0B0C"><div style="font-size:11px;font-weight:700;color:#55555B">Your virtual bib</div><div style="${H};font-size:44px;line-height:1">${bib_(num)}</div></td></tr></table></td>` : ''}
 <td style="vertical-align:middle"><div style="font-size:12px;font-weight:700;color:#A8A8AE">Your challenge</div><div style="${H};font-size:24px;line-height:1.15;margin-top:2px">${esc_(ch)}</div><div style="font-size:13px;color:#A8A8AE;margin-top:4px">Day 1: Friday, 1 January 2027</div></td>
 </tr></table>
 <div style="margin-top:24px">${btn(link, 'Open my board →', '#E30613', '#ffffff')}</div>
@@ -323,17 +323,17 @@ ${num ? `<td style="padding-right:12px;vertical-align:top"><table role="presenta
 <p style="margin:6px 0 10px">${btn(WA_GROUP, 'Join the WhatsApp group', '#0B0B0C', '#ffffff')}</p>
 <p style="margin:0 0 6px">${btn(posterLink, 'Make my poster', '#F5F5F3', '#0B0B0C', '#0B0B0C')}</p>
 </td></tr>
-<tr><td style="padding:18px 28px 8px"><div style="${lines};border-radius:22px;padding:24px 24px 26px;color:#F5F5F3">
+<tr><td style="padding:18px 28px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#0B0B0C" style="${lines};border-radius:22px;padding:24px 24px 26px;color:#F5F5F3">
 <div style="font-size:13px;font-weight:700;color:#A8A8AE">Bring a friend · the pack so far</div>
 <div class="left" style="${H};font-size:46px;line-height:1;margin-top:8px"><span style="color:#E30613">${left}</span> spot${left === 1 ? '' : 's'} left.</div>
 <div style="font-size:15px;color:#D8D8DC;margin-top:8px">${joined} of ${MAX_RUNNERS} Chasers are already in. When the ${MAX_RUNNERS} are full, sign-ups close.</div>
-<div style="height:10px;border-radius:5px;background:#ffffff26;margin:16px 0 18px;overflow:hidden"><div style="height:10px;width:${Math.min(100, Math.round(joined / MAX_RUNNERS * 100))}%;background:#E30613;border-radius:5px"></div></div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0 18px"><tr><td width="${Math.min(100, Math.round(joined / MAX_RUNNERS * 100))}%" bgcolor="#E30613" style="height:10px;font-size:0;line-height:0;background-color:#E30613">&nbsp;</td><td bgcolor="#3A3A3C" style="height:10px;font-size:0;line-height:0;background-color:#3A3A3C">&nbsp;</td></tr></table>
 <div style="font-size:15px;line-height:1.55;color:#D8D8DC;margin-bottom:18px">Know someone who should run with you? It's free for them too. Send them the challenge before the spots run out.</div>
 ${btn('https://wa.me/?text=' + share, 'Invite a friend on WhatsApp', '#E30613', '#ffffff')}
-<div style="font-size:13px;color:#A8A8AE;margin-top:12px">Or share the link: <a href="${SITE}/challenges.html" style="color:#fff;font-weight:700">chasersgroup.com/challenges</a></div>
-</div></td></tr>
+<div style="font-size:13px;color:#A8A8AE;margin-top:12px">Or share the link: <a href="${SITE}/challenges.html" style="color:#FFFFFF;font-weight:700">chasersgroup.com/challenges</a></div>
+</td></tr></table></td></tr>
 <tr><td style="padding:18px 28px 28px;font-size:16px;line-height:1.55;color:#2A2A2E">See you on the board, ${name}.<br><b>Show up. Keep chasing.<br>Team Chasers</b></td></tr>
-<tr><td style="background:#0B0B0C;padding:22px 28px;color:#A8A8AE;font-size:13px;line-height:1.6">
+<tr><td bgcolor="#0B0B0C" style="background-color:#0B0B0C;padding:22px 28px;color:#A8A8AE;font-size:13px;line-height:1.6">
 <b style="color:#F5F5F3">Questions?</b> <a href="${WHATSAPP}" style="color:#F5F5F3;font-weight:700">Chat with Team Chasers on WhatsApp</a>, or reply to this email.<br>
 <a href="${INSTAGRAM}" style="color:#F5F5F3">Instagram @chasersgroup</a> · <a href="${SITE}" style="color:#F5F5F3">chasersgroup.com</a><br>
 You got this email because you signed up for the Chasers Challenge 2027.</td></tr>
