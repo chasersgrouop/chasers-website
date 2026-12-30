@@ -1,0 +1,14 @@
+{
+  "name": "Chasers Pace",
+  "short_name": "Chasers Pace",
+  "description": "Predict your finish time and plan your pace, km by km. Free from Chasers Group.",
+  "start_url": "./?app=1#pace",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

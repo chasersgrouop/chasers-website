@@ -7,9 +7,18 @@
 <meta name="description" content="Free tools for Chasers runners: a week-by-week training plan counted down to your race day, a race-time predictor and a pace planner with km splits.">
 <meta property="og:title" content="Train for your race · Chasers Group">
 <meta property="og:description" content="Your week-by-week plan to race day, a finish-time predictor and a pace planner with km splits.">
-<meta property="og:image" content="https://chasersgroup.com/assets/poster-green-noida-wide.jpg">
+<meta property="og:image" content="https://chasersgroup.com/assets/og-train.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chasersgroup.com/train/">
 <link rel="icon" type="image/png" href="../assets/cg-mark.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chasers Pace">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -31,6 +40,22 @@ header .r a{text-decoration:none;padding:10px 0}
 .hero{padding:56px 0 28px;overflow-x:clip}
 .hero h1{font-size:clamp(40px,6vw,78px)}
 .hero p{margin:20px 0 0;font-size:18px;line-height:1.55;color:var(--soft);max-width:680px}
+.hero .w.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero figure{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.hero figure img{width:100%;height:100%;object-fit:cover;display:block}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 45%,rgba(11,11,12,.75))}
+.hero .pc{position:absolute;right:16px;bottom:16px;z-index:1;background:rgba(11,11,12,.88);border:2px solid var(--acc);border-radius:16px;padding:12px 16px}
+.hero .pc span{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero .pc b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:34px;line-height:1;margin-top:4px}
+.hero .pc i{display:block;font-style:normal;font-weight:800;font-size:14px;color:var(--acc);margin-top:3px}
+@media (max-width:860px){.hero .w.hg{grid-template-columns:1fr;gap:24px}.hero figure{aspect-ratio:16/9}}
+@media (max-width:640px){.hero .pc{padding:8px 12px;right:10px;bottom:10px}.hero .pc b{font-size:24px}.hero .pc i{font-size:12px}.hero .pc span{font-size:10px}}
+.app{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.app button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.app button img{width:24px;height:24px;border-radius:6px}
+.app small{font-size:13px;color:var(--mut);max-width:360px;line-height:1.45}
+.apphelp{margin-top:12px;max-width:560px;padding:14px 16px;border-radius:14px;background:var(--p);border:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--soft)}
+.apphelp b{color:var(--tx)}
 .tabs{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tabs .w{display:flex;gap:10px;padding-top:12px;padding-bottom:12px}
 .tabs a{flex:1 1 0;max-width:360px;text-decoration:none;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line)}
@@ -111,7 +136,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
  th,td{padding:10px}
 }
 @media print{
- header,.tabs,.hero p,.panel,.acts,footer,.no-print{display:none!important}
+ header,.tabs,.hero p,.hero figure,.app,.apphelp,.panel,.acts,footer,.no-print{display:none!important}
  body{background:#fff;color:#000}.wk,.sum div{background:#fff;border-color:#ccc;break-inside:avoid}.grid{display:block}
  .wk .key,.sum span,.wk .when span,.wk .km span{color:#333}.sum b{color:#000}
 }
@@ -123,10 +148,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
 <div class="r"><a href="../index.html#calendar">Races</a><a href="../results.html">Results</a><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a></div>
 </div></header>
 
-<section class="hero"><div class="w">
+<section class="hero"><div class="w hg">
+<div>
 <p class="eyebrow">Free tools for Chasers</p>
 <h1 class="d">Train for <span class="stripe">your race.</span></h1>
 <p>Pick your race and get a week-by-week plan counted down to race day. Then predict your finish time and plan your pace, km by km.</p>
+<div class="app" id="appbox"><button type="button" id="install"><img src="icon-192.png" alt="">Save Chasers Pace to your phone</button><small>Opens like an app from your home screen, and works offline at the race.</small></div>
+<div class="apphelp" id="apphelp" hidden></div>
+</div>
+<figure><img src="../assets/photos/c10k2-start-line.jpg" alt="Runners racing off the start line at Chase 10K Noida Edition 2"><div class="pc"><span>Half marathon · target</span><b>2:00:00</b><i>5:41 /km · every km</i></div></figure>
 </div></section>
 
 <nav class="tabs" aria-label="Training tools"><div class="w">
@@ -330,6 +360,24 @@ var qs=new URLSearchParams(location.search);
 if(qs.get('race')&&[].some.call(raceSel.options,function(o){return o.value===qs.get('race')})){raceSel.value=qs.get('race');fillDist()}
 setTab(location.hash==='#pace'?'pace':'plan');
 plan();calc();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('appbox'),btn=document.getElementById('install'),help=document.getElementById('apphelp'),ev=null;
+  var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone){box.hidden=true;return;}
+  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
+  window.addEventListener('appinstalled',function(){box.hidden=true;help.hidden=false;help.innerHTML='<b>Done.</b> Chasers Pace is on your home screen.';});
+  btn.addEventListener('click',function(){
+    if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});return;}
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
+    help.hidden=false;
+    help.innerHTML=ios?'<b>On iPhone:</b> open this page in Safari, tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>.'
+      :/Android/.test(ua)?'<b>On Android:</b> tap the <b>⋮</b> menu in Chrome, then <b>Add to Home screen</b> or <b>Install app</b>.'
+      :'<b>On your phone:</b> open chasersgroup.com/train/ and use your browser\'s <b>Add to Home Screen</b> option. On a computer, look for the install icon in the address bar.';
+  });
 })();
 </script>
 </body>
