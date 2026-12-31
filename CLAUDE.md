@@ -11,8 +11,28 @@ The HTML files in this folder are the source of truth. Since 12 Dec 2026 they ha
 
 Do **not** regenerate pages from the old Claude Design canvas or with `_tools/export.py` / `_tools/racepage.py`. Doing that on 12 Dec 2026 overwrote the homepage and the Chase Delhi page with an older version. For a small change, such as a link, a price or a date, edit that text in place. If a page must be rebuilt, compare it with the live version first and carry every change across.
 
-## Theme frozen (Abhishek, 18 Dec 2026)
-- The live site as of 17 Dec 2026 is the master: the "What are you chasing?" homepage, the calmer colours, the race order by date, and the current race, poster, sampling, challenge and training pages. Keep this theme: no colour, font or layout changes unless Abhishek asks for them.
+## Theme: new light theme (Abhishek, 31 Dec 2026; replaces the 18 Dec freeze)
+- The homepage went live on 31 Dec 2026 in the new light theme. Build from the live `index.html`; the work branch `homepage-redesign` holds its history.
+- **Look:** white background, Plus Jakarta Sans font, ink colour #141A26. Crimson #B3262F is used only for "chasing?" and small labels. General buttons are dark navy.
+- **Race colours,** used on cards, calendar rows, Register buttons and posters:
+
+  | Race | Colour |
+  |---|---|
+  | Green Noida HM | #2E7D1F |
+  | Chase Delhi HM | #C85A00 |
+  | Stadium Run | #A87A00 |
+  | Chase 10K Noida | #0B78A8 |
+  | TriChase | #0E747D |
+  | HyChase | #8E1F2B |
+  | TrailChase | #3B6B35 |
+
+- **Homepage features:**
+  - an opening intro with the tune `assets/video/chasers-sonic.mp3` (spoken "Welcome, Chasers!")
+  - a video hero (`assets/video/hero-loop.mp4`, to be replaced with real footage) and a rotating strap
+  - compact race cards in the hero
+  - scroll reveals, a centred Back to top button and a race-colour Register bar
+- `event-management.html` keeps its own existing theme (Abhishek, 31 Dec).
+- The other pages (race pages, results, partners, training, challenge) will move to this theme one at a time, each previewed first.
 - The "Chasers Group website" Claude Design canvas is an older version from before 12 Dec. Never copy, sync or rebuild anything from it.
 - Show Abhishek a preview of every change, such as a private artifact or screenshots, and push to `main` only after he says go.
 
@@ -21,5 +41,5 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
 - Photos go in `assets/photos/`, resized (1,600 px at most) with EXIF data stripped.
 - Never publish Kwikpic links that contain `adminToken`. Use the public link only (`groupCode=` without an admin token).
 - Registration: Green Noida HM → `registrations.indiarunning.com/greennoidahalfmarathon20-52434`; Chase Delhi HM → `registrations.indiarunning.com/chasedelhihalfmarathon2027-20236`.
-- Logo: always use the complete Chasers lockup (mark, CHASERS, #CHASERSGROUP), `assets/cg-lockup.png` on dark backgrounds. Never rebuild the logo from the mark plus typed text in images, banners or emails (Abhishek, 15 Dec 2026).
+- Logo: always use the complete Chasers lockup (mark, CHASERS, #CHASERSGROUP), `assets/cg-lockup.png` on dark backgrounds, `assets/brand/cg-lockup-dark.png` (official file, 31 Dec) on light backgrounds. Never rebuild the logo from the mark plus typed text in images, banners or emails (Abhishek, 15 Dec 2026).
 - After editing, check the homepage on a 1366×650 laptop screen and on a phone: the Green Noida Register button must be visible without scrolling.
