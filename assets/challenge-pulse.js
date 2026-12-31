@@ -31,7 +31,7 @@
     var t = s.today, started = t >= 0;
     var pct = Math.min(100, Math.round(s.joined / s.max * 100));
     var h = '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">' +
-      (TH.line ? '<h2 class="cc-h cc-h--l" style="margin:0">Chasers <span class="cc-u">pulse.</span></h2>' : '<h2 style="margin:0;font-family:\'League Spartan\',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:30px">Chasers <span class="cg-stripe">pulse</span></h2>') +
+      (TH.line ? '<h2 class="cc-h cc-h--l" style="margin:0">Chasers <span class="cc-u">pulse.</span></h2>' : '<h2 style="margin:0;font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:30px">Chasers <span class="cg-stripe">pulse</span></h2>') +
       '<p style="margin:0;font-size:13px;color:#5C5C62">Live from every Chaser\'s board · no names shown</p></div>';
     if (o.line) h += '<p style="margin:14px 0 0;font-size:17px;font-weight:700;line-height:1.45">' + o.line + '</p>';
     h += '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">' +
