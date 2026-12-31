@@ -29,25 +29,36 @@ header img{height:40px;width:auto;display:block}
 .back{display:none;align-items:center;gap:6px;border:0;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);padding:8px 0;cursor:pointer}
 body.in-chal .back,body.in-ev .back{display:inline-flex}
 /* install banner (browser only) */
-.get{margin:10px 0 4px;padding:16px;border-radius:18px;background:#F6F7F9;border:1px solid var(--line)}
-.get>b{display:block;font-size:16px}body.in-chal .get{display:none}
-.get p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.get button{margin-top:12px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
-.get button img{width:24px;height:24px;border-radius:6px}
+.get{margin:6px 0 0;padding:14px 14px 16px;border-radius:18px;background:#F6F7F9;border:1px solid var(--line)}
+.get>b{display:block;font-size:16px;line-height:1.3;text-align:center}body.in-chal .get{display:none}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps li{position:relative;text-align:center;font-size:13px;line-height:1.3;font-weight:700}
+.steps .g{width:54px;height:54px;margin:0 auto 7px;border-radius:15px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center}
+.steps .g svg{width:28px;height:28px;display:block}
+.steps .g img{width:100%;height:100%;border-radius:13px;display:block}
+.steps li+li::before{content:"";position:absolute;left:-15px;top:21px;width:9px;height:9px;border:solid var(--red);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.steps li:first-child .g{border-color:var(--red);color:var(--red);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.steps li:first-child .g{animation:none}}
+.get p{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mut);text-align:center}
+.get button{margin:12px auto 0;width:100%;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.get button[hidden]{display:none}
 /* home */
-h1{margin:18px 0 6px;font-size:34px;line-height:1.05;letter-spacing:-.03em}
-.sub{margin:0 0 22px;font-size:16px;color:var(--mut)}
-.opts{display:grid;gap:14px;padding-bottom:120px}
-.opt{position:relative;display:block;text-decoration:none;color:#fff;border-radius:24px;padding:26px 22px 24px;min-height:178px;overflow:hidden;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;box-shadow:0 16px 34px rgba(20,26,38,.16);transition:transform .15s}
+h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
+.sub{margin:0 0 14px;font-size:15px;color:var(--mut)}
+.opts{display:grid;gap:10px;padding-bottom:120px}
+.opt{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 36px;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:18px;padding:14px 16px;min-height:78px;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(20,26,38,.14);transition:transform .15s}
 .opt:active{transform:scale(.98)}
 .opt.ch{background:radial-gradient(420px 220px at 100% 0%,#D23A44 0%,#8F1D26 55%,#5E1219 100%)}
 .opt.ev{background:radial-gradient(420px 220px at 100% 0%,#3C8A2A 0%,#1F5A14 55%,#0F3A2A 100%)}
 .opt.pc{background:radial-gradient(420px 220px at 100% 0%,#2A3A5E 0%,#141A26 70%)}
-.opt small{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
-.opt b{display:block;margin-top:14px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.opt span{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.82);max-width:250px}
-.opt i{position:absolute;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:800}
-.opt svg.bg{position:absolute;right:-18px;top:-10px;width:150px;height:150px;opacity:.14}
+.opt .ic{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.opt .ic svg{width:25px;height:25px;display:block}
+.opt b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.opt .tx span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.86)}
+.opt i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:800}
+#cap.mini{left:12px!important;bottom:22px!important}
+@media (max-width:350px){.get>b{font-size:15px}.opt{gap:10px;padding:12px}.opt b{font-size:17px}.steps{gap:14px}}
 /* events */
 #events{display:none}body.in-ev #home{display:none}body.in-ev #events{display:block}body.in-ev .back{display:inline-flex}body.in-ev .get{display:none}
 .evh{margin:6px 0 16px;font-size:28px;line-height:1.08;letter-spacing:-.03em}
@@ -84,9 +95,10 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 
 <main class="w">
 <div class="get" id="get" hidden>
-<b>Save the Chasers Group app to your phone</b>
-<p id="getHow">It opens from your home screen like any app. Free, no app store.</p>
-<button type="button" id="getBtn" hidden><img src="icon-192.png" alt="">Add to home screen</button>
+<b id="getTitle">Add this app to your home screen</b>
+<ol class="steps" id="getSteps"></ol>
+<p id="getHow" hidden></p>
+<button type="button" id="getBtn" hidden>Add to home screen</button>
 </div>
 
 <section id="home">
@@ -94,16 +106,16 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <p class="sub">What are we chasing today?</p>
 <div class="opts">
 <button type="button" class="opt ch" id="goChal">
-<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg>
-<small>Log your runs</small><b>Chasers Challenge</b><span>Log in with your email and tick off every run on your challenge board.</span><i aria-hidden="true">→</i>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg></span>
+<span class="tx"><b>Chasers Challenge</b><span>Log your daily runs</span></span><i aria-hidden="true">→</i>
 </button>
 <a class="opt pc" href="../train/?from=app#pace">
-<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg>
-<small>Plan your race</small><b>Pace Plus</b><span>Predict your finish time, plan your pace km by km, and get your race plan.</span><i aria-hidden="true">→</i>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg></span>
+<span class="tx"><b>Pace Plus</b><span>Plan your pace and race</span></span><i aria-hidden="true">→</i>
 </a>
 <button type="button" class="opt ev" id="goEvents">
-<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-<small>Entries open</small><b>Your Events</b><span>Our upcoming races with dates, venues and entries.</span><i aria-hidden="true">→</i>
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+<span class="tx"><b>Your Events</b><span>Upcoming Chasers races</span></span><i aria-hidden="true">→</i>
 </button>
 </div>
 </section>
@@ -220,11 +232,17 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   if(!inApp){
     $('get').hidden=false;
     var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),ev=null;
-    $('getHow').innerHTML=ios?'On iPhone: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>. Free, no app store.'
-      :'It opens from your home screen like any app. Free, no app store. Or use your browser menu → <b>Add to Home screen</b>.';
-    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('getBtn').hidden=false});
+    var S=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+    var PLUS=S('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),APP='<img src="icon-192.png" alt="">';
+    var steps=function(a){$('getSteps').innerHTML=a.map(function(x){return '<li><span class="g">'+x[0]+'</span>'+x[1]+'</li>'}).join('')};
+    if(ios){
+      steps([[S('<path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>'),'Tap Share'],[PLUS,'Tap Add to Home Screen'],[APP,'Open it from here daily']]);
+      $('getHow').innerHTML='No Share button? Tap <b>•••</b> in Safari first.';$('getHow').hidden=false;
+    }else steps([[S('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>'),'Tap menu, top right'],[PLUS,'Tap Add to Home screen'],[APP,'Open it from here daily']]);
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('getBtn').hidden=false;
+      steps([[S('<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>'),'Tap button below'],[PLUS,'Tap Install or Add'],[APP,'Open it from here daily']])});
     $('getBtn').addEventListener('click',function(){if(ev){ev.prompt();ev.userChoice.finally(function(){ev=null;$('getBtn').hidden=true})}});
-    window.addEventListener('appinstalled',function(){$('getHow').innerHTML='<b>Done!</b> Open Chasers Group from your home screen.';$('getBtn').hidden=true});
+    window.addEventListener('appinstalled',function(){$('getTitle').textContent='Done! Now open it from your home screen.';$('getSteps').hidden=true;$('getSteps').style.display='none';$('getHow').hidden=true;$('getBtn').hidden=true});
   }
 })();
 </script>
