@@ -168,11 +168,13 @@ function header(c){
 function renderRaces(c){
   const up=Object.keys(RACES).map(Number).filter(i=>st.t<=i);
   if(!up.length){$('races').innerHTML='';return;}
-  // slim rows, one line per race (Abhishek, 1 Jan 2027: the big cards took too much space)
-  $('races').innerHTML=`<p class="lbl" style="margin:8px 0 8px">Your race days</p><div style="display:grid;gap:8px">`+up.map(i=>{const r=RACES[i],left=i-st.t,col=i===30?'#2E7D1F':'#B04F00';
-    return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}. Register" style="display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 16px;border:1px solid #E6E8EC;border-radius:14px;box-shadow:inset 5px 0 0 ${col};background:#fff;color:#141A26;text-decoration:none">
-<span style="flex:1;min-width:0;font-size:12.5px;line-height:1.35;color:#5B6470"><b style="display:block;font-size:15px;color:#141A26">${r.n}</b>${fmt(i)} · ${left>1?left+' days to go':left===1?'tomorrow!':'race day!'}</span>
-<span style="flex:none;font-size:13px;font-weight:800;color:#fff;background:${col};border-radius:99px;padding:9px 14px">Register ↗</span></a>`}).join('')+'</div>';
+  // compact rows with a small poster (Abhishek, 1 Jan 2027: the big cards took too much space)
+  $('races').innerHTML=`<p class="lbl" style="margin:8px 0 8px">Your race days</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px">`+up.map(i=>{const r=RACES[i],left=i-st.t,gn=i===30,col=gn?'#2E7D1F':'#B04F00',[day,place]=r.where.split(' · ');
+    return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${r.where}. Register" style="display:flex;align-items:stretch;min-height:128px;border:1px solid #E6E8EC;border-radius:18px;overflow:hidden;background:#fff;color:#141A26;text-decoration:none">
+<img src="assets/photos/board-${gn?'gn':'cd'}.jpg" alt="" width="128" height="128" style="flex:none;width:clamp(92px,33vw,128px);height:auto;object-fit:cover;object-position:${gn?'8%':'6%'} 50%">
+<span style="flex:1;min-width:0;padding:11px 12px 12px 13px;display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.4;color:#5B6470"><b style="font-size:16.5px;line-height:1.2;letter-spacing:-.01em;color:#141A26">${r.n}</b>
+<span style="margin-top:3px">${fmt(i)} · ${place}</span><span>${r.dist.replace(' fun run','')}</span>
+<span style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px"><b style="color:${col};font-size:13px">${left>1?left+' days to go':left===1?'Tomorrow!':'Race day!'}</b><span style="flex:none;font-size:13px;font-weight:800;color:#fff;background:${col};border-radius:99px;padding:7px 13px">Register ↗</span></span></span></a>`}).join('')+'</div>';
 }
 const blockOf=i=>BLOCKS.find(b=>i>=b.s&&i<=b.e)||BLOCKS[BLOCKS.length-1];
 

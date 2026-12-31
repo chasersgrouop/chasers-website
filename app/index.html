@@ -286,10 +286,12 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hi').hidden)$('hiSkip').click()});
   function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res')results();if(v==='chal')board();else greet();if(v==='home')cards();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
-  (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=Math.ceil((new Date(e.dataset.to)-Date.now())/864e5);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
+  (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=days(e.dataset.to);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
   $('back').addEventListener('click',function(){if(history.state&&history.state.pushed)history.back();else{history.replaceState(null,'','./');view('home')}});
   $('goResults').addEventListener('click',function(){history.pushState({v:'res',pushed:1},'','#results');view('res')});
+  // whole calendar days to a race, Indian time (same count as the challenge board)
+  function days(t){return Math.round((Date.parse(t.slice(0,10))-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5)}
   function here(){return {'#challenge':'chal','#events':'ev','#results':'res'}[location.hash]||'home'}
   window.addEventListener('popstate',function(){view(here())});
 
@@ -347,7 +349,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
       e:t?'Every tick takes you closer to your medal.':'In the challenge? Log in and tick your first run.'});
     out.push(best?{c:'#0A6793',p:'smile',go:'goResults',k:'Your best',b:best+'. Time to beat it?',e:'See all your races and ranks.'}
       :{c:'#0A6793',p:'smile',go:'goResults',k:'Ran with us before?',b:'How fast were you?',e:'Find your time and rank in seconds.'});
-    if(x){var d=Math.ceil((new Date(x.t)-Date.now())/864e5);out.push({c:x.c,p:'start',go:'goEvents',k:x.n,b:d>1?d+' days to race day':d===1?'Race day is tomorrow!':'It\'s race day!',e:x.w.split(' · ')[1]+'. Entries are open.'})}
+    if(x){var d=days(x.t);out.push({c:x.c,p:'start',go:'goEvents',k:x.n,b:d>1?d+' days to race day':d===1?'Race day is tomorrow!':'It\'s race day!',e:x.w.split(' · ')[1]+'. Entries are open.'})}
     out.push({c:'#2A3A5E',p:'stride',go:'pace',k:'Pace Plus',b:'What could you run next?',e:'Get your predicted finish time in 10 seconds.'});
     $('fr').innerHTML=out.map(function(o){return '<button type="button" class="fc" data-go="'+o.go+'" style="--c:'+o.c+'"><span><small>'+esc(o.k)+'</small><b>'+esc(o.b)+'</b><em>'+esc(o.e)+'</em></span><img src="../assets/photos/app-'+o.p+'.jpg" alt="" width="104" height="124"></button>'}).join('');
     $('fd').innerHTML=out.map(function(){return '<i></i>'}).join('');fi=0;$('fr').scrollLeft=0;dots();
