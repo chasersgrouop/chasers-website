@@ -50,6 +50,7 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .opt{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 36px;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:18px;padding:14px 16px;min-height:78px;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(20,26,38,.14);transition:transform .15s}
 .opt:active{transform:scale(.98)}
 .opt.ch{background:radial-gradient(420px 220px at 100% 0%,#D23A44 0%,#8F1D26 55%,#5E1219 100%)}
+.opt.rs{background:radial-gradient(420px 220px at 100% 0%,#1187BD 0%,#0A6793 50%,#083F5C 100%)}
 .opt.ev{background:radial-gradient(420px 220px at 100% 0%,#3C8A2A 0%,#1F5A14 55%,#0F3A2A 100%)}
 .opt.pc{background:radial-gradient(420px 220px at 100% 0%,#2A3A5E 0%,#141A26 70%)}
 .opt .ic{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center}
@@ -80,6 +81,25 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ds i{font-style:normal;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
 .rr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.cd{font-size:14px;font-weight:700;color:var(--mut)}
 .rr a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+/* my results */
+#results{display:none;padding-bottom:120px}body.in-res #home,body.in-res .get{display:none}body.in-res #results{display:block}body.in-res .back{display:inline-flex}
+#results .evh{margin-bottom:0}#results form{display:flex;gap:10px;margin-top:14px}
+#results form input{margin:0;flex:1;min-width:0}#results form button{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.rq{margin:18px 0 0;font-size:15.5px;font-weight:700}
+.hit{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border:1px solid #D5D9E0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hit b{display:block;font-size:16.5px;overflow-wrap:anywhere}.hit small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.hit i{flex:none;font-style:normal;font-size:13.5px;font-weight:800;padding:10px 14px;border-radius:999px;background:var(--ink);color:#fff}
+.me{margin-top:8px;padding:20px;border-radius:22px;color:#fff;background:radial-gradient(420px 240px at 100% 0%,#1187BD 0%,#0A6793 50%,#083F5C 100%)}
+.me small{font-size:13.5px}.me h2{margin:2px 0 0;font-size:28px;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.me dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:18px 0 0}.me dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.me dt{font-size:12.5px;line-height:1.3;margin-top:3px}.me dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.rh{margin:20px 0 0;font-size:17px;letter-spacing:-.01em}
+.run{margin-top:10px;padding:12px 14px 12px 18px;border:1px solid var(--line);border-radius:16px;box-shadow:inset 6px 0 0 var(--c)}
+.run p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;line-height:1.45;color:var(--mut)}.run p:first-child{font-size:16.5px;font-weight:800;color:var(--ink)}
+.run em{flex:none;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#EEF0F3;color:var(--ink)}.run em.pb{background:#0A6793;color:#fff}
+.nx{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:15px 16px;border-radius:18px;background:var(--c);color:#fff}
+.nx b{display:block;font-size:16.5px;line-height:1.25}.nx span{display:block;margin-top:3px;font-size:13px;line-height:1.4}.nx a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none}
+#resAgain{display:block;margin:12px auto 0;min-height:44px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* challenge */
 #chal{display:none;padding-bottom:40px}
 body.in-chal #home{display:none}body.in-chal #chal{display:block}
@@ -120,6 +140,10 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg></span>
 <span class="tx"><b>Chasers Challenge</b><span>Log your daily runs</span></span><i aria-hidden="true">→</i>
 </button>
+<button type="button" class="opt rs" id="goResults">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.8 5 3h5l2 4 2-4h5l-3.5 6.8"/></svg></span>
+<span class="tx"><b>My Results</b><span>Your past races and times</span></span><i aria-hidden="true">→</i>
+</button>
 <a class="opt pc" href="../train/?from=app#pace">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg></span>
 <span class="tx"><b>Pace Plus</b><span>Plan your pace and race</span></span><i aria-hidden="true">→</i>
@@ -150,6 +174,17 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <div class="rr"><span class="cd" data-to="2027-03-14T05:00:00+05:30"></span><a href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236" target="_blank" rel="noopener">Register ↗</a></div></div>
 </article>
 <p class="p" style="text-align:center;margin:18px 0 40px">More Chasers races are coming in 2027. We'll add them here as soon as their dates are final.</p>
+</section>
+
+<section id="results" aria-label="My results">
+<div id="resFind">
+<h2 class="evh">Find your results.</h2>
+<p class="p" style="margin-top:6px">Type your name, or your bib number from any past Chasers race.</p>
+<form id="resForm"><input id="resQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" placeholder="Name or bib number" aria-label="Your name or bib number"><button type="submit">Find</button></form>
+<div id="resList" aria-live="polite"></div>
+<p class="p" id="resHelp" style="font-size:14px;margin-top:18px"></p>
+</div>
+<div id="resMe" hidden></div>
 </section>
 
 <section id="chal" aria-label="Chasers Challenge">
@@ -234,12 +269,91 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('hiSkip').addEventListener('click',function(){ls('cgNameSkip','1');shut()});
   $('hiEdit').addEventListener('click',function(){ask();$('hiName').focus()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hi').hidden)$('hiSkip').click()});
-  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');if(v==='chal')board();else greet();window.scrollTo(0,0)}
+  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res')results();if(v==='chal')board();else greet();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
   (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=Math.ceil((new Date(e.dataset.to)-Date.now())/864e5);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
   $('back').addEventListener('click',function(){if(history.state&&history.state.pushed)history.back();else{history.replaceState(null,'','./');view('home')}});
-  window.addEventListener('popstate',function(){view(location.hash==='#challenge'?'chal':location.hash==='#events'?'ev':'home')});
+  $('goResults').addEventListener('click',function(){history.pushState({v:'res',pushed:1},'','#results');view('res')});
+  function here(){return {'#challenge':'chal','#events':'ev','#results':'res'}[location.hash]||'home'}
+  window.addEventListener('popstate',function(){view(here())});
+
+  // My Results: reads the results saved in the website's results.html, so both always show the same data
+  var R=null,ME='cgRunner';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+  function tm(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x}
+  function nth(n){var t=n%100;return n+(t>10&&t<14?'th':['th','st','nd','rd'][n%10]||'th')}
+  function results(){
+    if(R)return showMine();
+    $('resMe').hidden=true;$('resFind').hidden=false;$('resList').innerHTML='<p class="rq">Loading results…</p>';
+    fetch('../results.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+      var m=h.match(/const CG_RESULTS = (\{.*\});?[ \t]*\r?\n/),d=JSON.parse(m[1]);
+      R={races:d.races,rows:d.rows.map(function(a,i){var c=d.races[a[1]],x=c.dists[a[2]];return {id:a[0]>=0?'r'+a[0]:'x'+i,race:c,d:x.d,km:x.km,of:x.n,bib:String(a[3]),name:a[4]||'',s:a[5],pos:a[10],pacer:!!a[11]}})};
+      $('resHelp').innerHTML='Can\'t find yourself? We have official times for: '+d.races.map(function(c){return esc(c.short)+' Ed. '+c.ed}).join(', ')+'. Runs without timing are not listed. <a href="https://wa.me/918750011755?text='+encodeURIComponent('Hi Team Chasers, I can\'t find my race result in the app. My name and bib: ')+'" target="_blank" rel="noopener">Ask the team on WhatsApp ↗</a>';
+      showMine();
+    }).catch(function(){R=null;$('resList').innerHTML='<p class="rq">We could not load the results. Check your internet and tap Find to try again.</p>'});
+  }
+  function runs(id){return R.rows.filter(function(r){return r.id===id}).sort(function(a,b){return a.race.date<b.race.date?-1:1})}
+  function showMine(){
+    var k;try{k=JSON.parse(ls(ME)||'null')}catch(e){}
+    var r=k&&R.rows.filter(function(x){return x.race.key===k.k&&x.d===k.d&&x.bib===k.b&&x.name===k.n})[0];
+    if(r)return card(r.id);
+    $('resMe').hidden=true;$('resFind').hidden=false;$('resList').innerHTML='';
+    var n=ls('cgName');if(!$('resQ').value&&n&&find(n).length)$('resQ').value=n;
+    if($('resQ').value)list();
+  }
+  function find(q){
+    q=q.trim().toLowerCase();var num=/^\d+$/.test(q),w=q.split(/\s+/),seen={},out=[];
+    if(!num&&q.length<2)return out;
+    R.rows.forEach(function(r){var n=r.name.toLowerCase();
+      if(num?r.bib.replace(/^0+/,'')===q.replace(/^0+/,''):w.every(function(x){return n.indexOf(x)>-1}))if(!seen[r.id]){seen[r.id]=1;out.push(r)}});
+    return out;
+  }
+  function list(){
+    var q=$('resQ').value.trim(),f=find(q),num=/^\d+$/.test(q),h;
+    if(!q||(!num&&q.length<2))h='<p class="rq">Type at least 2 letters of your name, or your bib number.</p>';
+    else if(!f.length)h='<p class="rq">No runner matches “'+esc(q)+'”.</p><p class="p" style="margin-top:4px">Try only your first name, or a bib number.</p>';
+    else h='<p class="rq">'+(f.length>1?'Which one is you?':'Is this you?')+'</p>'+f.slice(0,20).map(function(r){
+      var a=runs(r.id),x=num?r:a[a.length-1],o=a.length-1;
+      return '<button type="button" class="hit" data-id="'+r.id+'"><span><b>'+esc(x.name||'Name not recorded')+'</b><small>'+esc(x.race.name)+', Ed. '+x.race.ed+'<br>'+esc(x.race.label)+' · '+esc(x.d)+' · bib '+esc(x.bib)+(o?'<br>+ '+o+' more race'+(o>1?'s':''):'')+'</small></span><i>This is me</i></button>'}).join('')+
+      (f.length>20?'<p class="p">Showing 20 of '+f.length+'. Add your surname, or use your bib number.</p>':'');
+    $('resList').innerHTML=h;
+  }
+  function next(){
+    return [{n:'Green Noida HM',c:'#1F5A14',t:'2027-01-31T05:30:00+05:30',w:'Sun 31 Jan 2027 · 21.1K, 10.5K, 5K, 2K',u:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434'},
+      {n:'Chase Delhi HM',c:'#9A4600',t:'2027-03-14T05:00:00+05:30',w:'Sun 14 Mar 2027 · 21.1K, 10K, 5K, 3K',u:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236'}].filter(function(x){return new Date(x.t)>Date.now()})[0];
+  }
+  function card(id){
+    var a=runs(id),best={},cnt={},km=0,name=a.map(function(r){return r.name}).sort(function(x,y){return y.length-x.length})[0]||'Chaser',far=0;
+    var rows=a.map(function(r,i){
+      var note='',pb=false;km+=r.km;
+      if(r.pacer)note='Pacer';
+      else{
+        if(best[r.d]!=null){var df=r.s-best[r.d];if(df<0){note='PB −'+tm(-df);pb=true}else note='+'+tm(df)+' vs PB'}
+        else if(!i)note='First race';else note=r.km>far?'Moved up to '+r.d:'First '+r.d;
+        if(best[r.d]==null||r.s<best[r.d])best[r.d]=r.s;cnt[r.d]=(cnt[r.d]||0)+1;
+      }
+      far=Math.max(far,r.km);
+      var c=/green noida/i.test(r.race.name)?'#2E7D1F':/delhi/i.test(r.race.name)?'#C85A00':/stadium/i.test(r.race.name)?'#A87A00':'#0B78A8';
+      return '<div class="run" style="--c:'+c+'"><p><span>'+esc(r.race.name)+'</span><span>'+tm(r.s)+'</span></p><p><span>'+esc(r.race.label)+' · '+esc(r.d)+' · bib '+esc(r.bib)+'</span><em'+(pb?' class="pb"':'')+'>'+esc(note)+'</em></p><p><span>'+(r.pacer?'':r.pos?nth(r.pos)+' of '+r.of+' · ':'')+tm(r.s/r.km)+' per km</span></p></div>';
+    }).reverse();
+    var L=a[a.length-1],P=Object.keys(best).sort(function(x,y){return cnt[y]-cnt[x]||parseFloat(y)-parseFloat(x)})[0],st;
+    if(a.length===1)st=[[tm(L.s),esc(L.d)+' time'],L.pacer?['Pacer','thank you!']:L.pos?[nth(L.pos),'of '+L.of+' runners']:[esc(L.d),'distance'],[tm(L.s/L.km),'per km']];
+    else st=[[a.length,'races run'],[Math.round(km)+' km','raced'],P?[tm(best[P]),P+' best time']:['Pacer','thank you!']];
+    var x=next();
+    $('resMe').innerHTML='<div class="me"><small>Chaser since '+esc(a[0].race.label.split(' ').slice(1).join(' '))+'</small><h2>'+esc(name)+'</h2><dl>'+st.map(function(s){return '<div><dt>'+s[1]+'</dt><dd>'+s[0]+'</dd></div>'}).join('')+'</dl></div>'+
+      '<h3 class="rh">'+(a.length>1?'Your races':'Your race')+'</h3>'+rows.join('')+
+      (x?'<div class="nx" style="--c:'+x.c+'"><div><b>'+(P?'Next: beat it at ':'Next chase: ')+x.n+'</b><span>'+x.w+'</span></div><a href="'+x.u+'" target="_blank" rel="noopener">Register ↗</a></div>':'')+
+      '<button type="button" id="resAgain">Not you? Search again</button>';
+    $('resFind').hidden=true;$('resMe').hidden=false;
+  }
+  $('resForm').addEventListener('submit',function(e){e.preventDefault();if(!R)return results();list();$('resQ').blur()});
+  $('resList').addEventListener('click',function(e){
+    var b=e.target.closest('.hit');if(!b)return;var r=runs(b.dataset.id)[0];
+    ls(ME,JSON.stringify({k:r.race.key,d:r.d,b:r.bib,n:r.name}));card(r.id);window.scrollTo(0,0)});
+  $('resMe').addEventListener('click',function(e){if(e.target.id!=='resAgain')return;
+    try{localStorage.removeItem(ME)}catch(x){}
+    $('resMe').hidden=true;$('resFind').hidden=false;$('resQ').value='';$('resList').innerHTML='';window.scrollTo(0,0);$('resQ').focus()});
   // a login link that points at the app: /app/?t=TOKEN
   var q=new URLSearchParams(location.search);
   if(q.get('t')){set(q.get('t'));history.replaceState({v:'chal'},'','./#challenge')}
@@ -267,7 +381,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   });
   $('logout').addEventListener('click',function(e){e.preventDefault();set('');fr.removeAttribute('src');board()});
   window.addEventListener('focus',function(){if(document.body.classList.contains('in-chal'))board()});
-  view(location.hash==='#challenge'?'chal':location.hash==='#events'?'ev':'home');
+  view(here());
 
   if(!ls('cgName')&&!ls('cgNameSkip')&&!get()&&!location.hash)ask();
   sendName();
@@ -299,6 +413,6 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 })();
 </script>
 <script src="/assets/captain.js?v=10" defer></script>
-<script src="/assets/chat.js?v=4" defer></script>
+<script src="/assets/chat.js?v=5" defer></script>
 </body>
 </html>
