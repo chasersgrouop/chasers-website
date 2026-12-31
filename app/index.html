@@ -157,7 +157,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.8 5 3h5l2 4 2-4h5l-3.5 6.8"/></svg></span>
 <span class="tx"><b>My Results</b><span>Your past races and times</span></span><i aria-hidden="true">→</i>
 </button>
-<a class="opt pc" href="../train/?from=app#pace">
+<a class="opt pc" href="../train/?from=app&amp;b=3#pace">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg></span>
 <span class="tx"><b>Pace Plus</b><span>Plan your pace and race</span></span><i aria-hidden="true">→</i>
 </a>
@@ -262,10 +262,11 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     fr.parentNode.replaceChild(n,fr);fr=n;
   }
   function blank(){try{return ready&&!fr.contentDocument.getElementById('app')}catch(e){return true}}
+  var BOARD='3'; // raise this number with every change to my-challenge.html, so phones never show an old saved board page inside the new app
   function load(){
     var t=get();if(!t)return;
     var hs=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-    var src='../my-challenge.html?embed=1'+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);
+    var src='../my-challenge.html?embed=1&b='+BOARD+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);
     if(fr.getAttribute('src')!==src||blank())mount(src);
     else{fit();try{fr.contentWindow.cgRefresh&&fr.contentWindow.cgRefresh()}catch(e){}}
   }
@@ -318,7 +319,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   function results(){
     if(R)return showMine();
     $('resMe').hidden=true;$('resFind').hidden=false;$('resList').innerHTML='<p class="rq">Loading results…</p>';
-    fetch('../results.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+    fetch('../results.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
       var m=h.match(/const CG_RESULTS = (\{.*\});?[ \t]*\r?\n/),d=JSON.parse(m[1]);
       R={races:d.races,rows:d.rows.map(function(a,i){var c=d.races[a[1]],x=c.dists[a[2]];return {id:a[0]>=0?'r'+a[0]:'x'+i,race:c,d:x.d,km:x.km,of:x.n,bib:String(a[3]),name:a[4]||'',s:a[5],pos:a[10],pacer:!!a[11]}})};
       $('resHelp').innerHTML='Can\'t find yourself? We have official times for: '+d.races.map(function(c){return esc(c.short)+' Ed. '+c.ed}).join(', ')+'. Runs without timing are not listed. <a href="https://wa.me/918750011755?text='+encodeURIComponent('Hi Team Chasers, I can\'t find my race result in the app. My name and bib: ')+'" target="_blank" rel="noopener">Ask the team on WhatsApp ↗</a>';
