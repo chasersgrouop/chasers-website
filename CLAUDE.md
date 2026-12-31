@@ -37,6 +37,7 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
 - Show Abhishek a preview of every change, such as a private artifact or screenshots, and push to `main` only after he says go.
 
 ## Conventions
+- Never use any photo where "W CHASER" / WeChaser branding is visible (for example the yellow Green Noida Edition 1 T-shirts in most `gn1-*` photos). This includes video frames (Abhishek, 31 Dec 2026).
 - Show no `[BRACKET]` placeholders on the live site. Hide a section until its real content exists.
 - Photos go in `assets/photos/`, resized (1,600 px at most) with EXIF data stripped.
 - Never publish Kwikpic links that contain `adminToken`. Use the public link only (`groupCode=` without an admin token).
