@@ -31,6 +31,9 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
   - a video hero (`assets/video/hero-loop.mp4`, to be replaced with real footage) and a rotating strap
   - compact race cards in the hero
   - scroll reveals, a centred Back to top button and a race-colour Register bar
+  - the Chasers Captain helper (`assets/captain.js`, art in `assets/brand/chasers-captain*.png`): spins in with a colour burst, walks back and forth with a flapping headband, and opens a "How can I help you?" card with quick answers. Homepage only for now. Keep its race dates, prices and links in step with the site.
+  - a small Register tab that stays under the menu while scrolling, and a travelling race-colour line on the strap and that tab
+  - a New Year greeting on every page (`assets/newyear.js`), which switches itself off after 7 Jan 2027
 - `event-management.html` keeps its own existing theme (Abhishek, 31 Dec).
 - The other pages (race pages, results, partners, training, challenge) will move to this theme one at a time, each previewed first.
 - The "Chasers Group website" Claude Design canvas is an older version from before 12 Dec. Never copy, sync or rebuild anything from it.
