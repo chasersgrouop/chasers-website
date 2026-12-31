@@ -61,7 +61,7 @@
 '#cap.mini{animation:none!important;left:12px;bottom:84px}' +
     '#cap.mini .fig{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #141A26;overflow:hidden;animation:none!important;opacity:1!important;box-shadow:0 8px 20px rgba(20,26,38,.25)}' +
     '#cap.mini .cw{animation:none!important}#cap.mini .tl{display:none}' +
-    '#cap.mini .cw img{object-fit:cover;object-position:50% 0;transform:scale(2.3);transform-origin:50% 8%}' +
+    '#cap.mini .cw img{object-fit:cover;object-position:50% 20%}' +
     '#cap.mini .tease{left:64px;bottom:12px}#cap.mini .box{bottom:66px}#cap.mini .burst{display:none}' +
     '#capfx{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}' +
     '#capfx .vx{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:conic-gradient(from 0deg,#2E7D1F,#0B78A8,#FFD54A,#C85A00,#B3262F,#FF5A5F,#2E7D1F);filter:blur(10px);opacity:0;animation:capvx 1.5s ease-out forwards}' +
@@ -90,7 +90,7 @@
     '</div>' +
     '<span class="tease"><span class="tt">Need help, Chaser? 👋</span><button class="tx" type="button" aria-label="Hide">×</button></span>' +
     '<span class="burst" aria-hidden="true"><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>' +
-    '<button class="fig" type="button" aria-label="Ask Chasers Captain"><span class="cw"><img class="tl" src="/assets/brand/chasers-captain-tail.png" alt=""><img class="bd" src="/assets/brand/chasers-captain-body.png" alt="Chasers Captain"></span></button>';
+    '<button class="fig" type="button" aria-label="Ask Chasers Captain"><span class="cw">' + (MINI ? '<img class="bd" src="' + HEAD + '" alt="Chasers Captain">' : '<img class="tl" src="/assets/brand/chasers-captain-tail.png" alt=""><img class="bd" src="/assets/brand/chasers-captain-body.png" alt="Chasers Captain">') + '</span></button>';
   if (MINI) root.classList.add('mini');
   document.body.appendChild(root);
 

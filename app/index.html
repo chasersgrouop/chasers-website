@@ -16,9 +16,9 @@
 <meta property="og:title" content="Get the Chasers Group app">
 <meta property="og:description" content="Log your Chasers Challenge runs and check your race pace. Free, on your home screen.">
 <meta property="og:image" content="https://chasersgroup.com/app/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2')}
 :root{--ink:#141A26;--mut:#5B6470;--line:#E6E8EC;--red:#B3262F}
 *{box-sizing:border-box}
 html,body{margin:0;background:#FFFFFF;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -88,7 +88,7 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 /* events */
 #events{display:none}body.in-ev #home{display:none}body.in-ev #events{display:block}body.in-ev .back{display:inline-flex}body.in-ev .get{display:none}
 .evh{margin:6px 0 16px;font-size:28px;line-height:1.08;letter-spacing:-.03em}
-.race{border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;box-shadow:0 10px 30px rgba(20,26,38,.07);border-top:5px solid var(--c)}
+.race{border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;box-shadow:0 10px 30px rgba(20,26,38,.07)}
 .race img{display:block;width:100%;height:auto}
 .rb{padding:16px 18px 18px}.rb small{font-size:12.5px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
 .rb b{display:block;margin-top:6px;font-size:21px;letter-spacing:-.02em}.rb p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
@@ -115,7 +115,7 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .nx b{display:block;font-size:16.5px;line-height:1.25}.nx span{display:block;margin-top:3px;font-size:13px;line-height:1.4}.nx a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none}
 #resAgain{display:block;margin:12px auto 0;min-height:44px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* challenge */
-#chal{display:none;padding-bottom:40px}
+#chal{display:none;padding-bottom:110px}
 body.in-chal #home{display:none}body.in-chal #chal{display:block}
 .chk{margin:14px 0 0;font-size:14px;font-weight:800;color:var(--red)}
 .card{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 10px 30px rgba(20,26,38,.06)}
@@ -134,7 +134,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 </head>
 <body>
 <header><div class="w">
-<a href="./" id="homeLink" aria-label="Chasers Group app home"><img src="../assets/brand/cg-lockup-edge.png" alt="Chasers #ChasersGroup" style="scale:1.1"></a>
+<a href="./" id="homeLink" aria-label="Chasers Group app home"><img src="../assets/brand/cg-lockup-edge-sm.png" width="67" height="40" alt="Chasers #ChasersGroup" style="scale:1.1"></a>
 <button class="back" type="button" id="back">← Home</button>
 </div></header>
 
@@ -175,14 +175,14 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <h2 class="evh">Your next Chasers races.</h2>
 <!-- Only races with a confirmed date. Add a race here when its date is final. -->
 <article class="race" style="--c:#2E7D1F;--d:#0F3A2A">
-<img src="../assets/brand/race-green-noida-2027.jpg" alt="Green Noida Half Marathon, Edition 2">
+<img loading="lazy" width="900" height="506" src="../assets/photos/ev-gn.jpg" alt="Green Noida Half Marathon, Edition 2">
 <div class="rb"><small>Edition 2 · up to 40% off</small><b>Green Noida Half Marathon</b>
 <p>Sun, 31 Jan 2027 · 5:30 AM<br>NPX Tower, Sector 153, Noida</p>
 <div class="ds"><i>21.1K</i><i>10.5K</i><i>5K</i><i>2K</i></div>
 <div class="rr"><span class="cd" data-to="2027-01-31T05:30:00+05:30"></span><a href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434" target="_blank" rel="noopener">Register ↗</a></div></div>
 </article>
 <article class="race" style="--c:#C85A00;--d:#2A1205">
-<img src="../assets/brand/race-chase-delhi-2027.jpg?v=2" alt="Chase Delhi Half Marathon, Edition 1">
+<img loading="lazy" width="900" height="506" src="../assets/photos/ev-cd.jpg" alt="Chase Delhi Half Marathon, Edition 1">
 <div class="rb"><small>Debut edition · up to 40% off</small><b>Chase Delhi Half Marathon</b>
 <p>Sun, 14 Mar 2027 · 5:00 AM<br>Dwarka, Delhi</p>
 <div class="ds"><i>21.1K</i><i>10K</i><i>5K</i><i>3K</i></div>
@@ -251,14 +251,26 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   var KEEP='cgChallengeToken',API=window.CG_API||'',$=function(i){return document.getElementById(i)};
   function get(){try{return localStorage.getItem(KEEP)||''}catch(e){return ''}}
   function set(v){try{v?localStorage.setItem(KEEP,v):localStorage.removeItem(KEEP)}catch(e){}}
-  var fr=$('frame'),ro=null;
-  function fit(){try{var d=fr.contentDocument;if(d&&d.documentElement)fr.style.height=Math.max(640,d.documentElement.scrollHeight)+'px'}catch(e){}}
-  fr.addEventListener('load',function(){fit();try{if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(fr.contentDocument.body)}catch(e){}
-    setTimeout(function(){if(!get()&&!$('board').hidden)board()},4000)});
-  function board(){
-    var t=get();$('login').hidden=!!t;$('board').hidden=!t;
-    if(t){var hs=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;var src='../my-challenge.html?embed=1'+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);if(fr.getAttribute('src')!==src)fr.setAttribute('src',src)}
+  var fr=$('frame'),ro=null,ready=false;
+  function fit(){try{var d=fr.contentDocument;if(d&&d.documentElement&&fr.offsetWidth)fr.style.height=Math.max(640,d.body.scrollHeight)+'px'}catch(e){}}
+  // A new frame every time, with its address set before it is added: changing the address of a frame that is already
+  // on the page adds a step to the back button (iPhone), so "Home" first emptied the board and it stayed white.
+  function mount(src){
+    var n=document.createElement('iframe');n.id='frame';n.title='My challenge board';ready=false;
+    if(src){n.src=src;n.addEventListener('load',function(){
+      ready=true;fit();try{if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(n.contentDocument.body)}catch(e){}
+      setTimeout(function(){if(n===fr&&!get()&&!$('board').hidden)board()},4000)})}
+    fr.parentNode.replaceChild(n,fr);fr=n;
   }
+  function blank(){try{return ready&&!fr.contentDocument.getElementById('app')}catch(e){return true}}
+  function load(){
+    var t=get();if(!t)return;
+    var hs=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    var src='../my-challenge.html?embed=1'+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);
+    if(fr.getAttribute('src')!==src||blank())mount(src);
+    else{fit();try{fr.contentWindow.cgRefresh&&fr.contentWindow.cgRefresh()}catch(e){}}
+  }
+  function board(){var t=get();$('login').hidden=!!t;$('board').hidden=!t;load()}
   // the name: asked once on the first visit, kept on this phone and sent to the team's sheet; logged-in runners are greeted by their sign-up name
   function ls(k,v){try{return v===undefined?localStorage.getItem(k)||'':(localStorage.setItem(k,v),v)}catch(e){return ''}}
   function phone(){var id=ls('cgPhone');if(!id){id=[].map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');ls('cgPhone',id)}return id}
@@ -288,7 +300,11 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
   (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=days(e.dataset.to);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
-  $('back').addEventListener('click',function(){if(history.state&&history.state.pushed)history.back();else{history.replaceState(null,'','./');view('home')}});
+  $('back').addEventListener('click',function(){
+    var p=history.state&&history.state.pushed,top=function(){if(here()!=='home')history.replaceState(null,'','./')};
+    if(p){history.back();setTimeout(top,400)}else top();
+    view('home');
+  });
   $('goResults').addEventListener('click',function(){history.pushState({v:'res',pushed:1},'','#results');view('res')});
   // whole calendar days to a race, Indian time (same count as the challenge board)
   function days(t){return Math.round((Date.parse(t.slice(0,10))-Date.parse(new Date(Date.now()+198e5).toISOString().slice(0,10)))/864e5)}
@@ -351,7 +367,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
       :{c:'#0A6793',p:'smile',go:'goResults',k:'Ran with us before?',b:'How fast were you?',e:'Find your time and rank in seconds.'});
     if(x){var d=days(x.t);out.push({c:x.c,p:'start',go:'goEvents',k:x.n,b:d>1?d+' days to race day':d===1?'Race day is tomorrow!':'It\'s race day!',e:x.w.split(' · ')[1]+'. Entries are open.'})}
     out.push({c:'#2A3A5E',p:'stride',go:'pace',k:'Pace Plus',b:'What could you run next?',e:'Get your predicted finish time in 10 seconds.'});
-    $('fr').innerHTML=out.map(function(o){return '<button type="button" class="fc" data-go="'+o.go+'" style="--c:'+o.c+'"><span><small>'+esc(o.k)+'</small><b>'+esc(o.b)+'</b><em>'+esc(o.e)+'</em></span><img src="../assets/photos/app-'+o.p+'.jpg" alt="" width="104" height="124"></button>'}).join('');
+    $('fr').innerHTML=out.map(function(o,i){return '<button type="button" class="fc" data-go="'+o.go+'" style="--c:'+o.c+'"><span><small>'+esc(o.k)+'</small><b>'+esc(o.b)+'</b><em>'+esc(o.e)+'</em></span><img src="../assets/photos/app-'+o.p+'.jpg" alt="" width="104" height="124"'+(i?' loading="lazy"':'')+'></button>'}).join('');
     $('fd').innerHTML=out.map(function(){return '<i></i>'}).join('');fi=0;$('fr').scrollLeft=0;dots();
   }
   function dots(){[].forEach.call($('fd').children,function(e,i){e.className=i===fi?'on':''})}
@@ -426,9 +442,10 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     if(!t){$('out').style.color='#B3262F';$('out').textContent='That link doesn\'t look right. Paste the whole link from the email.';return}
     set(t);board();
   });
-  $('logout').addEventListener('click',function(e){e.preventDefault();set('');fr.removeAttribute('src');board()});
+  $('logout').addEventListener('click',function(e){e.preventDefault();set('');try{localStorage.removeItem('cgBoard')}catch(x){}mount('');board()});
   window.addEventListener('focus',function(){if(document.body.classList.contains('in-chal'))board()});
   view(here());move();
+  if(here()!=='chal')setTimeout(load,700); // get the board ready in the background, so it opens at once
   if(API)fetch(API+'?action=stats').then(function(r){return r.json()}).then(function(s){if(s&&s.ok){ST=s;if(s.spotsLeft===0)$('joinNote').innerHTML='Not signed up? This challenge is full: all '+(+s.max)+' spots are taken. <a href="https://wa.me/918750011755?text='+encodeURIComponent('Hi Team Chasers, please tell me about the next challenge.')+'" target="_blank" rel="noopener">Ask about the next one ↗</a>';if(here()==='home'&&!fi)cards()}}).catch(function(){});
 
   if(!ls('cgName')&&!ls('cgNameSkip')&&!get()&&!location.hash)ask();
@@ -460,7 +477,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   }
 })();
 </script>
-<script src="/assets/captain.js?v=10" defer></script>
+<script src="/assets/captain.js?v=11" defer></script>
 <script src="/assets/chat.js?v=5" defer></script>
 </body>
 </html>

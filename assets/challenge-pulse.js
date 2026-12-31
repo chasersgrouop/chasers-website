@@ -24,7 +24,7 @@
   }
   function render(el, s, o) {
     o = o || {};
-    TH = o.theme === 'line' ? { line: true, font: "'Plus Jakarta Sans',system-ui,sans-serif", w: 800 } : { font: "'League Spartan',sans-serif", w: 900 };
+    TH = o.theme === 'line' ? { line: true, font: "'Plus Jakarta Sans',system-ui,sans-serif", w: 800 } : { font: "'Plus Jakarta Sans',system-ui,sans-serif", w: 800 };
     var col = function (k) { return TH.line ? LINE[k[0]] : k[2]; };
     if (!el || !s || !s.ok || typeof s.joined !== 'number') { if (el) el.hidden = true; return; }
     el.hidden = false;

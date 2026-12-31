@@ -376,7 +376,6 @@ function login_(b) {
     const digits = String(r['WhatsApp'] || '').replace(/\D/g, '');
     if (digits.length >= 4 && digits.slice(-4) === last4 && r['Token']) {
       cache.remove(key);
-      appSeen_(r, row, false, false);
       return { ok: true, t: String(r['Token']) };
     }
   }
@@ -387,10 +386,13 @@ function login_(b) {
 /* ---------- who uses the app: one line per runner in the "App logins" tab ---------- */
 const APP_HEAD = ['First login', 'Last opened', 'Bib', 'Name', 'Email', 'Challenge', 'Times opened', 'On home screen'];
 function appSeen_(r, row, opened, homeScreen) {
-  // Never let this list stop a runner from opening their board.
+  // Never let this list stop or slow down a runner's board: written at most once in 10 minutes per runner, and skipped when the sheet is busy.
   try {
+    const cache = CacheService.getScriptCache(), ck = 'seen_' + row + (homeScreen ? 'h' : '');
+    if (cache.get(ck)) return;
     const lock = LockService.getScriptLock();
-    if (!lock.tryLock(5000)) return;
+    if (!lock.tryLock(300)) return;
+    cache.put(ck, '1', 600);
     try {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let sh = ss.getSheetByName(APP_TAB);

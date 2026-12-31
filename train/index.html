@@ -18,8 +18,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chasers Pace">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2')}</style>
 <style>
 :root{--bg:#FFFFFF;--p:#F3F4F5;--line:#E6E8EC;--tx:#141A26;--mut:#5B6470;--soft:#7A808E;--red:#B3262F;--acc:#2E7D1F;--ink:#141A26}
 *{box-sizing:border-box}
@@ -61,7 +61,7 @@ header .r a{text-decoration:none;padding:10px 0}
 .tabs b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase}
 .tabs small{display:block;margin-top:3px;font-size:13px;color:var(--mut);font-weight:600}
 .tabs a[aria-selected="true"]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
-.tabs a[aria-selected="true"] small{color:#141A26}
+.tabs a[aria-selected="true"] small{color:#D5D9E0}
 body:not(.show-pace) .t-pace{display:none!important}body.show-pace .t-plan{display:none!important}
 section.blk{padding:40px 0 80px}
 .grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
@@ -147,7 +147,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </head>
 <body>
 <header><div class="w">
-<a class="home" href="../index.html"><img src="../assets/brand/cg-lockup-edge.png" alt="Chasers Group home" style="scale:1.1"></a>
+<a class="home" href="../index.html"><img src="../assets/brand/cg-lockup-edge-sm.png" alt="Chasers Group home" style="scale:1.1"></a>
 <div class="r"><a href="../index.html#calendar">Races</a><a href="../results.html">Results</a><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a></div>
 </div></header>
 
@@ -159,7 +159,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 <div class="app" id="appbox"><a id="install" href="/app/"><img src="/app/icon-192.png" alt="">Get the Chasers Group app</a><small>Pace Plus and your Chasers Challenge board, on your home screen.</small></div>
 <div class="apphelp" id="apphelp" hidden></div>
 </div>
-<figure><img src="../assets/photos/c10k2-start-line.jpg" alt="Runners racing off the start line at Chase 10K Noida Edition 2"><div class="pc"><span>Half marathon · target</span><b>2:00:00</b><i>5:41 /km · every km</i></div></figure>
+<figure><img loading="lazy" src="../assets/photos/c10k2-start-line.jpg" alt="Runners racing off the start line at Chase 10K Noida Edition 2"><div class="pc"><span>Half marathon · target</span><b>2:00:00</b><i>5:41 /km · every km</i></div></figure>
 </div></section>
 
 <nav class="tabs" aria-label="Training tools"><div class="w">
@@ -212,7 +212,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </div></section>
 
 <footer><div class="w">
-<a href="../index.html"><img src="../assets/brand/cg-lockup-edge.png" alt="Chasers · #ChasersGroup" style="scale:1.1"></a>
+<a href="../index.html"><img src="../assets/brand/cg-lockup-edge-sm.png" alt="Chasers · #ChasersGroup" style="scale:1.1"></a>
 <nav><a href="../green-noida-half-marathon.html">Green Noida HM</a><a href="../chase-delhi-half-marathon.html">Chase Delhi HM</a><a href="../chase-10k-noida.html">Chase 10K Noida</a><a href="https://www.instagram.com/chasersgroup">Instagram @chasersgroup</a></nav>
 <span>© 2026 Chasers Group</span>
 </div></footer>
@@ -374,8 +374,8 @@ plan();calc();
   if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 })();
 </script>
-<script src="/assets/newyear.js" defer></script>
-<script src="/assets/captain.js?v=10" defer></script>
+<script>if(!/[?&]from=app/.test(location.search)){var ny=document.createElement('script');ny.src='/assets/newyear.js';document.body.appendChild(ny)}</script>
+<script src="/assets/captain.js?v=11" defer></script>
 <script src="/assets/chat.js?v=5" defer></script>
 <script>
 (function(){
@@ -388,7 +388,7 @@ a.innerHTML=oldApp?'New: <b>Chasers Group app</b> with your Challenge board and 
 document.body.insertBefore(a,document.body.firstChild);var ab=document.getElementById('appbox');if(ab){ab.hidden=true;ab.style.display='none'}
 if(fromNew){
   document.documentElement.classList.add('in-app');
-  var st=document.createElement('style');st.textContent='html.in-app header,html.in-app footer,html.in-app .hero figure,#appbox.gone{display:none!important}';document.head.appendChild(st);
+  var st=document.createElement('style');st.textContent='html.in-app header,html.in-app footer,html.in-app .hero figure,#appbox.gone{display:none!important}html.in-app .hero{padding-top:18px!important}#cap.mini{left:12px!important;bottom:22px!important}';document.head.appendChild(st);
   // keep the app on its two tools: other links open in the phone's browser
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(!l||l===a)return;
     var u=new URL(l.getAttribute('href'),location.href);
