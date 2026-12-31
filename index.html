@@ -578,6 +578,14 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
 .strapfix #rot2{display:inline-block;line-height:1.5em;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
 .strapfix #rot2.out{transform:translateY(-110%);opacity:0}.strapfix #rot2.in{transform:translateY(110%);opacity:0;transition:none}
 @media (max-width:640px){.strapfix{top:84px;font-size:12px;gap:8px;padding:6px 6px 6px 12px}.strapfix .rot{display:none}.strapfix em{padding:5px 10px}}
+/* travelling border line */
+.strap,.strapfix{isolation:isolate}
+.strap::before,.strapfix::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:2;
+background:linear-gradient(90deg,transparent,#2E7D1F,#0B78A8,#FFD54A,#C85A00,#FF5A5F,transparent) 0 0/38% 100% no-repeat;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+animation:cgline 3.2s ease-in-out infinite alternate}
+@keyframes cgline{from{background-position:0% 0}to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.strap::before,.strapfix::before{animation:none;background-position:50% 0}}
 .totop{position:fixed;left:50%;bottom:92px;z-index:41;display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:999px;border:0;background:#141A26;color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(20,26,38,.3);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .2s}
 .totop.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .totop:hover{background:#B3262F}.totop:hover svg{animation:upb .6s ease infinite alternate}
@@ -673,5 +681,6 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
 }
 </script>
 <script src="/assets/newyear.js?v=2" defer></script>
+<script src="/assets/captain.js?v=3" defer></script>
 </body>
 </html>
