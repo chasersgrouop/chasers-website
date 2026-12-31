@@ -5,7 +5,8 @@
  * What it does:
  *  - gives the website the clubs in the "Clubs" tab and the fees in the "Fees" tab
  *  - takes one runner, or a group of up to 15 paid for in one go (one row per runner, same Booking No)
- *  - saves every registration from chasersgroup.com/register/chase-delhi/ in the "Registrations" tab
+ *  - when someone fills in chasersgroup.com/register/chase-delhi/ and goes to payment, saves them in the "Not Paid Yet" tab
+ *  - when they send payment proof, moves them to the "Registrations" tab
  *  - saves payment screenshots in the same Drive folder the Google Form used
  *  - once the payment proof is in, emails the person who booked, and each group runner whose own email was given
  *
@@ -26,7 +27,9 @@ const HEAD = ['Timestamp', 'Reg No', 'Status', 'Club', 'Full Name', 'Contact Num
   'Gender', 'T-Shirt Size', 'Booking No', 'Booking Total', 'Booked By', 'Booked By Mobile', 'Booked By Email',
   'UPI Transaction No', 'Payment Screenshot', 'Paid At', 'Instagram', 'Declaration', 'Email Sent', 'Notes', 'Token'];
 const C = {}; HEAD.forEach((h, i) => C[h] = i + 1);
-const WAIT = 'Payment pending', CHECK = 'Check payment', OFF = 'Cancelled';
+const WAIT = 'Payment pending', CHECK = 'Check payment';
+const MAIN = 'Registrations', LEADS = 'Not Paid Yet'; // LEADS has the same columns plus the two the team types in:
+const FOLLOW = HEAD.length + 1; // "Followed up" and, next to it, "Follow-up notes"
 const TODO = 'Pending', TODO_RUNNER = 'Runner email pending'; // values in the Email Sent column
 const KEEP = 15; // daily emails kept back for people who book; runner emails wait for the next day
 const MAX_GROUP = 15; // most runners in one booking
@@ -40,6 +43,7 @@ function setup() {
   const folder = DriveApp.getFolderById(FOLDER_ID).getName(); // asks for Drive permission now
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('sendPendingEmails').timeBased().everyHours(1).create();
+  if (!tab_(MAIN) || !tab_(LEADS)) throw new Error('A tab is missing. The sheet needs "' + MAIN + '" and "' + LEADS + '".');
   const c = config_();
   Logger.log('Ready. Clubs: ' + c.clubs.join(', ') + '. Fees: ' + c.fees.map(f => f.code + ' ' + f.fee).join(', ') +
     '. Screenshots go to: ' + folder + '. Emails left today: ' + MailApp.getRemainingDailyQuota());
@@ -134,17 +138,19 @@ function start_(b) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sh = tab_('Registrations'), rows = rowsOf_(sh, token), old = rows.map(r => read_(sh, r));
-    const reg = r => ({ id: r[C['Reg No'] - 1], name: String(r[C['Full Name'] - 1]).replace(/^'/, ''), cat: r[C['Category'] - 1] });
-    const live = old.filter(r => [WAIT, OFF].indexOf(r[C['Status'] - 1]) < 0);
-    if (live.length) return { ok: true, id: live[0][C['Booking No'] - 1], amount: live[0][C['Booking Total'] - 1], regs: live.map(reg), paid: true };
+    const main = tab_(MAIN), sh = tab_(LEADS);
+    const done = rowsOf_(main, token).map(r => read_(main, r)); // already sent payment proof
+    if (done.length) return { ok: true, id: done[0][C['Booking No'] - 1], amount: done[0][C['Booking Total'] - 1], paid: true,
+      regs: done.map(r => ({ id: r[C['Reg No'] - 1], name: r[C['Full Name'] - 1], cat: r[C['Category'] - 1] })) };
 
+    const rows = rowsOf_(sh, token), old = rows.map(r => read_(sh, r)); // same person went back to change details
     const p = PropertiesService.getScriptProperties();
     const next = key => { const n = (+p.getProperty(key) || 0) + 1; p.setProperty(key, String(n)); return n; };
     const ids = runners.map((f, i) => old[i] ? old[i][C['Reg No'] - 1] : PREFIX + String(next('last')).padStart(4, '0'));
     // one runner pays with their own number; a group gets one booking number, CDHM-G001
     const kept = old.map(r => r[C['Booking No'] - 1]).filter(x => x.indexOf(PREFIX + 'G') === 0)[0];
     const booking = runners.length === 1 ? ids[0] : kept || PREFIX + 'G' + String(next('group')).padStart(3, '0');
+    room_(sh, runners.length);
     let end = lastRow_(sh);
     const out = runners.map((f, i) => {
       const v = [new Date(), ids[i], WAIT, safe_(club), safe_(f.name), f.phone, f.email,
@@ -153,10 +159,16 @@ function start_(b) {
       sh.getRange(rows[i] || ++end, 1, 1, HEAD.length).setValues([v]);
       return { id: ids[i], name: f.name, cat: f.cat };
     });
-    rows.slice(runners.length).forEach(r => { sh.getRange(r, C['Status']).setValue(OFF); sh.getRange(r, C['Notes']).setValue('Removed before payment'); });
+    drop_(sh, rows.slice(runners.length)); // runners taken out before paying
     return { ok: true, id: booking, amount: total, regs: out };
   } finally { lock.releaseLock(); }
 }
+
+/** Deletes rows from the bottom up, so the row numbers above stay right. */
+function drop_(sh, rows) { rows.slice().sort((a, b) => b - a).forEach(r => sh.deleteRow(r)); }
+
+/** Makes sure n more rows fit under the last registration. */
+function room_(sh, n) { const short = lastRow_(sh) + n - sh.getMaxRows(); if (short > 0) sh.insertRowsAfter(sh.getMaxRows(), short + 50); }
 
 /** Last row that holds a registration (dropdowns and formats below it don't count). */
 function lastRow_(sh) {
@@ -170,26 +182,30 @@ function pay_(b) {
   if (!/^\d{12}$/.test(utr)) return { ok: false, error: 'The UPI transaction number has exactly 12 digits.' };
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(String(b.image || ''));
   if (!m || m[2].length > 8e6) return { ok: false, error: 'Please add your payment screenshot as a JPG or PNG.' };
-  const sh = tab_('Registrations');
+  const sh = tab_(MAIN), leads = tab_(LEADS);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const all = rowsOf_(sh, token);
-    if (!all.length) return { ok: false, error: 'We can\'t find your registration. Message us on WhatsApp and we\'ll sort it out.' };
-    const rows = all.filter(r => sh.getRange(r, C['Status']).getValue() === WAIT);
-    if (!rows.length) return { ok: true };
-    const one = read_(sh, rows[0]);
+    if (rowsOf_(sh, token).length) return { ok: true }; // pressed Submit twice
+    const rows = rowsOf_(leads, token);
+    if (!rows.length) return { ok: false, error: 'We can\'t find your registration. Message us on WhatsApp and we\'ll sort it out.' };
+    const list = rows.map(r => read_(leads, r)), one = list[0];
     const twin = findRow_(sh, C['UPI Transaction No'], utr);
+    const twinNo = twin ? 'Same transaction number as ' + sh.getRange(twin, C['Booking No']).getValue() : '';
     const name = (one[C['Booking No'] - 1] + ' ' + one[C['Booked By'] - 1]).replace(/[^\w .\-]/g, '') + '.' + m[1].split('/')[1].replace('jpeg', 'jpg');
     const url = DriveApp.getFolderById(FOLDER_ID).createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], name)).getUrl();
-    const twinNo = twin ? sh.getRange(twin, C['Booking No']).getValue() : '';
-    rows.forEach(r => {
-      sh.getRange(r, C['UPI Transaction No'], 1, 3).setValues([[utr, url, new Date()]]);
-      sh.getRange(r, C['Status']).setValue(CHECK);
-      sh.getRange(r, C['Email Sent']).setValue(TODO);
-      if (twin) sh.getRange(r, C['Notes']).setValue('Same transaction number as ' + twinNo);
+    const now = new Date();
+    const moved = list.map((r, i) => {
+      const v = r.map(x => typeof x === 'string' ? safe_(x) : x), said = txt_(leads.getRange(rows[i], FOLLOW + 1).getValue(), 200);
+      const set = (k, x) => { v[C[k] - 1] = x; };
+      set('Status', CHECK); set('UPI Transaction No', utr); set('Payment Screenshot', url); set('Paid At', now); set('Email Sent', TODO);
+      set('Notes', safe_([twinNo, said && 'Follow-up: ' + said].filter(Boolean).join('. ')));
+      return v;
     });
+    room_(sh, moved.length);
+    sh.getRange(lastRow_(sh) + 1, 1, moved.length, HEAD.length).setValues(moved);
     SpreadsheetApp.flush();
+    drop_(leads, rows); // only after they are safely in Registrations
   } finally { lock.releaseLock(); }
   sendEmail_(sh, token);
   return { ok: true };
@@ -269,7 +285,7 @@ function sendRunners_(sh, token) {
 
 /** Runs every hour: sends what waited for the daily email limit, people who booked first. */
 function sendPendingEmails() {
-  const sh = tab_('Registrations'), last = lastRow_(sh);
+  const sh = tab_(MAIN), last = lastRow_(sh);
   if (last < 2) return;
   const tokens = sh.getRange(2, C['Token'], last - 1, 1).getValues(), state = sh.getRange(2, C['Email Sent'], last - 1, 1).getValues();
   const of = k => tokens.map((t, i) => state[i][0] === k ? t[0] : '').filter((t, i, a) => t && a.indexOf(t) === i);
