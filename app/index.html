@@ -170,7 +170,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     setTimeout(function(){if(!get()&&!$('board').hidden)board()},4000)});
   function board(){
     var t=get();$('login').hidden=!!t;$('board').hidden=!t;
-    if(t){var src='../my-challenge.html?embed=1&t='+encodeURIComponent(t);if(fr.getAttribute('src')!==src)fr.setAttribute('src',src)}
+    if(t){var hs=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;var src='../my-challenge.html?embed=1'+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);if(fr.getAttribute('src')!==src)fr.setAttribute('src',src)}
   }
   function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');if(v==='chal')board();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
@@ -209,6 +209,13 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 
   // install: show the banner only in the browser, not inside the installed app
   var inApp=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  // count phones that open the app (a random ID, no name), at most once a day; again when it is first opened from the home screen
+  try{if(API){
+    var id=localStorage.getItem('cgPhone');
+    if(!id){id=[].map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');localStorage.setItem('cgPhone',id)}
+    var mark=new Date().toDateString()+(inApp?' app':''),ua=navigator.userAgent;
+    if(localStorage.getItem('cgPhoneDay')!==mark)fetch(API+'?action=seen&d='+id+'&os='+(/iphone|ipad|ipod/i.test(ua)?'iPhone':/android/i.test(ua)?'Android':'Other')+(inApp?'&hs=1':'')).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)localStorage.setItem('cgPhoneDay',mark)}).catch(function(){});
+  }}catch(e){}
   if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
   if(!inApp){
     $('get').hidden=false;

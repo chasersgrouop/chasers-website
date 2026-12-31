@@ -8,6 +8,8 @@
  *  - saves the days they tick (Daily 3K) or the km they enter (50K Weeks)
  *  - lets a runner ask for their board link again by email
  *  - lets a runner log in to the Chasers Group app with their email + last 4 digits of their contact number
+ *  - lists every runner who has logged in to the app in the "App logins" tab
+ *  - counts the phones that open the app link in the "App phones" tab (no names: a random number per phone)
  *  - your team types "Yes" or "No" in the Approved column at the end
  *
  * After pasting: run setup() once, then Deploy > New deployment > Web app
@@ -18,6 +20,7 @@ const SITE = 'https://chasersgroup.com';
 const BOARD_URL = SITE + '/my-challenge.html';
 const START = '2027-01-01';
 const TAB = 'Sign-ups';
+const APP_TAB = 'App logins';
 const REPLY_TO = 'groupchasers@gmail.com';
 const MAX_RUNNERS = 200; // total sign-ups allowed across all three challenges
 const CHASE_DELHI = 'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236';
@@ -71,7 +74,8 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
-    if (p.action === 'board') return out_(board_(p.t));
+    if (p.action === 'board') return out_(board_(p.t, p.app === '1', p.hs === '1'));
+    if (p.action === 'seen') return out_(phoneSeen_(p.d, p.os, p.hs === '1'));
     if (p.action === 'resend') return out_(resend_(p.email));
     if (p.action === 'stats') return out_(stats_());
     return out_({ ok: true, service: 'Chasers Challenge 2027' });
@@ -371,6 +375,7 @@ function login_(b) {
     const digits = String(r['WhatsApp'] || '').replace(/\D/g, '');
     if (digits.length >= 4 && digits.slice(-4) === last4 && r['Token']) {
       cache.remove(key);
+      appSeen_(r, row, false, false);
       return { ok: true, t: String(r['Token']) };
     }
   }
@@ -378,13 +383,75 @@ function login_(b) {
   return NO;
 }
 
+/* ---------- who uses the app: one line per runner in the "App logins" tab ---------- */
+const APP_HEAD = ['First login', 'Last opened', 'Bib', 'Name', 'Email', 'Challenge', 'Times opened', 'On home screen'];
+function appSeen_(r, row, opened, homeScreen) {
+  // Never let this list stop a runner from opening their board.
+  try {
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(5000)) return;
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let sh = ss.getSheetByName(APP_TAB);
+      if (!sh) {
+        sh = ss.insertSheet(APP_TAB, ss.getSheets().length);
+        sh.getRange(1, 1, 1, APP_HEAD.length).setValues([APP_HEAD]).setFontWeight('bold');
+        sh.getRange(1, 10).setFormula('="Runners in the app: "&COUNTA(E2:E)').setFontWeight('bold');
+        sh.setFrozenRows(1);
+      }
+      const now = new Date(), at = findRow_(sh, 5, r['Email']);
+      if (at) {
+        const old = sh.getRange(at, 1, 1, APP_HEAD.length).getValues()[0];
+        sh.getRange(at, 2).setValue(now);
+        if (opened) sh.getRange(at, 7).setValue((Number(old[6]) || 0) + 1);
+        if (homeScreen && old[7] !== 'Yes') sh.getRange(at, 8).setValue('Yes');
+      } else {
+        sh.appendRow([now, now, bib_(row - 1), r['Name'], r['Email'], r['Challenge'], opened ? 1 : 0, homeScreen ? 'Yes' : '']);
+      }
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+  } catch (x) {}
+}
+
+/* ---------- phones that opened the app link: no names, one line per phone, at most one ping a day ---------- */
+const PHONE_HEAD = ['First opened', 'Last opened', 'Phone', 'On home screen', 'Days used', 'Random ID'];
+function phoneSeen_(id, os, homeScreen) {
+  if (!/^[a-f0-9]{16}$/.test(String(id || ''))) return { ok: false };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false };
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName('App phones');
+    if (!sh) {
+      sh = ss.insertSheet('App phones', ss.getSheets().length);
+      sh.getRange(1, 1, 1, PHONE_HEAD.length).setValues([PHONE_HEAD]).setFontWeight('bold');
+      sh.getRange(1, 8).setFormula('="Phones that opened the link: "&COUNTA(F2:F)').setFontWeight('bold');
+      sh.getRange(1, 9).setFormula('="Saved to home screen: "&COUNTIF(D2:D,"Yes")').setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    const now = new Date(), at = findRow_(sh, 6, 'p' + id);
+    if (at) {
+      const old = sh.getRange(at, 1, 1, PHONE_HEAD.length).getValues()[0];
+      const day = d => Utilities.formatDate(new Date(d), 'Asia/Kolkata', 'yyyy-MM-dd');
+      if (day(old[1]) !== day(now)) sh.getRange(at, 5).setValue((Number(old[4]) || 0) + 1);
+      sh.getRange(at, 2).setValue(now);
+      if (homeScreen) sh.getRange(at, 4).setValue('Yes');
+    } else if (sh.getLastRow() < 5000) {
+      sh.appendRow([now, now, ['iPhone', 'Android'].indexOf(os) < 0 ? 'Other' : os, homeScreen ? 'Yes' : '', 1, 'p' + id]);
+    }
+    SpreadsheetApp.flush();
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
 /* ---------- board ---------- */
-function board_(t) {
+function board_(t, app, homeScreen) {
   if (!/^[a-f0-9]{32}$/.test(String(t || ''))) return { ok: false, error: 'This board link is not valid.' };
   const sh = sheet_();
   const row = findRow_(sh, C['Token'], t);
   if (!row) return { ok: false, error: 'This board link is not valid.' };
   const r = rowObj_(sh, row);
+  if (app) appSeen_(r, row, true, homeScreen);
   let data = {};
   try { data = JSON.parse(r['Data'] || '{}'); } catch (x) {}
   return {

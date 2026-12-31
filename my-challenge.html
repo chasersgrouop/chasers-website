@@ -356,7 +356,7 @@ if(DEMO){
   gate(H('Find your board','Your board has a private link. Enter your email and we\'ll send it to you again.'),true);
 }else{
   gate(H('Loading your board…','One moment.'),false);
-  fetch(API+'?action=board&t='+encodeURIComponent(TOKEN)).then(r=>r.json()).then(res=>{
+  fetch(API+'?action=board&t='+encodeURIComponent(TOKEN)+(Q.has('embed')?'&app=1':'')+(Q.has('hs')?'&hs=1':'')).then(r=>r.json()).then(res=>{
     if(!res.ok){store_('');gate(H('We couldn\'t open this board',esc(res.error||'This link may be wrong.')+' Enter your email and we\'ll send you the right link.'),true);return;}
     const key=Object.keys(CH).find(k=>CH[k].name===res.challenge);
     if(!key){gate(H('We couldn\'t open this board','Please message us on WhatsApp.'),false);return;}
