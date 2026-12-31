@@ -236,8 +236,8 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     var PLUS=S('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),APP='<img src="icon-192.png" alt="">';
     var steps=function(a){$('getSteps').innerHTML=a.map(function(x){return '<li><span class="g">'+x[0]+'</span>'+x[1]+'</li>'}).join('')};
     if(ios){
-      steps([[S('<path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>'),'Tap Share'],[PLUS,'Tap Add to Home Screen'],[APP,'Open it from here daily']]);
-      $('getHow').innerHTML='No Share button? Tap <b>•••</b> in Safari first.';$('getHow').hidden=false;
+      steps([[S('<path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>'),'Tap Share in your browser bar'],[PLUS,'Tap Add to Home Screen'],[APP,'Open it from here daily']]);
+      $('getHow').innerHTML='Scroll down the Share list to find <b>Add to Home Screen</b>.<br>No Share button? Tap <b>•••</b> in Safari first.';$('getHow').hidden=false;
     }else steps([[S('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>'),'Tap menu, top right'],[PLUS,'Tap Add to Home screen'],[APP,'Open it from here daily']]);
     window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;$('getBtn').hidden=false;
       steps([[S('<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>'),'Tap button below'],[PLUS,'Tap Install or Add'],[APP,'Open it from here daily']])});
