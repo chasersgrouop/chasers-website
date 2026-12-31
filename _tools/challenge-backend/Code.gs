@@ -7,6 +7,7 @@
  *  - emails each runner a confirmation with a private link to their board
  *  - saves the days they tick (Daily 3K) or the km they enter (50K Weeks)
  *  - lets a runner ask for their board link again by email
+ *  - lets a runner log in to the Chasers Group app with their email + last 4 digits of their contact number
  *  - your team types "Yes" or "No" in the Approved column at the end
  *
  * After pasting: run setup() once, then Deploy > New deployment > Web app
@@ -60,6 +61,7 @@ function doPost(e) {
   try {
     if (b.action === 'signup') return out_(signup_(b));
     if (b.action === 'save') return out_(save_(b));
+    if (b.action === 'login') return out_(login_(b));
     return out_({ ok: false, error: 'Unknown action.' });
   } catch (x) {
     return out_({ ok: false, error: 'Something went wrong. Please try again.' });
@@ -350,6 +352,30 @@ function resend_(email) {
   const row = findRow_(sh, C['Email'], email);
   if (row) sendEmail_(sh, row, 'again');
   return { ok: true }; // same answer either way, so nobody can test which emails are signed up
+}
+
+/* ---------- app login: email + last 4 digits of the contact number ---------- */
+// No email is sent, so the daily email limit does not matter. Wrong tries are limited per email.
+function login_(b) {
+  const email = txt_(b.email, 160).toLowerCase();
+  const last4 = String(b.last4 || '').replace(/\D/g, '');
+  const NO = { ok: false, error: 'That email and number don\'t match a sign-up. Check both and try again.' };
+  if (!EMAIL_RE.test(email) || last4.length !== 4) return NO;
+  const cache = CacheService.getScriptCache(), key = 'login_' + Utilities.base64EncodeWebSafe(email).slice(0, 200);
+  const tries = Number(cache.get(key) || 0);
+  if (tries >= 5) return { ok: false, error: 'Too many tries. Please wait an hour, or message us on WhatsApp.' };
+  const sh = sheet_();
+  const row = findRow_(sh, C['Email'], email);
+  if (row) {
+    const r = rowObj_(sh, row);
+    const digits = String(r['WhatsApp'] || '').replace(/\D/g, '');
+    if (digits.length >= 4 && digits.slice(-4) === last4 && r['Token']) {
+      cache.remove(key);
+      return { ok: true, t: String(r['Token']) };
+    }
+  }
+  cache.put(key, String(tries + 1), 3600);
+  return NO;
 }
 
 /* ---------- board ---------- */

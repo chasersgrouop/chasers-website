@@ -6,7 +6,7 @@
   var GN = 'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434';
   var CD = 'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236';
 
-  var MINI = /^\/(register|corporate-registration|poster|my-challenge)/.test(location.pathname);
+  var MINI = /^\/(register|corporate-registration|poster|my-challenge|train|app)/.test(location.pathname);
   var css = document.createElement('style');
   css.textContent =
     '#cap{position:fixed;left:16px;bottom:96px;z-index:60;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}' +

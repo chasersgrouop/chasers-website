@@ -12,7 +12,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chasersgroup.com/train/">
 <link rel="icon" type="image/png" href="../assets/cg-mark.png">
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +50,7 @@ header .r a{text-decoration:none;padding:10px 0}
 @media (max-width:860px){.hero .w.hg{grid-template-columns:1fr;gap:24px}.hero figure{aspect-ratio:16/9}}
 @media (max-width:640px){.hero .pc{padding:8px 12px;right:10px;bottom:10px}.hero .pc b{font-size:24px}.hero .pc i{font-size:12px}.hero .pc span{font-size:10px}}
 .app{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.app button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.app #install{text-decoration:none}.app button,.app #install{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
 .app button img{width:24px;height:24px;border-radius:6px}
 .app small{font-size:13px;color:var(--mut);max-width:360px;line-height:1.45}
 .apphelp{margin-top:12px;max-width:560px;padding:14px 16px;border-radius:14px;background:var(--p);border:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--soft)}
@@ -157,7 +156,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 <p class="eyebrow">Free tools for Chasers</p>
 <h1 class="d">Train for <span class="stripe">your race.</span></h1>
 <p>Pick your race and get a week-by-week plan counted down to race day. Then predict your finish time and plan your pace, km by km.</p>
-<div class="app" id="appbox"><button type="button" id="install"><img src="icon-192.png" alt="">Save Chasers Pace to your phone</button><small>Opens like an app from your home screen, and works offline at the race.</small></div>
+<div class="app" id="appbox"><a id="install" href="/app/"><img src="/app/icon-192.png" alt="">Get the Chasers Group app</a><small>Pace Plus and your Chasers Challenge board, on your home screen.</small></div>
 <div class="apphelp" id="apphelp" hidden></div>
 </div>
 <figure><img src="../assets/photos/c10k2-start-line.jpg" alt="Runners racing off the start line at Chase 10K Noida Edition 2"><div class="pc"><span>Half marathon · target</span><b>2:00:00</b><i>5:41 /km · every km</i></div></figure>
@@ -368,24 +367,34 @@ plan();calc();
 </script>
 <script>
 (function(){
-  var box=document.getElementById('appbox'),btn=document.getElementById('install'),help=document.getElementById('apphelp'),ev=null;
+  // the install button now links to the Chasers Group app (/app/); keep the old offline worker for people who saved Chasers Pace
+  var box=document.getElementById('appbox');
   var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   if(standalone){box.hidden=true;return;}
   if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
-  window.addEventListener('appinstalled',function(){box.hidden=true;help.hidden=false;help.innerHTML='<b>Done.</b> Chasers Pace is on your home screen.';});
-  btn.addEventListener('click',function(){
-    if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;});return;}
-    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
-    help.hidden=false;
-    help.innerHTML=ios?'<b>On iPhone:</b> open this page in Safari, tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>.'
-      :/Android/.test(ua)?'<b>On Android:</b> tap the <b>⋮</b> menu in Chrome, then <b>Add to Home screen</b> or <b>Install app</b>.'
-      :'<b>On your phone:</b> open chasersgroup.com/train/ and use your browser\'s <b>Add to Home Screen</b> option. On a computer, look for the install icon in the address bar.';
-  });
 })();
 </script>
 <script src="/assets/newyear.js" defer></script>
-<script src="/assets/captain.js?v=8" defer></script>
-<script src="/assets/chat.js?v=3" defer></script>
+<script src="/assets/captain.js?v=10" defer></script>
+<script src="/assets/chat.js?v=4" defer></script>
+<script>
+(function(){
+var q=location.search,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+var fromNew=/[?&]from=app/.test(q), oldApp=standalone&&!fromNew; // the old "Chasers Pace" icon opens /train/?app=1
+if(!fromNew&&!oldApp)return;
+var a=document.createElement('a');a.href='/app/';
+a.style.cssText='display:block;background:#141A26;color:#fff;text-decoration:none;font:700 15px/1.35 "Plus Jakarta Sans",sans-serif;padding:calc(14px + env(safe-area-inset-top)) 18px 14px';
+a.innerHTML=oldApp?'New: <b>Chasers Group app</b> with your Challenge board and Pace Plus. Tap to add it to your home screen →':'← Chasers Group app';
+document.body.insertBefore(a,document.body.firstChild);var ab=document.getElementById('appbox');if(ab){ab.hidden=true;ab.style.display='none'}
+if(fromNew){
+  document.documentElement.classList.add('in-app');
+  var st=document.createElement('style');st.textContent='html.in-app header,html.in-app footer,html.in-app .hero figure,#appbox.gone{display:none!important}';document.head.appendChild(st);
+  // keep the app on its two tools: other links open in the phone's browser
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(!l||l===a)return;
+    var u=new URL(l.getAttribute('href'),location.href);
+    if(u.origin===location.origin&&(u.pathname===location.pathname||u.pathname.indexOf('/app/')===0))return;
+    e.preventDefault();window.open(u.href,'_blank','noopener');},true);
+}})();
+</script>
 </body>
 </html>

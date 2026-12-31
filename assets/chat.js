@@ -20,6 +20,16 @@
     { q: 'Make my poster', a: 'Make your I AM CHASER poster in a minute: <a href="/poster/gnhm2/">Green Noida</a> · <a href="/poster/cdhm27/">Chase Delhi</a>' },
     { q: 'Partner or organise an event', a: 'Brands: <a href="/partners.html">partner with our races →</a><br>Companies, townships, causes: <a href="/event-management.html">we organise your event →</a>' }
   ];
+  // Inside the Chasers Group app: only questions about what the app does
+  var STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  var APP = /^\/app\//.test(location.pathname) || (/^\/train\//.test(location.pathname) && (/[?&]from=app/.test(location.search) || STANDALONE));
+  if (APP) A = [
+    { q: 'How do I log in to the Challenge?', a: 'Tap <b>Chasers Challenge</b> on the app home. Enter the email you signed up with and the <b>last 4 digits of your contact number</b>, then tap <b>Open my board</b>. The app remembers you after that.' },
+    { q: "I can't log in", a: 'Use the same email you signed up with, and the last 4 digits of the number you gave us. Changed your number? Tap <b>Changed your number? Get a login link by email</b> on the login screen. Still stuck? Chat with us on WhatsApp below.' },
+    { q: 'How do I tick off a run?', a: 'Daily 3K: open your board and tap <b>I ran 3 km today</b>. Forgot yesterday? You can still tick it before midnight tonight. 50K Weeks: enter your km for the day.' },
+    { q: 'How does Pace Plus work?', a: '<b>Time &amp; pace</b>: enter a recent race time to see your predicted finish and your pace km by km. <b>Race plan</b>: pick your race and level for a week-by-week plan to race day.' },
+    { q: 'Upcoming events', a: '🌿 <b>Green Noida Half Marathon</b>: Sun 31 Jan 2027, 5:30 AM, NPX Tower, Sector 153, Noida. 21.1K, 10.5K, 5K, 2K. <a href="' + GN + '" target="_blank" rel="noopener">Register ↗</a><br><br>🧡 <b>Chase Delhi Half Marathon</b>: Sun 14 Mar 2027, 5:00 AM, Dwarka, Delhi. 21.1K, 10K, 5K, 3K. <a href="' + CD + '" target="_blank" rel="noopener">Register ↗</a>' }
+  ];
   if (BIZ) A = [
     { q: 'What events do you organise?', a: 'Corporate runs, township and RWA runs, cause runs, stadium runs and fitness days. We handle the route, permissions, timing, medals, T-shirts, crew and the race-day show.' },
     { q: 'How does it work?', a: 'Tell us the date, place and number of people. We send a plan and a quote, then run everything on the day. Tap <b>Chat with us on WhatsApp</b> below to start.' },

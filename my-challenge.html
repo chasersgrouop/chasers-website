@@ -30,6 +30,7 @@ button{font:inherit;cursor:pointer}
 body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </style>
+<style>html.embed header>nav,html.embed footer,html.embed #cap,html.embed #cgchat,html.embed #cgny,html.embed #cgnyc{display:none!important}html.embed body{background:transparent}html.embed header>section{padding-top:8px!important;padding-bottom:20px!important}html.embed #hgreet{font-size:34px!important}</style>
 </head>
 <body>
 
@@ -127,7 +128,12 @@ for(let k=1;k<=10;k++)BLOCKS.push({name:'Week '+k,s:3+7*(k-1),e:9+7*(k-1),km:50,
 const RUN_MIN=2;
 
 let runner={name:'Priya Sharma',strava:'https://www.strava.com/athletes/12345678',approved:'',bib:'037',group:''};
-const Q=new URLSearchParams(location.search),DEMO=Q.has('demo'),TOKEN=Q.get('t')||'',API=window.CG_API||'';
+const Q=new URLSearchParams(location.search),DEMO=Q.has('demo'),API=window.CG_API||'';
+// Remember the board on this phone, so the Chasers app (and this page) open it without the email link next time.
+const KEEP='cgChallengeToken';
+const store_=(v)=>{try{v?localStorage.setItem(KEEP,v):localStorage.removeItem(KEEP)}catch(e){}};
+const TOKEN=Q.get('t')||(()=>{try{return localStorage.getItem(KEEP)||''}catch(e){return ''}})();
+if(Q.has('embed')){document.documentElement.classList.add('embed');const b=document.createElement('base');b.target='_blank';document.head.appendChild(b);}
 let st={ch:'d80',t:idx('2027-01-18'),ticks:{},km:{}};
 
 function seed(){
@@ -166,14 +172,14 @@ function renderRaces(c){
   const up=Object.keys(RACES).map(Number).filter(i=>st.t<=i);
   if(!up.length){$('races').innerHTML='';return;}
   $('races').innerHTML=`<p class="lbl" style="margin:8px 0 12px">Your race days</p><div class="row" style="gap:20px">`+up.map(i=>{const r=RACES[i],d=i-Math.max(st.t,-1)-(st.t<0?0:0),left=i-st.t;
-    return `<div style="flex:1 1 420px;background:#0B0B0C;color:#F5F5F3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+    return `<div style="flex:1 1 420px;background:#141A26;color:#F5F5F3;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
 <a href="${r.url}" target="_blank" rel="noopener" style="display:block"><img src="${r.img}" alt="${r.full} poster" width="1000" height="562" style="width:100%;height:auto;display:block"></a>
 <div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1">
 <p style="margin:0;font-size:13px;font-weight:800;color:${r.bc};text-transform:uppercase;letter-spacing:.06em">${T[i][0]}</p>
 <h2 class="ls" style="margin:0;font-size:clamp(24px,2.6vw,32px)">${r.full}</h2>
 <p style="margin:0;font-size:16px;line-height:1.5;color:#D8D8DC">${T[i][1]} ${left>0?`<b style="color:#fff">${left} day${left>1?'s':''} to go.</b>`:'<b style="color:#fff">It\'s race day!</b>'}</p>
 <p style="margin:0;font-size:14px;color:#A8A8AE">${r.where} · ${r.dist}</p>
-<a href="${r.url}" target="_blank" rel="noopener" class="pill" style="background:${r.bc};color:#0B0B0C;margin-top:10px;align-self:flex-start">${r.btn}</a>
+<a href="${r.url}" target="_blank" rel="noopener" class="pill" style="background:${r.bc};color:#141A26;margin-top:10px;align-self:flex-start">${r.btn}</a>
 </div></div>`}).join('')+'</div>';
 }
 const blockOf=i=>BLOCKS.find(b=>i>=b.s&&i<=b.e)||BLOCKS[BLOCKS.length-1];
@@ -194,14 +200,14 @@ function renderDaily(c){
     const on=!!st.ticks[t];
     tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
 <div><p class="lbl" style="color:#A8A8AE">Today · ${fmt(t,{weekday:'long',day:'numeric',month:'long'})}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(30px,4vw,44px)">Day ${t+1} of ${n}</h2>${RACES[t]?`<p style="margin:8px 0 0;font-weight:800;color:${RACES[t].c}">Race day: ${RACES[t].n}. It counts!</p>`:''}</div>
-<button id="tickToday" class="pill" style="min-height:60px;font-size:17px;padding:0 28px;background:${on?'#F5F5F3':'#E30613'};color:${on?'#0B0B0C':'#fff'}">${on?'✓ Done today · tap to undo':'I ran 3 km today'}</button></div>
-${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#FFC23D;font-weight:700">Forgot yesterday? Tick ${fmt(t-1)} below before midnight tonight.</p>`:'<p class="note" style="color:#A8A8AE">One continuous run of 3 km or more, recorded on Strava.</p>'}`;
+<button id="tickToday" class="pill" style="min-height:60px;font-size:17px;padding:0 28px;background:${on?'#F5F5F3':'#B3262F'};color:${on?'#141A26':'#fff'}">${on?'✓ Done today · tap to undo':'I ran 3 km today'}</button></div>
+${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#A87A00;font-weight:700">Forgot yesterday? Tick ${fmt(t-1)} below before midnight tonight.</p>`:'<p class="note" style="color:#A8A8AE">One continuous run of 3 km or more, recorded on Strava.</p>'}`;
     $('tickToday').onclick=()=>toggle(t,n);
   }
-  $('alert').innerHTML=missed.length&&t<n?`<div class="card" style="border:2px solid #E30613"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b><p class="note">Missed days can't be ticked any more, so this challenge can't be completed. Keep going: every day you run still counts in your total.</p></div>`:'';
+  $('alert').innerHTML=missed.length&&t<n?`<div class="card" style="border:2px solid #B3262F"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b><p class="note">Missed days can't be ticked any more, so this challenge can't be completed. Keep going: every day you run still counts in your total.</p></div>`:'';
 
   let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="ls" style="margin:0;font-size:30px">Your ${n}-day board</h2><p class="note" style="margin:0">Tap today or yesterday to tick it.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#E30613','#E30613','Done')}${legend('#fff','#0B0B0C','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#EAF6D8','#8BC53F','Green Noida HM')}${legend('#FFEBD1','#FF8A00','Chase Delhi HM')}</div>`;
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#B3262F','#B3262F','Done')}${legend('#fff','#141A26','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#EAF6D8','#8BC53F','Green Noida HM')}${legend('#FFEBD1','#FF8A00','Chase Delhi HM')}</div>`;
   const months=[['January',0,30],['February',31,58],['March',59,89]];
   for(const [m,a,b] of months){
     if(a>=n)break;
@@ -212,7 +218,7 @@ ${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#FFC23D;font-weight:700">For
   const after=Object.keys(RACES).map(Number).filter(i=>i>=n);
   if(after.length){
     h+=`<p class="lbl" style="margin:26px 0 10px">Race days after your challenge</p><div style="display:flex;flex-wrap:wrap;gap:8px">`+after.map(i=>{const r=RACES[i];
-      return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="text-decoration:none;min-width:150px;height:64px;border-radius:12px;border:3px solid ${r.c};background:${r.bg};color:${r.fg};display:flex;align-items:center;gap:12px;padding:0 14px"><b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1;color:#0B0B0C">${fmt(i,{day:'numeric',month:'short'})}</b><span style="font-size:12px;font-weight:800;line-height:1.25">${r.n}<br><span style="font-weight:600">${fmt(i,{weekday:'short'})} · register ↗</span></span></a>`}).join('')+'</div>';
+      return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="text-decoration:none;min-width:150px;height:64px;border-radius:12px;border:3px solid ${r.c};background:${r.bg};color:${r.fg};display:flex;align-items:center;gap:12px;padding:0 14px"><b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1;color:#141A26">${fmt(i,{day:'numeric',month:'short'})}</b><span style="font-size:12px;font-weight:800;line-height:1.25">${r.n}<br><span style="font-weight:600">${fmt(i,{weekday:'short'})} · register ↗</span></span></a>`}).join('')+'</div>';
   }
   $('board').innerHTML=h;
   $('board').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>toggle(+b.dataset.i,n));
@@ -220,13 +226,13 @@ ${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#FFC23D;font-weight:700">For
 function legend(bg,bd,t){return `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:${bg};border:2px solid ${bd}"></i>${t}</span>`}
 function tile(i,n){
   const t=st.t,on=!!st.ticks[i],ed=editable(i,n),fut=i>t,miss=!on&&i<t-1,race=RACES[i];
-  let bg='#F5F5F3',fg='#0B0B0C',bd='#E4E4E2',op=1,mark='';
-  if(on){bg='#E30613';fg='#fff';bd='#E30613';mark='✓'}
-  else if(ed){bg='#fff';bd='#0B0B0C'}
+  let bg='#F5F5F3',fg='#141A26',bd='#E4E4E2',op=1,mark='';
+  if(on){bg='#B3262F';fg='#fff';bd='#B3262F';mark='✓'}
+  else if(ed){bg='#fff';bd='#141A26'}
   else if(miss){fg='#A8A8AE';mark='✕'}
   else if(fut){op=.55}
   if(race){bd=race.c;if(!on){bg=race.bg;fg=race.fg;op=1}}
-  const today=i===t?'box-shadow:0 0 0 3px #FFC23D;':'';
+  const today=i===t?'box-shadow:0 0 0 3px #A87A00;':'';
   const lab=`${fmt(i,{weekday:'long',day:'numeric',month:'long'})}, day ${i+1}${on?', done':ed?', can tick':miss?', missed':''}${race?', '+race.n:''}`;
   return `<button type="button" ${ed?`data-i="${i}"`:'disabled'} aria-label="${lab}" aria-pressed="${on}" style="height:64px;border-radius:12px;border:${race?3:2}px solid ${bd};background:${bg};color:${fg};opacity:${op};${today}cursor:${ed?'pointer':'default'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
 <b style="font-family:'League Spartan',sans-serif;font-size:22px;line-height:1">${new Date(S+i*DAY).getUTCDate()}</b><span style="font-size:${race?10:11}px;font-weight:${race?900:700};opacity:${race?1:.8}">${race?(mark?mark+' ':'')+race.s:(mark||fmt(i,{weekday:'short'}))}</span></button>`;
@@ -256,10 +262,10 @@ function blockSum(b){let km=0,days=0;for(let i=b.s;i<=b.e;i++){const v=+st.km[i]
 function blockState(b){
   const s=blockSum(b),ok=s.km>=b.km&&s.days>=b.days,t=st.t;
   if(t<b.s)return['Upcoming','#8A8A90','#F5F5F3'];
-  if(ok)return['Done','#fff','#E30613'];
-  if(t>b.e+1)return['Short','#C2001D','#FCEBEB'];
-  if(t===b.e+1)return['Closes tonight','#0B0B0C','#FFC23D'];
-  return['In progress','#0B0B0C','#FFC23D'];
+  if(ok)return['Done','#fff','#B3262F'];
+  if(t>b.e+1)return['Short','#B3262F','#FCEBEB'];
+  if(t===b.e+1)return['Closes tonight','#141A26','#A87A00'];
+  return['In progress','#141A26','#A87A00'];
 }
 function renderWeekly(c){
   const t=st.t,cur=t<0?BLOCKS[0]:t>72?BLOCKS[10]:blockOf(t);
@@ -277,8 +283,8 @@ function renderWeekly(c){
     for(let i=first;i<=cur.e;i++){
       const ed=editable(i,73),v=st.km[i],race=RACES[i],fut=i>t;
       days+=`<label style="flex:1 1 92px;display:flex;flex-direction:column;gap:6px;background:${i===t?'#1F1F22':'transparent'};border:1.5px solid ${race?race.c:'#2A2A2E'};border-radius:14px;padding:10px;opacity:${fut?.5:1}">
-<span style="font-size:13px;font-weight:700;color:${i===t?'#FFC23D':'#A8A8AE'}">${i===t?'Today':fmt(i,{weekday:'short'})} ${new Date(S+i*DAY).getUTCDate()}${i<cur.s?` · ${blockOf(i).name}`:''}</span>
-<span style="display:flex;align-items:baseline;gap:4px"><input type="number" inputmode="decimal" min="0" max="60" step="0.1" data-i="${i}" ${ed?'':'disabled'} value="${v?v:''}" placeholder="${fut?'–':'0'}" aria-label="Km on ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid ${ed?'#F5F5F3':'#2A2A2E'};background:${ed?'#fff':'transparent'};color:${ed?'#0B0B0C':'#F5F5F3'};font:800 20px 'League Spartan',sans-serif;padding:0 8px"><small style="color:#A8A8AE">km</small></span>
+<span style="font-size:13px;font-weight:700;color:${i===t?'#A87A00':'#A8A8AE'}">${i===t?'Today':fmt(i,{weekday:'short'})} ${new Date(S+i*DAY).getUTCDate()}${i<cur.s?` · ${blockOf(i).name}`:''}</span>
+<span style="display:flex;align-items:baseline;gap:4px"><input type="number" inputmode="decimal" min="0" max="60" step="0.1" data-i="${i}" ${ed?'':'disabled'} value="${v?v:''}" placeholder="${fut?'–':'0'}" aria-label="Km on ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid ${ed?'#F5F5F3':'#2A2A2E'};background:${ed?'#fff':'transparent'};color:${ed?'#141A26':'#F5F5F3'};font:800 20px 'League Spartan',sans-serif;padding:0 8px"><small style="color:#A8A8AE">km</small></span>
 ${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</span>`:''}</label>`;
     }
     tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline"><div><p class="lbl" style="color:#A8A8AE">${cur.name} · ${fmt(cur.s)} – ${fmt(cur.e)}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(28px,4vw,40px)">${s.km} / ${cur.km} km</h2></div><p style="margin:0;font-weight:800">${s.days} / ${cur.days} run days</p></div>
@@ -292,7 +298,7 @@ ${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</
       save(i,v,()=>{st.km[i]=old;render();});});
   }
   const short=BLOCKS.filter(b=>t>b.e+1&&!(blockSum(b).km>=b.km&&blockSum(b).days>=b.days));
-  $('alert').innerHTML=short.length&&t<=72?`<div class="card" style="border:2px solid #E30613"><b>${short.map(b=>b.name).join(', ')} came up short.</b><p class="note">Kilometres don't carry over, so this challenge can't be completed. Keep going: your km still count in your total.</p></div>`:'';
+  $('alert').innerHTML=short.length&&t<=72?`<div class="card" style="border:2px solid #B3262F"><b>${short.map(b=>b.name).join(', ')} came up short.</b><p class="note">Kilometres don't carry over, so this challenge can't be completed. Keep going: your km still count in your total.</p></div>`:'';
 
   let rows='';
   for(const b of BLOCKS){
@@ -351,10 +357,11 @@ if(DEMO){
 }else{
   gate(H('Loading your board…','One moment.'),false);
   fetch(API+'?action=board&t='+encodeURIComponent(TOKEN)).then(r=>r.json()).then(res=>{
-    if(!res.ok){gate(H('We couldn\'t open this board',esc(res.error||'This link may be wrong.')+' Enter your email and we\'ll send you the right link.'),true);return;}
+    if(!res.ok){store_('');gate(H('We couldn\'t open this board',esc(res.error||'This link may be wrong.')+' Enter your email and we\'ll send you the right link.'),true);return;}
     const key=Object.keys(CH).find(k=>CH[k].name===res.challenge);
     if(!key){gate(H('We couldn\'t open this board','Please message us on WhatsApp.'),false);return;}
     runner={name:res.name||'Chaser',strava:res.strava||'',approved:res.approved||'',bib:String(res.bib||'').replace(/\D/g,''),group:/^https:\/\/chat\.whatsapp\.com\//.test(res.group||'')?res.group:''};
+    store_(TOKEN);
     st.ch=key;st.t=res.today;load(res.data||{});
     $('gate').hidden=true;$('app').hidden=false;render();
     if(window.CGPulse)CGPulse.load(API).then(s=>{if(s&&s.ok&&typeof s.joined==='number'){STATS=s;render();}}).catch(()=>{});
@@ -362,15 +369,15 @@ if(DEMO){
 }
 $('gform').onsubmit=e=>{
   e.preventDefault();const em=$('gemail').value.trim(),out=$('gout');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){out.style.color='#C2001D';out.textContent='Please enter a valid email.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){out.style.color='#B3262F';out.textContent='Please enter a valid email.';return;}
   out.style.color='#47474D';out.textContent='Sending…';
   fetch(API+'?action=resend&email='+encodeURIComponent(em)).then(r=>r.json()).then(()=>{out.style.color='#0F6E56';out.textContent='If that email is signed up, your board link is on its way. Check your inbox and spam folder.';})
-    .catch(()=>{out.style.color='#C2001D';out.textContent='We couldn\'t reach our server. Try again in a minute.';});
+    .catch(()=>{out.style.color='#B3262F';out.textContent='We couldn\'t reach our server. Try again in a minute.';});
 };
 }
 </script>
 <script src="/assets/newyear.js" defer></script>
-<script src="/assets/captain.js?v=8" defer></script>
-<script src="/assets/chat.js?v=3" defer></script>
+<script src="/assets/captain.js?v=10" defer></script>
+<script src="/assets/chat.js?v=4" defer></script>
 </body>
 </html>
