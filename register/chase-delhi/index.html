@@ -489,13 +489,14 @@ function show(n){
 }
 
 /* ---- step 2: pay ---- */
+function allOf(){return cur.count===2?'both':'all '+cur.count}
 function first(){return cur.name.split(' ')[0]}
 function note(){return cur.id+' '+(cur.count>1?cur.count+' runners':cur.lines[0].code)}
 function upi(scheme){return scheme+'?pa='+RACE.vpa+'&pn='+encodeURIComponent(RACE.payee)+'&mc='+RACE.mc+'&am='+Number(cur.amount).toFixed(2)+'&cu=INR&tn='+encodeURIComponent(note())}
 function pay(){
-  head('One step left, '+first()+'.',(cur.count>1?'Your group booking number is ':'Your registration number is ')+cur.id+'. Pay '+rs(cur.amount)+(cur.count>1?' for all '+cur.count+' runners':'')+', then send us the proof below.');
+  head('One step left, '+first()+'.',(cur.count>1?'Your group booking number is ':'Your registration number is ')+cur.id+'. Pay '+rs(cur.amount)+(cur.count>1?' for '+allOf()+' runners':'')+', then send us the proof below.');
   all('[data-amt]').forEach(function(e){e.textContent=rs(cur.amount)});all('[data-vpa]').forEach(function(e){e.textContent=RACE.vpa});all('[data-note]').forEach(function(e){e.textContent=note()});
-  all('[data-for]').forEach(function(e){e.textContent=cur.count>1?'One payment for all '+cur.count+' runners. ':''});
+  all('[data-for]').forEach(function(e){e.textContent=cur.count>1?'One payment for '+allOf()+' runners. ':''});
   $('upi').textContent='Open UPI app · '+rs(cur.amount);$('upi').href=upi('upi://pay');
   $('apps').textContent='';if(ios)[['GPay','gpay://upi/pay'],['PhonePe','phonepe://pay'],['Paytm','paytmmp://pay']].forEach(function(a){var e=make('a','',a[0]);e.href=upi(a[1]);$('apps').append(e)});
   var q=qrcode(0,'M');q.addData(upi('upi://pay'));q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
@@ -532,7 +533,7 @@ $('f2').addEventListener('submit',function(ev){
 /* ---- step 3 ---- */
 function done(){
   put(LS,KEY,null);var d=get(SS,KEY)||{};put(SS,KEY,{club:cur.club,name:cur.count>1?d.name:'',phone:d.phone,email:d.email,mode:d.mode});
-  head('We\'ve got you, '+first()+'.',(cur.count>1?'All '+cur.count+' registrations':'Your '+cur.lines[0].code+' registration')+' and your payment proof are in. A confirmation is on its way to your email'+(cur.mails?', and to each runner whose own email you added.':'.'));
+  head('We\'ve got you, '+first()+'.',(cur.count>1?(cur.count===2?'Both':'All '+cur.count)+' registrations':'Your '+cur.lines[0].code+' registration')+' and your payment proof are in. A confirmation is on its way to your email'+(cur.mails?', and to each runner whose own email you added.':'.'));
   $('done-id').textContent=cur.id;$('regs').textContent='';$('regs').hidden=cur.count<2;
   if(cur.count>1)cur.regs.forEach(function(r){var l=make('li');l.append(make('b','',r.id),make('span','',r.name),make('i','',r.cat));$('regs').append(l)});
   $('tl').textContent='Paid';show(3);
