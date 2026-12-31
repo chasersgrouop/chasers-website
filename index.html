@@ -672,6 +672,6 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
   if(r1&&r2){new MutationObserver(()=>{if(r2.textContent!==r1.textContent){r2.classList.add('out');setTimeout(()=>{r2.textContent=r1.textContent;r2.classList.remove('out');r2.classList.add('in');void r2.offsetWidth;r2.classList.remove('in')},450)}}).observe(r1,{childList:true,characterData:true,subtree:true});}}
 }
 </script>
-<script src="/assets/newyear.js" defer></script>
+<script src="/assets/newyear.js?v=2" defer></script>
 </body>
 </html>

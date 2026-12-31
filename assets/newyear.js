@@ -2,7 +2,9 @@
 (function () {
   var END = new Date('2027-01-08T00:00:00+05:30').getTime();
   if (Date.now() > END) return;
-  try { if (sessionStorage.getItem('cgNY27')) return; } catch (e) {}
+  var home = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
+  // Homepage: every visit. Other pages: once per visit.
+  if (!home) { try { if (sessionStorage.getItem('cgNY27')) return; } catch (e) {} }
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function run() {
