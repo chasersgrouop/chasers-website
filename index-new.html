@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chasers Group – What are you chasing?</title>
 <meta name="robots" content="noindex">
+<title>Chasers Group – What are you chasing?</title>
 <meta name="description" content="Everyone is chasing something. Chasers Group runs road races and a 10,000-strong running community in Delhi NCR: Green Noida Half Marathon, Chase Delhi Half Marathon, Chase 10K Noida and more.">
 <meta property="og:title" content="Chasers Group – What are you chasing?">
 <meta property="og:description" content="Road races and a 10,000-strong running community in Delhi NCR. Green Noida Half Marathon on 31 Jan 2027, Chase Delhi Half Marathon on 14 Mar 2027.">
@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chasersgroup.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Chasers Group","alternateName":"#ChasersGroup","url":"https://chasersgroup.com/","logo":"https://chasersgroup.com/assets/cg-mark.png","slogan":"What are you chasing?","email":"groupchasers@gmail.com","areaServed":"Delhi NCR","sameAs":["https://www.instagram.com/chasersgroup","https://www.linkedin.com/in/imrathor/"]}</script>
 <link rel="icon" type="image/png" href="assets/brand/cg-mark-official.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -570,6 +571,14 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
 .bar span{display:block;font-size:14px;font-weight:700;line-height:1.25}.bar small{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
 .bar em{margin-left:auto;font-style:normal;background:var(--ev);color:#fff;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;white-space:nowrap}
 @media (max-width:560px){.bar small,.bar span u,.bar i{display:none}.bar a{padding:4px 4px 4px 10px;gap:6px}.bar em{padding:8px 11px;font-size:13px}.bar span{font-size:13px}}
+.strapfix{position:fixed;left:50%;top:86px;z-index:29;display:inline-flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:7px 7px 7px 14px;border-radius:999px;background:#141A26;color:#E6E8EE;font-size:14px;text-decoration:none;box-shadow:0 12px 30px rgba(20,26,38,.25);transform:translate(-50%,-18px);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.strapfix.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.strapfix b{color:#fff}.strapfix i{flex:none;width:8px;height:8px;border-radius:50%;background:#FF5A5F;animation:sp 1.6s infinite}
+.strapfix em{flex:none;font-style:normal;font-weight:800;background:#B3262F;color:#fff;padding:6px 13px;border-radius:999px}
+.strapfix .rot{display:inline-block;vertical-align:top;overflow:hidden;height:1.5em;line-height:1.5em;min-width:215px;text-align:left}
+.strapfix #rot2{display:inline-block;line-height:1.5em;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.strapfix #rot2.out{transform:translateY(-110%);opacity:0}.strapfix #rot2.in{transform:translateY(110%);opacity:0;transition:none}
+@media (max-width:640px){.strapfix{top:84px;font-size:12px;gap:8px;padding:6px 6px 6px 12px}.strapfix .rot{display:none}.strapfix em{padding:5px 10px}}
 .totop{position:fixed;left:50%;bottom:92px;z-index:41;display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:999px;border:0;background:#141A26;color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(20,26,38,.3);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .2s}
 .totop.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .totop:hover{background:#B3262F}.totop:hover svg{animation:upb .6s ease infinite alternate}
@@ -580,6 +589,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
 .fab a{background:#25D366;border-color:#25D366;color:#fff}
 .fab button{opacity:0;pointer-events:none;transition:opacity .3s}.fab button.on{opacity:1;pointer-events:auto}
 </style>
+<a class="strapfix" id="strapfix" href="#calendar" aria-hidden="true" tabindex="-1"><i></i><span><b>Most people only think about getting fit.</b> <span class="rot"><span id="rot2">You're already here.</span></span></span><em>Register →</em></a>
 <button type="button" id="upbtn" class="totop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7 7 7M12 5v14" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button>
 <div class="bar" id="bar" aria-label="Register for an open race">
 <a style="--ev:#2E7D1F;--evt:#EAF4E1" href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434"><i style="background:var(--ev)"></i><div><span>Green Noida HM<u style="text-decoration:none"> · 31 Jan</u></span><small>NPX Tower, Noida · from ₹560</small></div><em>Register</em></a>
@@ -655,5 +665,14 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
     const step=(now)=>{const k=Math.min(1,(now-t0)/1400);const v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('en-IN')+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 }
 </script>
+
+<script>
+{ const f=document.getElementById('strapfix'),s=document.querySelector('.hb .strap'),r1=document.getElementById('rot'),r2=document.getElementById('rot2');
+  if(f&&s){const chk=()=>{const b=s.getBoundingClientRect().bottom;const on=b<80;f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');f.tabIndex=on?0:-1};
+  window.addEventListener('scroll',chk,{passive:true});chk();
+  if(r1&&r2){new MutationObserver(()=>{if(r2.textContent!==r1.textContent){r2.classList.add('out');setTimeout(()=>{r2.textContent=r1.textContent;r2.classList.remove('out');r2.classList.add('in');void r2.offsetWidth;r2.classList.remove('in')},450)}}).observe(r1,{childList:true,characterData:true,subtree:true});}}
+}
+</script>
+<script src="assets/newyear.js" defer></script>
 </body>
 </html>
