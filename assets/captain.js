@@ -6,6 +6,7 @@
   var GN = 'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434';
   var CD = 'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236';
 
+  var MINI = /^\/(register|corporate-registration|poster|my-challenge)/.test(location.pathname);
   var css = document.createElement('style');
   css.textContent =
     '#cap{position:fixed;left:16px;bottom:96px;z-index:60;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}' +
@@ -57,6 +58,11 @@
     '@keyframes caplean{0%,40%{rotate:5deg}46%,54%{rotate:0deg}58%,90%{rotate:-5deg}96%,100%{rotate:0deg}}' +
     '#cap.open .fig,#cap:hover .fig{animation-play-state:paused}' +
     '#cap.quick.in .fig{animation:none;opacity:1}#cap.quick.live .fig{animation:caplean 16s ease-in-out infinite}' +
+'#cap.mini{animation:none!important;left:12px;bottom:84px}' +
+    '#cap.mini .fig{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #141A26;overflow:hidden;animation:none!important;opacity:1!important;box-shadow:0 8px 20px rgba(20,26,38,.25)}' +
+    '#cap.mini .cw{animation:none!important}#cap.mini .tl{display:none}' +
+    '#cap.mini .cw img{object-fit:cover;object-position:50% 0;transform:scale(2.3);transform-origin:50% 8%}' +
+    '#cap.mini .tease{left:64px;bottom:12px}#cap.mini .box{bottom:66px}#cap.mini .burst{display:none}' +
     '#capfx{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}' +
     '#capfx .vx{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:conic-gradient(from 0deg,#2E7D1F,#0B78A8,#FFD54A,#C85A00,#B3262F,#FF5A5F,#2E7D1F);filter:blur(10px);opacity:0;animation:capvx 1.5s ease-out forwards}' +
     '#capfx .vx2{width:240px;height:240px;margin:-120px 0 0 -120px;filter:blur(3px);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 60%,transparent 62%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 60%,transparent 62%);animation:capvx 1.5s ease-out forwards,capspin .25s linear infinite}' +
@@ -85,6 +91,7 @@
     '<span class="tease"><span class="tt">Need help, Chaser? 👋</span><button class="tx" type="button" aria-label="Hide">×</button></span>' +
     '<span class="burst" aria-hidden="true"><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>' +
     '<button class="fig" type="button" aria-label="Ask Chasers Captain"><span class="cw"><img class="tl" src="/assets/brand/chasers-captain-tail.png" alt=""><img class="bd" src="/assets/brand/chasers-captain-body.png" alt="Chasers Captain"></span></button>';
+  if (MINI) root.classList.add('mini');
   document.body.appendChild(root);
 
   var body = root.querySelector('#capbody');
@@ -139,12 +146,14 @@
   function land() {
     if (root.classList.contains('in')) return;
     root.classList.add('in');
-    setTimeout(function () { root.classList.add('live'); var gone = false; try { gone = !!sessionStorage.getItem('capTease'); } catch (e) {} if (!gone) root.classList.add('hi'); }, 1300);
+    setTimeout(function () { root.classList.add('live'); var gone = false; try { gone = !!sessionStorage.getItem('capTease'); } catch (e) {} if (!gone && !MINI) root.classList.add('hi'); }, 1300);
   }
   var entered = false;
   function enter() {
     if (entered) return; entered = true;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return; }
+    var seen = false; try { seen = !!sessionStorage.getItem('capSeen'); sessionStorage.setItem('capSeen', '1'); } catch (e) {}
+    // Full superhero entrance once per visit; on the next pages he just spins in.
+    if (MINI || seen || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { land(); return; }
     // Superhero entrance: spin in the middle of the screen in a colour whirlwind, flash, then fly to his corner
     var fx = document.createElement('div');
     fx.id = 'capfx';
