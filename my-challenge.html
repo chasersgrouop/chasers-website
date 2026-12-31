@@ -31,6 +31,96 @@ body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,
 h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </style>
 <style>html.embed header>nav,html.embed footer,html.embed #cap,html.embed #cgchat,html.embed #cgny,html.embed #cgnyc{display:none!important}html.embed body{background:transparent}html.embed header>section{padding-top:8px!important;padding-bottom:20px!important}html.embed #hgreet{font-size:34px!important}</style>
+<style id="fun">
+/* the board as a road: the Captain runs it with you (1 Jan 2027) */
+body{overflow-x:hidden}
+#app{padding-top:0!important;gap:22px!important;max-width:680px}
+header>section.w{max-width:680px;padding-top:24px!important;padding-bottom:14px!important}
+#hgreet{font-size:clamp(28px,7.6vw,40px)!important;line-height:1.08!important;font-weight:800}
+#hchal{margin:0 0 4px!important;font-size:14px!important}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;color:#fff;background:#141A26;box-shadow:0 16px 34px rgba(20,26,38,.22)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 57%,#C23540 57.2%,#8F1D26 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 51.5%,#C23540 51.7% 53.4%,transparent 53.6%)}
+.hero>*{position:relative;z-index:1}
+.top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8px;align-items:end}
+.ring{position:relative;width:100%;max-width:176px;align-self:center}
+.ring svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .v{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring b{font-size:clamp(38px,12.5vw,54px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.ring b.sm{font-size:clamp(28px,9vw,40px)}
+.ring small{margin-top:4px;font-size:13px;font-weight:700;color:#D5DAE3}
+.cpt{display:flex;flex-direction:column;align-items:center;gap:9px}
+.say{position:relative;margin:0;padding:9px 12px;border-radius:14px;background:#fff;color:#141A26;font-size:13.5px;font-weight:700;line-height:1.32;text-align:center}
+.say::after{content:"";position:absolute;left:50%;bottom:-6px;width:13px;height:13px;margin-left:-6px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.cpt img{display:block;height:128px;width:auto;transform-origin:50% 100%;animation:bob 1.5s ease-in-out infinite}
+.cpt img.yes{animation:jump .55s cubic-bezier(.3,.7,.4,1) 3,bob 1.5s ease-in-out 1.7s infinite}
+@keyframes bob{50%{transform:scale(1.02,.975)}}
+@keyframes jump{0%,100%{transform:none}15%{transform:scale(1.08,.9)}50%{transform:translateY(-20px) scale(.97,1.05)}}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.chips div{padding:10px 6px 11px;border-radius:14px;background:rgba(12,16,25,.5);text-align:center}
+.chips b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.chips span{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:#E3E7ED}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin-top:12px;border:0;border-radius:18px;background:#D8323F;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.01em;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset;transition:transform .12s;position:relative}
+.go:active{transform:scale(.97)}
+.go::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:0 0 0 0 rgba(255,255,255,.55);animation:beat 1.9s ease-out infinite}
+@keyframes beat{70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.dn{display:flex;align-items:center;gap:12px;min-height:62px;margin-top:12px;padding:8px 8px 8px 14px;border-radius:18px;background:#fff;color:#141A26}
+.dn i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1D7A4C;color:#fff}
+.dn span{flex:1;min-width:0;font-size:13px;line-height:1.35;color:#5B6470}.dn span b{display:block;font-size:17px;color:#141A26;letter-spacing:-.01em}
+.dn button{flex:none;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:#EEF0F3;color:#141A26;font-weight:700;font-size:14px}
+.yd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:8px;border:1.5px solid #FFD25E;border-radius:14px;background:rgba(12,16,25,.55);color:#FFD25E;font-weight:700;font-size:14.5px}
+.tip{margin:10px 0 0;text-align:center;font-size:13px;line-height:1.45;color:#fff}
+.km{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.km label{display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px 12px;border-radius:16px;background:#fff;color:#141A26;font-size:13px;font-weight:700}
+.km label.one{grid-column:1/-1}
+.km label span{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:15px;color:#5B6470}
+.km input{width:100%;min-height:50px;padding:0 10px;border:2px solid #D5D9E0;border-radius:12px;background:#fff;color:#141A26;font:800 24px 'Plus Jakarta Sans',sans-serif;-moz-appearance:textfield}
+.km input::-webkit-inner-spin-button{display:none}
+.km .td input{border-color:#D8323F}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin-top:14px;padding:12px 10px 9px;border-radius:14px;background:rgba(12,16,25,.5)}
+.wk div{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;color:#E3E7ED}
+.wk em{height:15px;font-style:normal;font-size:12px;line-height:15px;color:#fff}
+.wk i{display:flex;align-items:flex-end;width:100%;max-width:26px;height:44px;margin:3px 0 5px;border-radius:7px;background:rgba(255,255,255,.16);overflow:hidden}
+.wk i u{display:block;width:100%;border-radius:7px;background:#FFD25E}.wk .t{color:#FFD25E}
+.sec h2{margin:0;font-size:24px;font-weight:800}
+.sec>p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:#5B6470}
+.warn{padding:14px 16px;border-radius:16px;background:#FFF6DD;font-size:14px;line-height:1.5;color:#4A3A08}.warn b{color:#141A26}
+.road{position:relative;margin-top:30px}
+.road>svg{display:block;width:100%;height:auto}
+.stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border-radius:50%;border:2.5px solid #CDD3DC;background:#fff;color:#4C5561;font-weight:800;line-height:1;cursor:default}
+.stop b{font-size:clamp(15px,4.4vw,20px)}.stop small{margin-top:2px;font-size:clamp(10px,2.8vw,12px);font-weight:700}
+.stop.d{background:#B3262F;border-color:#fff;color:#fff;box-shadow:0 3px 8px rgba(94,18,25,.3)}
+.stop.m{background:#E9ECF0;border-color:#fff;color:#6A727D}
+.stop.o{border:3px solid #141A26;color:#141A26;cursor:pointer}
+.stop.n::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid #E9A400;animation:pg 1.6s ease-in-out infinite}
+@keyframes pg{50%{transform:scale(1.1);opacity:.35}}
+.stop.gn{border-color:#2E7D1F;color:#2E7D1F}.stop.cd{border-color:#C85A00;color:#B04F00}.stop.d.gn{background:#2E7D1F;color:#fff}.stop.d.cd{background:#B04F00;color:#fff}
+.stop.f{border-color:#E9A400;background:#FFF3CF;color:#6B4B00}.stop.d.f{background:#E9A400;color:#141A26}
+.pin{position:absolute;height:auto;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(20,26,38,.3))}
+.pin img{display:block;width:100%;transform-origin:50% 100%;animation:bob 1.1s ease-in-out infinite}
+.leg{margin-top:12px;border:1px solid #E6E8EC;border-radius:16px;padding:0 14px}.leg summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}.leg summary::-webkit-details-marker{display:none}.leg summary span{color:#5B6470;font-size:13.5px;font-weight:600}
+.leg[open]{padding-bottom:14px}
+.cap{margin:12px 0 0!important;padding:11px 14px;border-radius:14px;background:#F6F7F9;font-size:14px!important;color:#141A26!important}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;margin-top:16px}
+.bdg div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13.5px;font-weight:700;line-height:1.25}
+.bdg small{margin-top:2px;font-size:12.5px;font-weight:600;color:#5B6470}
+.bdg svg{display:block;width:74px;height:74px;margin-bottom:6px}
+.bdg .new svg{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}}
+.pack{border-radius:24px;padding:20px 18px;background:#F6F7F9}
+.pack h2{margin:0;font-size:24px;line-height:1.15;font-weight:800}
+.dots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin:14px 0 10px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#D3D8E0}.dots i.r{background:#C32E39}.dots i.me{background:#E9A400;box-shadow:0 0 0 2px #141A26}
+.pack p{margin:0;font-size:13.5px;line-height:1.5;color:#5B6470}.pack p.l{margin-top:12px;font-size:15px;font-weight:700;color:#141A26}
+.how summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;cursor:pointer;list-style:none}.how summary::-webkit-details-marker{display:none}
+.how{border:1px solid #E6E8EC;border-radius:18px;padding:2px 16px}.how ol{margin:0;padding:0 0 14px 20px;font-size:14.5px;line-height:1.5;color:#5B6470}.how li{margin-top:8px}.how li b{color:#141A26}
+.how summary::after,.leg summary::after{content:"";width:8px;height:8px;margin:0 4px 4px 12px;border:solid #141A26;border-width:0 2px 2px 0;transform:rotate(45deg)}.leg summary span{margin-left:auto}
+.cf{position:absolute;z-index:8;pointer-events:none;border-radius:2px}
+@media (min-width:620px){.hero{padding:28px}.cpt img{height:170px}.cpt .say{font-size:16px}.dots{gap:7px}}
+@media (max-width:340px){.hero{padding:16px 13px}.cpt img{height:108px}.say{font-size:12.5px;padding:8px}.go{font-size:17px}.chips b{font-size:19px}}
+</style>
 </head>
 <body>
 
@@ -75,30 +165,24 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 
 <main id="app" class="w" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px">
 
-<div id="stats" class="row"></div>
+<div id="today" class="hero"></div>
 
-<div id="today" class="card" style="background:#FFFFFF;color:#141A26"></div>
+<div id="alert"></div>
 
 <div id="wagroup" hidden><a href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;min-height:48px;padding:5px 6px 5px 12px;border:1px solid #BFE9CF;border-radius:14px;background:#F2FBF5;color:#141A26;text-decoration:none">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128C4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.6l1.3-4.7A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12.5 12h.01M16.5 12h.01" stroke-width="2.8"/></svg>
 <b style="flex:1;min-width:0;font-size:14.5px;line-height:1.25">Challenge WhatsApp group</b><span style="flex:none;padding:8px 15px;border-radius:99px;background:#128C4B;color:#fff;font-size:13px;font-weight:800">Join</span></a></div>
 
-<div id="alert"></div>
+<section id="board" class="sec"></section>
 
-<section id="board" class="card"></section>
+<section id="badges" class="sec"></section>
 
-<section id="pulse" class="card" hidden aria-live="polite"></section>
+<section id="pulse" class="pack" hidden></section>
 
 <section id="races" aria-label="Race days"></section>
 
-<section class="card">
-<p class="lbl">How you finish</p>
-<div class="row" style="margin-top:14px;gap:12px">
-<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>1. Run on Strava</b><p class="note" style="margin-top:4px">Keep your activities visible to everyone.</p></div>
-<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>2. Tick it off here</b><p class="note" style="margin-top:4px">Today or yesterday. Older days lock at midnight.</p></div>
-<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava. Approved finishers earn the <b style="color:#B8860B">Chasers finisher medal</b>.</p></div>
-</div>
-</section>
+<details class="how"><summary>How you earn your medal</summary>
+<ol><li><b>Run on Strava.</b> Keep your activities visible to everyone.</li><li><b>Log it here.</b> Today or yesterday. Older days lock at midnight.</li><li><b>We check and approve.</b> After the challenge ends, the Chasers team matches your board with Strava. Approved finishers earn the Chasers finisher medal.</li></ol></details>
 
 </main>
 
@@ -109,10 +193,9 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </div>
 </footer>
 
-<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141A26;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141A26;color:#FFFFFF;width:max-content;max-width:88%;text-align:center;padding:12px 20px;border-radius:24px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
 
 <script src="assets/challenge-config.js"></script>
-<script src="assets/challenge-pulse.js?v=2"></script>
 <script>
 {
 const S=Date.UTC(2027,0,1),DAY=864e5;
@@ -151,20 +234,61 @@ function seed(){
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(m){const e=$('toast');e.textContent=m;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2200)}
+const EMB=Q.has('embed'),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function toast(m){
+  const e=$('toast');e.textContent=m;
+  // inside the app the board is one tall frame, so "bottom of the window" is far below the screen: place it on the part the runner sees
+  if(EMB&&parent!==window)try{const r=frameElement.getBoundingClientRect(),y=Math.min(parent.innerHeight-r.top,document.body.scrollHeight)-190;e.style.position='absolute';e.style.bottom='auto';e.style.top=Math.max(8,y)+'px'}catch(x){}
+  e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2600)}
+// redraw a block only when it really changed, so nothing blinks when the newest data arrives
+function put(id,html){const e=$(id);if(e._h===html)return false;e._h=html;e.innerHTML=html;return true}
+function burst(el){
+  if(!el||CALM||!el.animate)return;try{navigator.vibrate&&navigator.vibrate(35)}catch(x){}
+  const r=el.getBoundingClientRect(),x=r.left+scrollX+r.width/2,y=r.top+scrollY+r.height/2,C=['#D8323F','#FFD25E','#C9E265','#FFFFFF','#141A26'];
+  for(let k=0;k<34;k++){const i=document.createElement('i'),w=6+Math.random()*6,a=Math.random()*6.28,d=60+Math.random()*120;i.className='cf';i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*1.5}px;background:${C[k%5]}`;document.body.appendChild(i);
+    i.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d*.8-50}px) rotate(${a*200}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d+150}px) rotate(${a*400}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>i.remove();}
+}
+const CAPT='assets/brand/chasers-captain-sm.png',R1=n=>Math.round(n*10)/10;
+const TICK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.6 4.6L19 7.5"/></svg>';
+const FLAME='<svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="#FF9B2F" d="M8.8 0c.6 3.6 6.7 5.9 6.7 11.9A7 7 0 0 1 8.5 19a7 7 0 0 1-7-7.1C1.500 9 3 7.200 4.300 5.800c.1 1.600.7 2.600 1.700 3.100C6 5.500 6.600 2.200 8.800 0Z"/><path fill="#FFD25E" d="M8.700 9.500c.4 2 2.900 2.900 2.900 5.500A3.100 3.100 0 0 1 8.500 18a3.100 3.100 0 0 1-3.100-3c0-2 1.700-2.700 3.300-5.500Z"/></svg>';
+let prevRing=0,partyFor=-1;
+function ring(id,part,big,sub,small){const f=Math.min(1,part)*408.4;
+  setTimeout(()=>{const v=document.querySelector('#'+id+' .v');if(!v)return;v.style.strokeDashoffset=408.4-prevRing;v.getBoundingClientRect();v.style.strokeDashoffset=408.4-f;v.style.opacity=f?1:0;prevRing=f},0);
+  return `<div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="65" stroke="rgba(255,255,255,.17)"/><circle class="v" cx="75" cy="75" r="65" stroke="#FFD25E" stroke-dasharray="408.4" stroke-dashoffset="408.4" style="opacity:0"/></svg><div><b${small?' class="sm"':''}>${big}</b><small>${sub}</small></div></div>`}
+const capt=(line,yes)=>`<div class="cpt"><p class="say">${line}</p><img src="${CAPT}" width="75" height="128" alt="" class="${yes?'yes':''}"></div>`;
+const chip=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+// a new line from the Captain every day
+const BEFORE=['Shoes on. I\'ll race you to the door.','The first kilometre lies. Ignore it.','Easy pace counts. Go get it.','Chai after. Run first.','3 km. Less time than one episode.','Slow run beats no run.','Cold outside? Warm up indoors first.','Your streak is waiting outside.','No perfect weather. Just go.','Bring a friend today.','Legs heavy? Go gentle.','Run now, brag later.','One song at a time.','Future you says thanks.','If something hurts, stop and rest it.'];
+const AFTER=['That\'s how a Chaser does it!','Ticked! Go drink some water.','One more in the bank.','You showed up. Respect.','Done! Tell your group.','Strong. See you tomorrow.','That chai is earned.','Look at that road!','Stretch those legs now.','Another day, another tick!'];
+/* the road: stops along a winding path; k = columns */
+function road(stops,k,cell,row,size,upTo,pinAt){
+  const n=stops.length,rows=Math.ceil(n/k),W=k*cell,H=rows*row+12,at=i=>{const r=Math.floor(i/k),c=i%k;return[((r%2?k-1-c:c)+.5)*cell,(r+.5)*row+12]};
+  const path=m=>{let d='';for(let i=0;i<=m;i++){const [x,y]=at(i);if(!i)d+=`M${x} ${y}`;else if(i%k===0)d+=`A19 ${row/2} 0 0 ${Math.floor(i/k)%2} ${x} ${y}`;else d+=`L${x} ${y}`}return d};
+  const all=path(n-1);let h=`<div class="road"><svg viewBox="0 0 ${W} ${H}" fill="none" stroke-linecap="round" aria-hidden="true"><path d="${all}" stroke="#DDE2E9" stroke-width="24"/>${upTo>=0?`<path d="${path(Math.min(upTo,n-1))}" stroke="#E3969B" stroke-width="24"/>`:''}<path d="${all}" stroke="#fff" stroke-width="2.500" stroke-dasharray="7 9"/></svg>`;
+  stops.forEach((s,i)=>{const [x,y]=at(i),z=size*(s.big||1);h+=`<button type="button" class="stop ${s.c}" ${s.a} aria-label="${s.l}" style="left:${x/W*100}%;top:${y/H*100}%;width:${z/W*100}%;aspect-ratio:1">${s.t}</button>`});
+  if(pinAt>=0&&pinAt<n){const [x,y]=at(pinAt);h+=`<span class="pin" style="left:${x/W*100}%;top:${(y-size*.36)/H*100}%;width:${cell*.4/W*100}%"><img src="${CAPT}" alt=""></span>`}
+  return h+'</div>';
+}
+function badges(list,val,unit,was){
+  const next=list.find(b=>val<b[0]);
+  put('badges',`<h2>Your badges</h2><p>${next?`<b style="color:#141A26">${R1(next[0]-val)} more ${unit==='km'?'km':next[0]-val===1?'run':'runs'}</b> to “${next[1]}”.`:'All of them. Every single one.'}</p><div class="bdg">`+list.map(b=>{const on=val>=b[0],isN=b===next,p=Math.min(1,val/b[0])*213.6;
+    return `<div class="${on&&was<b[0]?'new':''}"><svg viewBox="0 0 80 80" role="img" aria-label="${b[1]}: ${on?'earned':'not yet'}"><circle cx="40" cy="40" r="34" fill="${on?'#B3262F':'#F1F3F6'}"/><circle cx="40" cy="40" r="34" fill="none" stroke="${on?'#E9A400':'#DDE2E9'}" stroke-width="6"/>${isN&&p?`<circle cx="40" cy="40" r="34" fill="none" stroke="#E9A400" stroke-width="6" stroke-linecap="round" stroke-dasharray="${p} 999" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="${on?42:47}" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="${b[0]>99?20:25}" fill="${on?'#fff':'#6A727D'}">${b[0]}</text>${on?'<path d="m33 54 5 5 10-10" fill="none" stroke="#FFD25E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>${b[1]}<small>${on?'Earned':b[0]+(unit==='km'?' km':b[0]===1?' run':' runs')}</small></div>`}).join('')+'</div>');
+}
+const BD={30:[[1,'First step'],[3,'Warmed up'],[7,'One full week'],[15,'Halfway'],[21,'Locked in'],[30,'All 30']],80:[[1,'First step'],[7,'One full week'],[20,'Locked in'],[40,'Halfway'],[60,'Unstoppable'],[80,'All 80']],w:[[10,'First 10'],[21,'Half marathon'],[42,'Marathon'],[100,'Three digits'],[260,'Halfway'],[520,'The full 520']]};
+const earned=(l,v)=>l.filter(b=>v>=b[0]).pop();
+let wasVal=null; // so only a badge earned just now pops
 const editable=(i,n)=>i>=0&&i<n&&i<=st.t&&i>=st.t-1;
-
-function stat(label,val,sub){return `<div class="card st" style="flex:1 1 100px;padding:20px 22px"><p class="lbl">${label}</p><div class="num">${val}</div>${sub?`<p class="note" style="margin-top:6px">${sub}</p>`:''}</div>`}
 
 function header(c){
   const first=runner.name.split(' ')[0];
   $('who').innerHTML=`<span>${esc(first)}</span><a ${/^https?:\/\//i.test(runner.strava)?'':'hidden '}href="${esc(runner.strava)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:#FC4C02;text-decoration:none">Strava ↗</a>`;
   $('hchal').textContent=c.name+(runner.bib?' · Virtual bib '+runner.bib:'');
   const gw=$('wagroup');if(gw){gw.hidden=!runner.group;if(runner.group)gw.querySelector('a').href=runner.group;}
-  const t=st.t;
+  const t=st.t,ran=(+st.ticks[t]||+st.km[t])>0;
   if(t<0){$('hgreet').textContent='Almost time, '+first+'.';$('hsub').textContent='Your board opens on Friday 1 January. Lace up.';}
   else if(t>=c.n){$('hgreet').textContent='You showed up, '+first+'.';$('hsub').textContent=/^yes/i.test(runner.approved)?'Approved! You finished as a Chaser and earned your Chasers finisher medal.':/^no/i.test(runner.approved)?'The Chasers team couldn\'t approve this challenge. Message us on WhatsApp if you think that\'s wrong.':'The challenge is over. Your board is with the Chasers team for approval.';}
-  else{$('hgreet').textContent='Keep chasing, '+first+'.';$('hsub').textContent=c.type==='daily'?`Day ${t+1} of ${c.n}. 3 km, every day.`:`${blockOf(t).name} · ${fmt(blockOf(t).s)} to ${fmt(blockOf(t).e)}.`;}
+  else{$('hgreet').textContent=ran?'Keep chasing, '+first+'.':t===0?'Day 1. Let\'s go, '+first+'!':'Ready to chase, '+first+'?';$('hsub').textContent='';}
+  $('hsub').hidden=!$('hsub').textContent;
   renderRaces(c);
 }
 function renderRaces(c){
@@ -181,65 +305,54 @@ function renderRaces(c){
 const blockOf=i=>BLOCKS.find(b=>i>=b.s&&i<=b.e)||BLOCKS[BLOCKS.length-1];
 
 /* ---------- Daily 3K ---------- */
+const over=()=>`<div class="dn"><i>${TICK}</i><span><b>${/^yes/i.test(runner.approved)?'Approved. You did it!':'With the Chasers team'}</b>${/^yes/i.test(runner.approved)?'Your Chasers finisher medal is earned.':'We\'re checking your board against Strava and will email you the result.'}</span></div>`;
 function renderDaily(c){
   const n=c.n,t=st.t,last=Math.min(t,n-1);
   let done=0,missed=[];
-  for(let i=0;i<n;i++){if(st.ticks[i])done++;else if(i<t-1&&i<n)missed.push(i)}
+  for(let i=0;i<n;i++){if(st.ticks[i])done++;else if(i<t-1)missed.push(i)}
   let streak=0;for(let i=(st.ticks[last]?last:last-1);i>=0&&st.ticks[i];i--)streak++;
-  const left=Math.max(0,n-Math.max(t+1,0));
-  $('stats').innerHTML=stat('Days done',`${done}<span style="font-size:.5em;color:#8A8A90">/${n}</span>`,`<span class="bar" style="display:block;margin-top:4px"><i style="width:${done/n*100}%"></i></span>`)+stat('Current streak',streak,streak?'days in a row':'tick today to start one')+stat('Days left',left,t>=n?'challenge over':`finish ${fmt(n-1)}`);
+  const left=Math.max(0,n-Math.max(t,0)-(st.ticks[t]?1:0)),on=!!st.ticks[t],B=BD[n],live=t>=0&&t<n,party=partyFor===t&&on;
+  const nb=wasVal!==null&&done>wasVal&&B.find(b=>b[0]===done);
+  const line=t<0?'I\'m warming up already.':t>=n?'What a road that was!':nb?`New badge: ${nb[1]}!`:on?AFTER[t%AFTER.length]:t===0?'Day 1! Let\'s take the first step.':BEFORE[t%BEFORE.length];
+  let h=`<div class="top">${ring('today',done/n,done,`of ${n} days`)}${capt(line,party)}</div>
+<div class="chips">${chip(FLAME+streak,'day streak')}${chip(done*3+(done?'+':''),'km run')}${chip(left,left===1?'day to go':'days to go')}</div>`;
+  if(t<0)h+=`<p class="tip">Your road opens on Friday 1 January. ${-t} day${-t>1?'s':''} to go.</p>`;
+  else if(live)h+=on?`<div class="dn"><i>${TICK}</i><span><b>Done today</b>${t+1<n?`Next: Day ${t+2}, tomorrow.`:'That was the last one!'}</span><button type="button" id="undo" aria-label="Undo today's tick">Undo</button></div>`
+    :`<button type="button" id="tickToday" class="go">I ran 3 km today</button>`;
+  else if(st.ticks[n-1]||t>n)h+=over();
+  if(t>0&&t<=n&&!st.ticks[t-1])h+=`<button type="button" id="tickYest" class="yd">Forgot yesterday? Tick ${fmt(t-1)}</button>`;
+  if(live&&RACES[t])h+=`<p class="tip"><b>Race day: ${RACES[t].n}. It counts!</b></p>`;
+  else if(live&&!on)h+=`<p class="tip">Day ${t+1} · one run of 3 km or more, on Strava</p>`;
+  if(put('today',h)){
+    const q=(id,i)=>{const e=$(id);if(e)e.onclick=()=>toggle(i,n)};q('tickToday',t);q('undo',t);q('tickYest',t-1);
+  }
+  put('alert',missed.length&&t<n?`<div class="warn"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b> The full challenge can't be completed now, but your road isn't over. Every run still adds to your days, km and badges.</div>`:'');
 
-  const tc=$('today');
-  if(t<0){tc.innerHTML=`<p class="lbl" style="color:#5B6470">Day 1</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Friday 1 January</h2><p class="note" style="color:#5B6470">Starts in ${-t} day${-t>1?'s':''}.</p>`}
-  else if(t>=n){tc.innerHTML=`<p class="lbl" style="color:#5B6470">Status</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Waiting for approval</h2><p class="note" style="color:#5B6470">The Chasers team is checking your board against Strava. We'll email you the result.</p>`}
-  else{
-    const on=!!st.ticks[t];
-    tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
-<div><p class="lbl" style="color:#5B6470">Today · ${fmt(t,{weekday:'long',day:'numeric',month:'long'})}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(30px,4vw,44px)">Day ${t+1} of ${n}</h2>${RACES[t]?`<p style="margin:8px 0 0;font-weight:800;color:${RACES[t].c}">Race day: ${RACES[t].n}. It counts!</p>`:''}</div>
-<button id="tickToday" class="pill" style="min-height:60px;font-size:17px;padding:0 28px;background:${on?'#F5F5F3':'#B3262F'};color:${on?'#141A26':'#fff'}">${on?'✓ Done today · tap to undo':'I ran 3 km today'}</button></div>
-${t>0&&!st.ticks[t-1]?`<p class="note" style="color:#A87A00;font-weight:700">Forgot yesterday? Tick ${fmt(t-1)} below before midnight tonight.</p>`:'<p class="note" style="color:#5B6470">One continuous run of 3 km or more, recorded on Strava.</p>'}`;
-    $('tickToday').onclick=()=>toggle(t,n);
-  }
-  $('alert').innerHTML=missed.length&&t<n?`<div class="card" style="border:2px solid #B3262F"><b>You missed ${missed.length===1?fmt(missed[0]):missed.length+' days'}.</b><p class="note">Missed days can't be ticked any more, so this challenge can't be completed. Keep going: every day you run still counts in your total.</p></div>`:'';
-
-  let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="ls" style="margin:0;font-size:30px">Your ${n}-day board</h2><p class="note" style="margin:0">Tap today or yesterday to tick it.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:#47474D">${legend('#B3262F','#B3262F','Done')}${legend('#fff','#141A26','Can tick')}${legend('#F5F5F3','#E4E4E2','Missed')}${legend('#EAF6D8','#8BC53F','Green Noida HM')}${legend('#FFEBD1','#FF8A00','Chase Delhi HM')}</div>`;
-  const months=[['January',0,30],['February',31,58],['March',59,89]];
-  for(const [m,a,b] of months){
-    if(a>=n)break;
-    h+=`<p class="lbl" style="margin:22px 0 10px">${m}</p><div class="tiles" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">`;
-    for(let i=a;i<=Math.min(b,n-1);i++)h+=tile(i,n);
-    h+='</div>';
-  }
-  const after=Object.keys(RACES).map(Number).filter(i=>i>=n);
-  if(after.length){
-    h+=`<p class="lbl" style="margin:26px 0 10px">Race days after your challenge</p><div style="display:flex;flex-wrap:wrap;gap:8px">`+after.map(i=>{const r=RACES[i];
-      return `<a href="${r.url}" target="_blank" rel="noopener" aria-label="${r.full}, ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="text-decoration:none;min-width:150px;height:64px;border-radius:12px;border:3px solid ${r.c};background:${r.bg};color:${r.fg};display:flex;align-items:center;gap:12px;padding:0 14px"><b style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;line-height:1;color:#141A26">${fmt(i,{day:'numeric',month:'short'})}</b><span style="font-size:12px;font-weight:800;line-height:1.25">${r.n}<br><span style="font-weight:600">${fmt(i,{weekday:'short'})} · register ↗</span></span></a>`}).join('')+'</div>';
-  }
-  $('board').innerHTML=h;
-  $('board').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>toggle(+b.dataset.i,n));
+  const legs=[['January',0,30],['February',31,58],['March',59,89]].filter(l=>l[1]<n).map(([m,a,b])=>[m,a,Math.min(b,n-1)]);
+  const cur=Math.max(0,legs.findIndex(l=>last<=l[2])),draw=([m,a,b])=>{const s=[];for(let i=a;i<=b;i++)s.push(stop(i,n));return road(s,5,64,75,47,Math.min(t,b)-a,live&&t>=a&&t<=b?t-a:-1)};
+  let r=`<h2>Your road${missed.length?'':' to the medal'}</h2><p>${done?`${done} stop${done>1?'s':''} behind you.`:'Every run moves you one stop.'} Tap today or yesterday to tick it.</p>`;
+  if(legs.length>1)r+=`<p class="lbl" style="margin-top:16px">${legs[cur][0]}</p>`;
+  r+=draw(legs[cur]);
+  legs.forEach((l,i)=>{if(i===cur)return;let d=0;for(let j=l[1];j<=l[2];j++)if(st.ticks[j])d++;r+=`<details class="leg"><summary>${l[0]}<span>${i<cur?`${d} of ${l[2]-l[1]+1} done`:`${l[2]-l[1]+1} stops${i===legs.length-1?' · finish':''}`}</span></summary>${draw(l)}</details>`});
+  if(put('board',r))$('board').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>toggle(+b.dataset.i,n));
+  badges(B,done,'run',wasVal===null?done:wasVal);wasVal=done;
 }
-function legend(bg,bd,t){return `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:4px;background:${bg};border:2px solid ${bd}"></i>${t}</span>`}
-function tile(i,n){
-  const t=st.t,on=!!st.ticks[i],ed=editable(i,n),fut=i>t,miss=!on&&i<t-1,race=RACES[i];
-  let bg='#F5F5F3',fg='#141A26',bd='#E4E4E2',op=1,mark='';
-  if(on){bg='#B3262F';fg='#fff';bd='#B3262F';mark='✓'}
-  else if(ed){bg='#fff';bd='#141A26'}
-  else if(miss){fg='#A8A8AE';mark='✕'}
-  else if(fut){op=.55}
-  if(race){bd=race.c;if(!on){bg=race.bg;fg=race.fg;op=1}}
-  const today=i===t?'box-shadow:0 0 0 3px #A87A00;':'';
-  const lab=`${fmt(i,{weekday:'long',day:'numeric',month:'long'})}, day ${i+1}${on?', done':ed?', can tick':miss?', missed':''}${race?', '+race.n:''}`;
-  return `<button type="button" ${ed?`data-i="${i}"`:'disabled'} aria-label="${lab}" aria-pressed="${on}" style="height:64px;border-radius:12px;border:${race?3:2}px solid ${bd};background:${bg};color:${fg};opacity:${op};${today}cursor:${ed?'pointer':'default'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
-<b style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;line-height:1">${new Date(S+i*DAY).getUTCDate()}</b><span style="font-size:${race?10:11}px;font-weight:${race?900:700};opacity:${race?1:.8}">${race?(mark?mark+' ':'')+race.s:(mark||fmt(i,{weekday:'short'}))}</span></button>`;
+function stop(i,n){
+  const t=st.t,on=!!st.ticks[i],ed=editable(i,n),miss=!on&&i<t-1,race=RACES[i],fin=i===n-1,d=new Date(S+i*DAY).getUTCDate();
+  const c=[on?'d':miss?'m':ed?'o':'',i===t?'n':'',race?(i===30?'gn':'cd'):'',fin?'f':''].join(' ');
+  return {c:c,big:fin?1.18:1,a:ed?`data-i="${i}" aria-pressed="${on}"`:'disabled',l:`${fmt(i,{weekday:'long',day:'numeric',month:'long'})}, day ${i+1}${on?', done':ed?', can tick':miss?', missed':''}${race?', '+race.n:''}`,
+    t:`<b>${d}</b><small>${race?race.s:fin?'Finish':on?'✓':miss?'missed':fmt(i,{weekday:'short'})}</small>`};
 }
 function toggle(i,n){
   if(!editable(i,n))return;
-  st.ticks[i]=!st.ticks[i];
-  const on=st.ticks[i];
-  toast(on?`Day ${i+1} ticked. Keep chasing!`:`Day ${i+1} unticked.`);
+  const on=st.ticks[i]=!st.ticks[i];
+  partyFor=on?i:-1;
+  let done=0;for(const k in st.ticks)if(st.ticks[k])done++;
+  const nb=on&&BD[n].find(b=>b[0]===done);
+  toast(nb?`New badge: ${nb[1]}!`:on?`Day ${i+1} ticked. Keep chasing!`:`Day ${i+1} unticked.`);
   render();
-  save(i,on?1:0,()=>{st.ticks[i]=!on;render();});
+  if(on)burst(i===st.t?document.querySelector('#today .cpt img'):document.querySelector(`#board [data-i="${i}"]`));
+  save(i,on?1:0,()=>{st.ticks[i]=!on;partyFor=-1;render();});
 }
 let saves=0,saving=0,saved_=()=>{};
 function save(i,v,undo){
@@ -259,56 +372,46 @@ function load(data){
 
 /* ---------- 50K Weeks ---------- */
 function blockSum(b){let km=0,days=0;for(let i=b.s;i<=b.e;i++){const v=+st.km[i]||0;km+=v;if(v>=RUN_MIN)days++}return{km:Math.round(km*10)/10,days}}
-function blockState(b){
-  const s=blockSum(b),ok=s.km>=b.km&&s.days>=b.days,t=st.t;
-  if(t<b.s)return['Upcoming','#8A8A90','#F5F5F3'];
-  if(ok)return['Done','#fff','#B3262F'];
-  if(t>b.e+1)return['Short','#B3262F','#FCEBEB'];
-  if(t===b.e+1)return['Closes tonight','#141A26','#A87A00'];
-  return['In progress','#141A26','#A87A00'];
-}
 function renderWeekly(c){
-  const t=st.t,cur=t<0?BLOCKS[0]:t>72?BLOCKS[10]:blockOf(t);
-  let total=0,doneB=0;BLOCKS.forEach(b=>{const s=blockSum(b);total+=s.km;if(s.km>=b.km&&s.days>=b.days)doneB++});
-  total=Math.round(total*10)/10;
-  $('stats').innerHTML=stat('Total km',`${total}<span style="font-size:.5em;color:#8A8A90">/520</span>`,`<span class="bar" style="display:block;margin-top:4px"><i style="width:${Math.min(100,total/520*100)}%"></i></span>`)+stat('Blocks done',`${doneB}<span style="font-size:.5em;color:#8A8A90">/11</span>`,'kick-off + 10 weeks')+stat('Race day',t<72?`${72-Math.max(t,0)} days`:'Done','Chase Delhi · finish line');
-
-  const s=blockSum(cur);
-  const tc=$('today');
-  if(t<0){tc.innerHTML=`<p class="lbl" style="color:#5B6470">Kick-off</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Fri 1 – Sun 3 January</h2><p class="note" style="color:#5B6470">Run all three days, 20 km in total. Starts in ${-t} day${-t>1?'s':''}.</p>`}
-  else if(t>72){tc.innerHTML=`<p class="lbl" style="color:#5B6470">Status</p><h2 class="ls" style="margin:8px 0 0;font-size:34px">Waiting for approval</h2><p class="note" style="color:#5B6470">The Chasers team is checking your board against Strava. We'll email you the result.</p>`}
-  else{
-    let days='';
-    const first=(t-1>=0&&t-1<cur.s)?t-1:cur.s;
-    for(let i=first;i<=cur.e;i++){
-      const ed=editable(i,73),v=st.km[i],race=RACES[i],fut=i>t;
-      days+=`<label style="flex:1 1 92px;display:flex;flex-direction:column;gap:6px;background:${i===t?'#1F1F22':'transparent'};border:1.5px solid ${race?race.c:'#D5D9E0'};border-radius:14px;padding:10px;opacity:${fut?.5:1}">
-<span style="font-size:13px;font-weight:700;color:${i===t?'#A87A00':'#A8A8AE'}">${i===t?'Today':fmt(i,{weekday:'short'})} ${new Date(S+i*DAY).getUTCDate()}${i<cur.s?` · ${blockOf(i).name}`:''}</span>
-<span style="display:flex;align-items:baseline;gap:4px"><input type="number" inputmode="decimal" min="0" max="60" step="0.1" data-i="${i}" ${ed?'':'disabled'} value="${v?v:''}" placeholder="${fut?'–':'0'}" aria-label="Km on ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}" style="width:100%;min-height:44px;border-radius:10px;border:1.5px solid ${ed?'#F5F5F3':'#2A2A2E'};background:${ed?'#fff':'transparent'};color:${ed?'#141A26':'#F5F5F3'};font:800 20px 'Plus Jakarta Sans',sans-serif;padding:0 8px"><small style="color:${i===t?'#C4C4C9':'#5B6470'}">km</small></span>
-${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</span>`:''}</label>`;
-    }
-    tc.innerHTML=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline"><div><p class="lbl" style="color:#5B6470">${cur.name} · ${fmt(cur.s)} – ${fmt(cur.e)}</p><h2 class="ls" style="margin:8px 0 0;font-size:clamp(28px,4vw,40px)">${s.km} / ${cur.km} km</h2></div><p style="margin:0;font-weight:800">${s.days} / ${cur.days} run days</p></div>
-<div class="bar" style="margin:14px 0 6px;background:#E1E4E9"><i style="width:${Math.min(100,s.km/cur.km*100)}%"></i></div>
-<div class="bar" style="height:6px;margin-bottom:18px;background:#E1E4E9"><i style="width:${Math.min(100,s.days/cur.days*100)}%;background:#141A26"></i></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px">${days}</div>
-<p class="note" style="color:#5B6470">Enter today's or yesterday's km. A day counts as a run day from ${RUN_MIN} km. ${cur.km-s.km>0?`<b style="color:#141A26">${Math.round((cur.km-s.km)*10)/10} km to go this ${cur.name==='Kick-off'?'kick-off':'week'}.</b>`:'<b style="color:#F5F5F3">Target hit. Nice.</b>'}</p>`;
-    tc.querySelectorAll('input[data-i]').forEach(inp=>inp.onchange=()=>{
-      const i=+inp.dataset.i,old=st.km[i],v=Math.round(Math.max(0,Math.min(60,parseFloat(inp.value)||0))*10)/10;st.km[i]=v;
-      toast(v?`${v} km logged for ${fmt(i)}.`:'Cleared.');render();
-      save(i,v,()=>{st.km[i]=old;render();});});
+  const t=st.t,cur=t<0?BLOCKS[0]:t>72?BLOCKS[10]:blockOf(t),ok=b=>{const s=blockSum(b);return s.km>=b.km&&s.days>=b.days};
+  const total=R1(BLOCKS.reduce((a,b)=>a+blockSum(b).km,0)),s=blockSum(cur),hit=ok(cur),v=+st.km[t]||0,live=t>=0&&t<=72,togo=R1(Math.max(0,cur.km-s.km)),dl=Math.max(0,cur.days-s.days);
+  const nb=wasVal!==null&&total>wasVal&&BD.w.filter(b=>b[0]>wasVal&&b[0]<=total).pop();
+  const line=t<0?'I\'m warming up already.':t>72?'What a road that was!':nb?`New badge: ${nb[1]}!`:hit?`${cur.name} done. Superb!`:v?AFTER[t%AFTER.length]:t===0?'Day 1! Let\'s take the first step.':BEFORE[t%BEFORE.length].replace('3 km. Less','One easy run. Less');
+  let h=`<div class="top">${ring('today',s.km/cur.km,s.km,`of ${cur.km} km`,String(s.km).length>3)}${capt(line,partyFor===t&&v>0)}</div>
+<div class="chips">${chip(`${s.days}/${cur.days}`,'run days')}${chip(total,'km in total')}${chip(BLOCKS.filter(ok).length+'/11','stages done')}</div>`;
+  if(t<0)h+=`<p class="tip">Kick-off is Fri 1 to Sun 3 January: run all three days, 20 km in total.</p>`;
+  else if(live||t===73){
+    const f=(i,today)=>editable(i,73)?`<label class="${today?'td':''}${t===0||t===73?' one':''}">${today?'Today':'Yesterday'}, ${fmt(i)}${i<cur.s?` · ${blockOf(i).name}`:''}<span><input type="number" inputmode="decimal" enterkeyhint="done" min="0" max="60" step="0.1" data-i="${i}" value="${st.km[i]||''}" placeholder="0" aria-label="Km on ${fmt(i,{weekday:'long',day:'numeric',month:'long'})}">km</span></label>`:'';
+    h+=`<div class="km">${f(t-1)}${f(t,1)}</div>`;
+    if(live){h+=`<button type="button" id="logKm" class="go">${v?'Update my km':'Log my km'}</button><p class="tip">${hit?`<b>${cur.name}: target hit.</b> Anything more is a bonus.`:`<b>${togo?togo+' km':''}${togo&&dl?' and ':''}${dl?dl+' run day'+(dl>1?'s':''):''} to go</b> in ${cur.name==='Kick-off'?'the kick-off':cur.name.toLowerCase()}. A run day is ${RUN_MIN} km or more.`}</p>`;
+      const mx=Math.max(10,...Array.from({length:cur.e-cur.s+1},(_,j)=>+st.km[cur.s+j]||0));h+='<div class="wk">';
+      for(let i=cur.s;i<=cur.e;i++){const x=+st.km[i]||0;h+=`<div class="${i===t?'t':''}"><em>${x||''}</em><i><u style="height:${x/mx*100}%"></u></i>${i===t?'Today':fmt(i,{weekday:'short'})}</div>`}
+      h+='</div>';}
+  }else h+=over();
+  if(put('today',h)){
+    $('today').querySelectorAll('input').forEach(inp=>{
+      inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+      inp.onchange=()=>{
+        const i=+inp.dataset.i,old=st.km[i],v=R1(Math.max(0,Math.min(60,parseFloat(inp.value)||0)));inp.value=v||'';if((+old||0)===v)return;
+        st.km[i]=v;partyFor=v?i:-1;const y=inp.getBoundingClientRect().top;
+        toast(v?`${v} km logged for ${fmt(i)}.`:'Cleared.');render();if(v&&y)burst(document.querySelector('#today .cpt img'));
+        save(i,v,()=>{st.km[i]=old;partyFor=-1;render();});}});
+    const g=$('logKm');if(g)g.onclick=()=>{const q=$('today').querySelector('.td input');if(document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur();else q.focus()};
   }
-  const short=BLOCKS.filter(b=>t>b.e+1&&!(blockSum(b).km>=b.km&&blockSum(b).days>=b.days));
-  $('alert').innerHTML=short.length&&t<=72?`<div class="card" style="border:2px solid #B3262F"><b>${short.map(b=>b.name).join(', ')} came up short.</b><p class="note">Kilometres don't carry over, so this challenge can't be completed. Keep going: your km still count in your total.</p></div>`:'';
+  const short=BLOCKS.filter(b=>t>b.e+1&&!ok(b)),cl=BLOCKS.find(b=>t===b.e+1&&!ok(b));let a='';
+  if(cl){const q=blockSum(cl),k=R1(Math.max(0,cl.km-q.km)),d=Math.max(0,cl.days-q.days);a+=`<div class="warn"><b>${cl.name} closes at midnight.</b> You're ${k?k+' km':''}${k&&d?' and ':''}${d?d+' run day'+(d>1?'s':''):''} short. Ran yesterday? Add it above now.</div>`}
+  if(short.length&&t<=72)a+=`<div class="warn"${a?' style="margin-top:10px"':''}><b>${short.map(b=>b.name).join(', ')} came up short.</b> The full challenge can't be completed now, but your road isn't over. Every km still adds to your total and badges.</div>`;
+  put('alert',a);
 
-  let rows='';
-  for(const b of BLOCKS){
-    const x=blockSum(b),[lab,fg,bg]=blockState(b),race=Object.keys(RACES).find(r=>r>=b.s&&r<=b.e);
-    rows+=`<div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid #EDEDEA;${b===cur?'font-weight:700':''}">
-<b style="flex:0 0 84px">${b.name}</b><span style="flex:1 1 120px;font-size:14px;color:#47474D">${fmt(b.s,{day:'numeric',month:'short'})} – ${fmt(b.e,{day:'numeric',month:'short'})}${race?`<br><small style="color:${RACES[race].c};font-weight:800">${RACES[race].n}</small>`:''}</span>
-<span style="flex:1 1 150px;font-size:14px">${t<b.s?`${b.km} km`:`${x.km} / ${b.km} km · ${x.days}/${b.days} days`}</span>
-<span style="font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;color:${fg};background:${bg};white-space:nowrap">${lab}</span></div>`;
+  const st_=BLOCKS.map((b,i)=>{const x=blockSum(b),o=ok(b),now=b===cur&&live,past=t>b.e+1&&!o,race=Object.keys(RACES).find(r=>r>=b.s&&r<=b.e&&r<72),name=i?'W'+i:'Start',pc=Math.min(100,x.km/b.km*100);
+    return {c:[o?'d':past?'m':now?'o':'',now?'n':'',race?'gn':''].join(' '),big:1,a:`data-b="${i}"`+(!o&&pc&&!past?` data-p="${pc}"`:''),l:`${b.name}, ${fmt(b.s)} to ${fmt(b.e)}`,t:`<b>${name}</b><small>${o?'✓ '+x.km:t<b.s?b.km+' km':x.km+'/'+b.km}</small>`}});
+  st_.push({c:'f'+(t>72?' d':''),big:1.12,a:'data-b="11"',l:'Finish, Chase Delhi Half Marathon, Sunday 14 March',t:'<b>Finish</b><small>14 Mar</small>'});
+  const say=i=>{if(i===11)return'<b>Finish line: Chase Delhi HM.</b> Sunday 14 March, Dwarka, Delhi. The last day of Week 10.';const b=BLOCKS[i],x=blockSum(b),rc=Object.keys(RACES).find(r=>r>=b.s&&r<=b.e);return`<b>${b.name}:</b> ${fmt(b.s)} to ${fmt(b.e)}. ${t<b.s?`${b.km} km and ${b.days} run days.`:`${x.km} of ${b.km} km, ${x.days} of ${b.days} run days.`}${rc?` ${RACES[rc].n} is on ${fmt(+rc)}.`:''}`};
+  const ci=BLOCKS.indexOf(cur);
+  if(put('board',`<h2>Your road${short.length?'':' to the medal'}</h2><p>A 3-day kick-off, then 10 weeks of 50 km and 5 run days. Tap any stop.</p>${road(st_,4,80,96,63,t<0?-1:ci,live?ci:-1)}<p class="cap" id="cap2">${say(ci)}</p>`)){
+    $('board').querySelectorAll('.stop').forEach(b=>{b.style.cursor='pointer';b.onclick=()=>$('cap2').innerHTML=say(+b.dataset.b);if(b.dataset.p)b.style.background=`linear-gradient(0deg,#F6CDD0 ${b.dataset.p}%,#fff ${b.dataset.p}%)`});
   }
-  $('board').innerHTML=`<h2 class="ls" style="margin:0 0 6px;font-size:30px">Your weeks</h2><p class="note" style="margin:0 0 6px">Weeks run Monday to Sunday. Each needs ${50} km and ${5} run days.</p>${rows}`;
+  badges(BD.w,total,'km',wasVal===null?total:wasVal);wasVal=total;
 }
 
 function render(){const c=CH[st.ch];header(c);c.type==='daily'?renderDaily(c):renderWeekly(c);pulse(c)}
@@ -322,15 +425,16 @@ function myStatus(c){
   return 'ontrack';
 }
 function pulse(c){
-  if(!STATS||!window.CGPulse)return;
-  const g=(STATS.by||{})[c.name]||{},me=myStatus(c),ot=g.ontrack||0;
+  const el=$('pulse');if(!STATS||!STATS.ok||typeof STATS.joined!=='number'||st.t<0){el.hidden=true;return}
+  const g=(STATS.by||{})[c.name]||{},me=myStatus(c),ot=g.ontrack||0,j=STATS.joined,mine=+st.ticks[st.t]>0||st.ticks[st.t]===true||+st.km[st.t]>0,ran=Math.min(j,Math.max(STATS.ranToday||0,mine?1:0));
   let line='';
-  if(st.t<0)line=`You're one of ${STATS.joined} Chasers starting on Friday 1 January.`;
-  else if(st.t>=c.n)line='The challenge is over. Here\'s how the whole pack did.';
-  else if(me==='ontrack')line=ot>1?`You're one of ${ot} Chasers on track in ${c.name}. Keep it going.`:`You're on track in ${c.name}. Keep it going.`;
-  else if(me==='late')line=`You haven't logged ${c.type==='daily'?'yesterday':'last week'} yet. Log it before midnight to stay with the ${ot} Chasers on track.`;
-  else if(me==='missed')line=`${(g.missed||0)+(g.dropped||0)} Chasers have missed a day too. Keep going: every run still counts.`;
-  CGPulse.render($('pulse'),Object.assign({},STATS,{today:st.t}),{mine:c.name,line:line});
+  if(st.t>=c.n)line='The challenge is over. Thank you for running it together.';
+  else if(me==='ontrack')line=ot>1?`${ot} Chasers are on track in ${c.name}. You're one of them.`:`You're on track in ${c.name}.`;
+  else if(me==='late')line=`${ot} Chasers are on track. Log ${c.type==='daily'?'yesterday':'last week'} before midnight to stay with them.`;
+  else line=`${(g.missed||0)+(g.dropped||0)||'Other'} Chasers have missed a day too. Keep going with them.`;
+  let d='';for(let i=0;i<j;i++)d+=`<i class="${mine&&!i?'me':i<ran?'r':''}"></i>`;
+  el.hidden=false;
+  put('pulse',`<h2>${ran?`${ran} of ${j} Chasers ran today`:'Nobody has logged yet today. Be the first!'}</h2><div class="dots" aria-hidden="true">${d}</div><p>Each dot is one Chaser. ${mine?'The gold one is you.':'Log your run and yours turns gold.'}</p><p class="l">${line}</p>`);
 }
 function demoStats(){
   const t=st.t,by={};const base={'Daily 3K · 30 days':61,'Daily 3K · 80 days':48,'50K Weeks':34};
@@ -347,8 +451,8 @@ const H=(t,p)=>`<h2 class="ls" style="margin:0;font-size:32px">${t}</h2><p class
 $('hgreet').textContent='Your challenge board';$('hsub').textContent='Tick off your runs and watch your progress.';
 if(DEMO){
   $('demo').hidden=false;
-  $('dch').onchange=e=>{st.ch=e.target.value;render()};
-  $('ddate').onchange=e=>{if(!e.target.value)return;st.t=idx(e.target.value);seed();STATS=demoStats();render()};
+  $('dch').onchange=e=>{st.ch=e.target.value;wasVal=null;partyFor=-1;render()};
+  $('ddate').onchange=e=>{if(!e.target.value)return;st.t=idx(e.target.value);seed();STATS=demoStats();wasVal=null;partyFor=-1;render()};
   seed();STATS=demoStats();render();
 }else if(!API){
   gate(H('Boards open soon','Your personal board will be ready before Friday 1 January. We\'ll email you your private link.'),false);
@@ -380,7 +484,7 @@ if(DEMO){
       const put=()=>{const same=n===saves&&!saving;if(!same&&shown)res.data=shown.data;keep(res);show(res,same)};
       const a=document.activeElement; // don't redraw while a runner is typing km
       if(a&&a.tagName==='INPUT'&&$('app').contains(a))a.addEventListener('blur',()=>setTimeout(put,50),{once:true});else put();
-      if(window.CGPulse)CGPulse.load(API).then(s=>{if(s&&s.ok&&typeof s.joined==='number'){STATS=s;const b=document.activeElement;if(!(b&&b.tagName==='INPUT'&&$('app').contains(b)))render();}}).catch(()=>{});
+      fetch(API+'?action=stats').then(r=>r.json()).then(s=>{if(s&&s.ok&&typeof s.joined==='number'){STATS=s;const b=document.activeElement;if(!(b&&b.tagName==='INPUT'&&$('app').contains(b)))render();}}).catch(()=>{});
     }).catch(()=>{busy=false;if(shown)toast('No connection. Showing your last saved board.');else gate(H('We couldn\'t load your board','Check your internet, then <a href="" target="_self" style="color:inherit;font-weight:800">try again</a>.'),false)});
   };
   let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
