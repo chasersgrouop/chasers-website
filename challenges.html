@@ -17,11 +17,10 @@
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 /* Chasers Challenge 2027 · "Line" theme (approved 16 Dec 2026) */
-:root{--cc-black:#0B0B0C;--cc-white:#F5F5F3;--cc-red:#E30613;--cc-grey:#A8A8AE;--cc-radius-box:22px;--cc-radius-pill:999px;
-  --cc-head:'Plus Jakarta Sans',system-ui,sans-serif;--cc-body:'Inter',system-ui,sans-serif}
+:root{--cc-black:#FFFFFF;--cc-white:#141A26;--cc-red:#B3262F;--cc-grey:#5B6470;--cc-radius-box:22px;--cc-radius-pill:999px;--cc-head:'Plus Jakarta Sans',system-ui,sans-serif;--cc-body:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -29,18 +28,17 @@ body{margin:0;background:var(--cc-black);color:var(--cc-white);font-family:var(-
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 32px}
 .cc{position:relative;overflow:hidden;background:var(--cc-black);color:var(--cc-white);font-family:var(--cc-body)}
-.cc--light{background:var(--cc-white);color:var(--cc-black)}
+.cc--light{background:#F6F7F9;color:var(--cc-white)}
 .cc::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-60deg,transparent 0 58px,#ffffff0a 58px 60px)}
 .cc--light::before{background:repeating-linear-gradient(-60deg,transparent 0 58px,#0000000a 58px 60px)}
 .cc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 40% at 100% 0%,#E30613aa 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#9a9aa870 0%,transparent 70%);filter:blur(30px)}
 .cc--light::after{background:radial-gradient(45% 40% at 100% 0%,#E3061366 0%,transparent 70%),radial-gradient(45% 40% at 0% 100%,#0b0b0c30 0%,transparent 70%)}
 .cc>*{position:relative;z-index:1}
 /* faint race photos behind some sections (16 Dec, Abhishek: "10–15% visible, just through the shades") */
-.cc>.ph{position:absolute;inset:0;z-index:0;background:var(--ph) center/cover no-repeat;filter:grayscale(1) contrast(1.1);opacity:.17;pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%)}
-.cc>.ph.r{-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 60%),linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 15%,#000 60%),linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-composite:intersect}
+.cc>.ph{position:absolute;inset:0;z-index:0;background:var(--ph) center/cover no-repeat;filter:grayscale(1) contrast(1.1);opacity:.17;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#FFFFFF 22%,#FFFFFF 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#FFFFFF 22%,#FFFFFF 70%,transparent 100%)}
+.cc>.ph.r{-webkit-mask-image:linear-gradient(90deg,transparent 15%,#FFFFFF 60%),linear-gradient(180deg,transparent,#FFFFFF 25%,#FFFFFF 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 15%,#FFFFFF 60%),linear-gradient(180deg,transparent,#FFFFFF 25%,#FFFFFF 75%,transparent);mask-composite:intersect}
 .cc--light>.ph{opacity:.13;mix-blend-mode:multiply}
-@media (max-width:700px){.cc>.ph,.cc>.ph.r{opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%)}.cc--light>.ph,.cc--light>.ph.r{opacity:.12}}
+@media (max-width:700px){.cc>.ph,.cc>.ph.r{opacity:.16;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#FFFFFF 22%,#FFFFFF 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#FFFFFF 22%,#FFFFFF 70%,transparent 100%)}.cc--light>.ph,.cc--light>.ph.r{opacity:.12}}
 .sec{padding:84px 0}
 .cc-h{font-family:var(--cc-head);font-weight:800;letter-spacing:-.025em;line-height:1.06;margin:0}
 .cc-h--xl{font-size:clamp(48px,8vw,104px)}
@@ -50,33 +48,33 @@ a{color:inherit}
 .cc-u{position:relative;white-space:nowrap}
 .cc-u::after{content:"";position:absolute;left:0;right:-2%;bottom:-.08em;height:.11em;background:linear-gradient(90deg,var(--cc-red) 65%,transparent);transform:skewX(-30deg)}
 .cc-pill{display:inline-flex;align-items:center;gap:10px;border-radius:var(--cc-radius-pill);font-family:var(--cc-head);font-weight:700;white-space:nowrap;padding:.6em 1.1em .5em;font-size:16px;text-decoration:none}
-.cc-pill--red{background:var(--cc-red);color:#fff}
+.cc-pill--red{background:var(--cc-red);color:#FFFFFF}
 .cc-pill--line{border:2px solid #ffffff55}
 .cc--light .cc-pill--line{border-color:#0b0b0c55}
 .cc-pill--solid{background:var(--cc-white);color:var(--cc-black)}
-.cc--light .cc-pill--solid{background:var(--cc-black);color:var(--cc-white)}
-.cc-cta{display:inline-flex;align-items:center;border-radius:999px;background:var(--cc-red);color:#fff;font-family:var(--cc-head);font-weight:700;font-size:18px;padding:16px 28px 14px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.cc--light .cc-pill--solid{background:#141A26;color:#FFFFFF}
+.cc-cta{display:inline-flex;align-items:center;border-radius:999px;background:var(--cc-red);color:#FFFFFF;font-family:var(--cc-head);font-weight:700;font-size:18px;padding:16px 28px 14px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .cc-cta:hover{filter:brightness(1.1)}
 .cc-boxes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .cc-box{border-radius:var(--cc-radius-box);padding:22px 26px;border:2px solid #ffffff30;background:#ffffff0a;min-width:0}
 .cc--light .cc-box{border-color:#0b0b0c26;background:#0b0b0c08}
 .cc-box>b{display:block;font-family:var(--cc-head);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
 .cc-box>span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--cc-grey)}
-.cc--light .cc-box>span{color:#55555B}
+.cc--light .cc-box>span{color:#141A26}
 .cc-box.hot{border-color:var(--cc-red)}
 .cc-streak{display:flex;gap:6px}
 .cc-streak i{flex:1;height:44px;border-radius:3px;transform:skewX(-20deg);background:#ffffff26}
 .cc--light .cc-streak i{background:#0b0b0c22}
 .cc-streak i.on{background:var(--cc-red)}
 .cc-streak+small{display:block;margin-top:10px;font:600 14px var(--cc-body);color:var(--cc-grey)}
-.lead{font-size:19px;line-height:1.55;color:#D8D8DC;max-width:620px;margin:22px 0 0}
-.cc--light .lead{color:#3A3A40}
+.lead{font-size:19px;line-height:1.55;color:#141A26;max-width:620px;margin:22px 0 0}
+.cc--light .lead{color:#141A26}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .panel{border-radius:28px;padding:30px;border:2px solid #0b0b0c26;background:#ffffffb3;display:flex;flex-direction:column;gap:20px;min-width:0}
 .two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
 .kick{font-size:14px}
 .tag-mini{display:inline-block;margin-top:10px;font:700 12px var(--cc-head);letter-spacing:.02em;border-radius:999px;padding:4px 10px 3px;border:1.5px solid currentColor}
-.tag-mini.red{background:var(--cc-red);border-color:var(--cc-red);color:#fff}
+.tag-mini.red{background:var(--cc-red);border-color:var(--cc-red);color:#FFFFFF}
 .med{width:1.15em;height:1.15em;flex:none}
 /* countdown */
 .cd{display:flex;gap:18px}
@@ -88,8 +86,8 @@ a{color:inherit}
 .nav img{height:46px;width:auto;display:block}
 .cg-sublinks{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px;font-weight:500}
 .cg-sublinks a{text-decoration:none;padding:12px 0}
-.cg-sublinks a:hover{color:#fff}
-.cg-sublinks a.cur{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--cc-red)}
+.cg-sublinks a:hover{color:#141A26}
+.cg-sublinks a.cur{color:#141A26;font-weight:700;box-shadow:inset 0 -3px 0 var(--cc-red)}
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end;padding-top:40px;padding-bottom:84px}
 /* sticky bar */
 #jbar{position:fixed;top:0;left:0;right:0;z-index:20;background:#0B0B0Cf2;color:var(--cc-white);border-bottom:1px solid #ffffff1f;transform:translateY(-100%);transition:transform .25s ease;backdrop-filter:blur(6px)}
@@ -112,7 +110,7 @@ a{color:inherit}
 .weeks .cc-box span{font-size:14px;margin-top:4px}
 /* form (on dark) */
 label{font-size:14px;font-weight:600}
-input,select,textarea{min-height:54px;padding:0 16px;border-radius:14px;border:2px solid #ffffff30;background:#F5F5F3;color:#0B0B0C;font:inherit;font-size:16px;width:100%}
+input,select,textarea{min-height:54px;padding:0 16px;border-radius:14px;border:2px solid #ffffff30;background:#F6F7F9;color:#141A26;font:inherit;font-size:16px;width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--cc-red);outline-offset:1px}
 textarea{padding:14px 16px;line-height:1.5;resize:vertical}
 .f{display:flex;flex-direction:column;gap:8px;flex:1 1 240px;min-width:0}
@@ -120,11 +118,11 @@ textarea{padding:14px 16px;line-height:1.5;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 form>.f{flex:none}
 .opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #ffffff40;border-radius:var(--cc-radius-box);padding:16px 18px;cursor:pointer;flex:1 1 260px;background:#ffffff0a}
-.opt input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#E30613}
+.opt input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#B3262F}
 .opt b{display:block;font-family:var(--cc-head);font-weight:800;font-size:18px;letter-spacing:-.01em}
 .opt small{display:block;font-size:14px;color:var(--cc-grey);margin-top:2px;line-height:1.4}
 .opt.off{opacity:.35;cursor:not-allowed;border-style:dashed}
-.opt.on{background:var(--cc-white);color:var(--cc-black);border-color:var(--cc-white)}.opt.on small{color:#55555B}
+.opt.on{background:var(--cc-white);color:var(--cc-black);border-color:var(--cc-white)}.opt.on small{color:#141A26}
 .poster-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:center}
 .poster-pics{position:relative;display:flex;justify-content:center;align-items:flex-end;padding-right:12%}
 .poster-pics img{display:block;height:auto;border-radius:22px;box-shadow:0 24px 60px #0b0b0c40}
@@ -138,6 +136,10 @@ form>.f{flex:none}
 @media (max-width:340px){#jbar .in{padding:8px;gap:6px}#jbar .jr small{display:none}#jbar .jr b{font-size:12px}#jbar .jj{padding:9px 10px 7px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jbar{transition:none}}
 </style>
+<style id="cg-light">
+body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
+</style>
 </head>
 <body>
 
@@ -150,7 +152,7 @@ form>.f{flex:none}
 <header class="cc">
 <div class="ph r" aria-hidden="true" style="--ph:url(assets/photos/hero-start-mono.jpg)"></div>
 <nav class="w nav">
-<a href="index.html" aria-label="Chasers Group home"><img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup"></a>
+<a href="index.html" aria-label="Chasers Group home"><img src="assets/brand/cg-lockup-dark.png" alt="Chasers #ChasersGroup"></a>
 <div class="cg-sublinks">
 <a href="index.html#races">Races</a>
 <a href="results.html">Results</a>
@@ -173,7 +175,7 @@ form>.f{flex:none}
 <div class="cc-box" style="padding:26px 28px">
 <p style="margin:0 0 14px;font:700 15px var(--cc-head);color:var(--cc-grey)">Day 1 starts in</p>
 <div class="cd" id="cd" data-to="2027-01-01T00:00:00+05:30"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
-<div id="spots" hidden style="margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600"><span id="spots1"></span><span id="spots2" style="font-family:var(--cc-head);font-weight:800;color:#fff"></span></div><div style="height:8px;border-radius:4px;background:#ffffff26;margin-top:8px;overflow:hidden"><i id="spotsbar" style="display:block;height:100%;width:0;background:var(--cc-red)"></i></div></div>
+<div id="spots" hidden style="margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600"><span id="spots1"></span><span id="spots2" style="font-family:var(--cc-head);font-weight:800;color:#141A26"></span></div><div style="height:8px;border-radius:4px;background:#ffffff26;margin-top:8px;overflow:hidden"><i id="spotsbar" style="display:block;height:100%;width:0;background:var(--cc-red)"></i></div></div>
 <p style="margin:16px 0 0"><span class="cc-pill cc-pill--line" style="font-size:14px">Only 200 spots</span></p>
 </div>
 </section>
@@ -304,16 +306,16 @@ form>.f{flex:none}
 <div class="f"><label for="c-address">Address</label><textarea id="c-address" name="address" rows="3" autocomplete="street-address" required placeholder="House or flat, street, area, city, PIN code"></textarea></div>
 <div class="f"><label for="c-strava">Strava profile link</label><input id="c-strava" name="strava" type="url" inputmode="url" required placeholder="https://www.strava.com/athletes/12345678"><small>In the Strava app: tap your profile, then Share, then Copy link. Make sure your activities are visible to everyone.</small></div>
 <div class="f"><label for="c-cdhm">Are you running any of our events?</label><select id="c-cdhm" name="cdhm" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
-<label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5"><input type="checkbox" id="c-fit" style="width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#E30613"><span>I'm fit to take part, I've read the rules above, and I take part at my own risk.</span></label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5"><input type="checkbox" id="c-fit" style="width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#B3262F"><span>I'm fit to take part, I've read the rules above, and I take part at my own risk.</span></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
 <button type="submit" class="cc-cta">Join the challenge</button>
 <p id="jhint" style="margin:0;font-size:15px;color:var(--cc-grey)">Free to join. Your email app opens with your details. Press Send to confirm your spot.</p>
 </div>
-<p id="jerr" role="alert" style="margin:0;font-size:15px;font-weight:700;color:#FF6B74"></p>
+<p id="jerr" role="alert" style="margin:0;font-size:15px;font-weight:700;color:#B3262F"></p>
 </form>
 <div id="jok" hidden class="cc-box" style="max-width:980px;margin-top:30px;border-color:var(--cc-red);padding:28px 30px">
 <p id="jok1" class="cc-h" style="font-size:26px"></p>
-<p id="jok2" style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#D8D8DC"></p>
+<p id="jok2" style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#141A26"></p>
 <div class="pills" style="margin-top:20px;gap:12px"><a id="jboard" hidden href="#" class="cc-cta">Open my board →</a><a id="jgroup" hidden href="#" target="_blank" rel="noopener" class="cc-pill cc-pill--solid" style="font-size:17px">Join the WhatsApp group</a><a id="jposter" href="poster/challenge27/" class="cc-pill cc-pill--line" style="font-size:17px">Make my Challenge accepted poster</a></div>
 </div>
 </div>
@@ -354,7 +356,7 @@ form>.f{flex:none}
 
 <footer class="cc" style="border-top:1px solid #ffffff1f">
 <div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--cc-grey)">
-<img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup" style="width:170px;height:auto;display:block">
+<img src="assets/brand/cg-lockup-dark.png" alt="Chasers #ChasersGroup" style="width:170px;height:auto;display:block">
 <p style="margin:0">Show up. Keep chasing. · <a href="https://www.instagram.com/chasersgroup" target="_blank" rel="noopener" style="color:var(--cc-white)">@chasersgroup</a> · © 2026 Chasers Group</p>
 </div>
 </footer>

@@ -36,7 +36,8 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
   - a small Register tab that stays under the menu while scrolling, and a travelling race-colour line on the strap and that tab
   - a New Year greeting on every page (`assets/newyear.js`), which switches itself off after 7 Jan 2027
 - `event-management.html` keeps its own existing theme (Abhishek, 31 Dec).
-- The other pages (race pages, results, partners, training, challenge) will move to this theme one at a time, each previewed first.
+- Since 31 Dec 2026 every page except `event-management.html` uses this light theme (white background, Plus Jakarta Sans, navy text and buttons, dark lockup). Race pages keep their event look: the top section is a rounded panel in the race's deep colour with the race logo and bright accent, the rest of the page is white with the race colour for buttons, labels and prices. Race page banners use the homepage race posters (`assets/brand/race-*-2027.jpg`).
+- New pages and sections must follow this light theme. Never bring back the old dark navy/black page backgrounds.
 - The "Chasers Group website" Claude Design canvas is an older version from before 12 Dec. Never copy, sync or rebuild anything from it.
 - Show Abhishek a preview of every change, such as a private artifact or screenshots, and push to `main` only after he says go.
 

@@ -20,15 +20,15 @@
 <meta name="apple-mobile-web-app-title" content="Chasers Pace">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0B0C;--p:#141416;--p2:#1C1C20;--line:#2A2A2E;--tx:#F5F5F3;--mut:#A8A8AE;--soft:#C9C9CE;--red:#E30613;--acc:#D4F213;--ink:#0B1730}
+:root{--bg:#FFFFFF;--p:#F3F4F5;--line:#E6E8EC;--tx:#141A26;--mut:#5B6470;--soft:#7A808E;--red:#B3262F;--acc:#2E7D1F;--ink:#141A26}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .w{max-width:1200px;margin:0 auto;padding:0 32px}
-.d{font-family:'League Spartan',sans-serif;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:.95;margin:0}
-.mono{font-family:'JetBrains Mono',monospace}
+.d{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:.95;margin:0}
+.mono{font-family:'Plus Jakarta Sans',monospace}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 .stripe{position:relative;display:inline-block;white-space:nowrap}
 .stripe::after{content:"";position:absolute;left:1%;right:-4%;bottom:-.05em;height:.085em;background:linear-gradient(90deg,var(--red) 0%,var(--red) 55%,transparent 100%);transform:skewX(-30deg)}
@@ -43,10 +43,10 @@ header .r a{text-decoration:none;padding:10px 0}
 .hero .w.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
 .hero figure{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
 .hero figure img{width:100%;height:100%;object-fit:cover;display:block}
-.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 45%,rgba(11,11,12,.75))}
-.hero .pc{position:absolute;right:16px;bottom:16px;z-index:1;background:rgba(11,11,12,.88);border:2px solid var(--acc);border-radius:16px;padding:12px 16px}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.75))}
+.hero .pc{position:absolute;right:16px;bottom:16px;z-index:1;background:rgba(255,255,255,.88);border:2px solid var(--acc);border-radius:16px;padding:12px 16px}
 .hero .pc span{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.hero .pc b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:34px;line-height:1;margin-top:4px}
+.hero .pc b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:34px;line-height:1;margin-top:4px}
 .hero .pc i{display:block;font-style:normal;font-weight:800;font-size:14px;color:var(--acc);margin-top:3px}
 @media (max-width:860px){.hero .w.hg{grid-template-columns:1fr;gap:24px}.hero figure{aspect-ratio:16/9}}
 @media (max-width:640px){.hero .pc{padding:8px 12px;right:10px;bottom:10px}.hero .pc b{font-size:24px}.hero .pc i{font-size:12px}.hero .pc span{font-size:10px}}
@@ -56,25 +56,25 @@ header .r a{text-decoration:none;padding:10px 0}
 .app small{font-size:13px;color:var(--mut);max-width:360px;line-height:1.45}
 .apphelp{margin-top:12px;max-width:560px;padding:14px 16px;border-radius:14px;background:var(--p);border:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--soft)}
 .apphelp b{color:var(--tx)}
-.tabs{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tabs .w{display:flex;gap:10px;padding-top:12px;padding-bottom:12px}
 .tabs a{flex:1 1 0;max-width:360px;text-decoration:none;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line)}
-.tabs b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase}
+.tabs b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase}
 .tabs small{display:block;margin-top:3px;font-size:13px;color:var(--mut);font-weight:600}
 .tabs a[aria-selected="true"]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
-.tabs a[aria-selected="true"] small{color:#47474D}
+.tabs a[aria-selected="true"] small{color:#141A26}
 body:not(.show-pace) .t-pace{display:none!important}body.show-pace .t-plan{display:none!important}
 section.blk{padding:40px 0 80px}
 .grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
 .panel{background:var(--p);border:1px solid var(--line);border-radius:20px;padding:24px}
-.panel h2{font-family:'League Spartan',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;margin:0 0 18px}
+.panel h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;margin:0 0 18px}
 .f{margin-bottom:18px}
 .f>label,.f>span.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 select,input[type=number]{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--p2);color:var(--tx);font:600 16px Inter,sans-serif;padding:0 14px}
 select:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--p2);color:var(--tx);font:700 15px Inter,sans-serif;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#FFFFFF}
 .time{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .time div{position:relative}
 .time input{padding-right:34px}
@@ -83,9 +83,9 @@ select:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .out{min-width:0}
 .sum{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .sum div{flex:1 1 150px;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.sum b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:34px;line-height:1;color:var(--acc)}
+.sum b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:34px;line-height:1;color:var(--acc)}
 .sum span{display:block;margin-top:6px;font-size:13.5px;color:var(--soft);line-height:1.4}
-.alert{margin-bottom:16px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--acc);background:rgba(212,242,19,.07);font-size:15px;line-height:1.5}
+.alert{margin-bottom:16px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--acc);background:#F3F8EF;font-size:15px;line-height:1.5}
 .alert b{color:var(--acc)}
 .phases{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:0 0 8px}
 .phases i{display:block;height:100%}
@@ -99,24 +99,24 @@ select:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .wk .ph{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .wk .key{margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--soft)}
 .wk .km{text-align:right}
-.wk .km b{display:block;font-family:'League Spartan',sans-serif;font-weight:900;font-size:24px;line-height:1}
+.wk .km b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:24px;line-height:1}
 .wk .km span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-family:'League Spartan',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
-.btn.red{background:var(--red);color:#fff}
-.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0}
+.btn.red{background:var(--red);color:#FFFFFF}
+.btn.ghost{background:transparent;border:1.5px solid rgba(20,26,38,.45);color:var(--tx)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
 thead th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
-td.n{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
+td.n{font-family:'Plus Jakarta Sans',monospace;font-weight:700;white-space:nowrap}
 tr.hl td{background:rgba(212,242,19,.06)}
 tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
 .tbl{background:var(--p);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .tbl+.tbl,.tbl+h3,.panel+.tbl{margin-top:18px}
-.out h3{font-family:'League Spartan',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;margin:28px 0 12px}
+.out h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;margin:28px 0 12px}
 .splits{max-height:520px;overflow:auto}
 .bus{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--tx);color:var(--bg)}
-.bus b{font-family:'League Spartan',sans-serif;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
+.bus b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
 .bus span{font-size:15px;line-height:1.45;font-weight:600}
 .small{font-size:13px;color:var(--mut);line-height:1.5}
 footer{border-top:1px solid var(--line)}
@@ -137,14 +137,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
 }
 @media print{
  header,.tabs,.hero p,.hero figure,.app,.apphelp,.panel,.acts,footer,.no-print{display:none!important}
- body{background:#fff;color:#000}.wk,.sum div{background:#fff;border-color:#ccc;break-inside:avoid}.grid{display:block}
- .wk .key,.sum span,.wk .when span,.wk .km span{color:#333}.sum b{color:#000}
+ body{background:#fff;color:#141A26}.wk,.sum div{background:#fff;border-color:#ccc;break-inside:avoid}.grid{display:block}
+ .wk .key,.sum span,.wk .when span,.wk .km span{color:#141A26}.sum b{color:#141A26}
 }
+</style>
+<style id="cg-light">
+body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </style>
 </head>
 <body>
 <header><div class="w">
-<a class="home" href="../index.html"><img src="../assets/cg-lockup.png" alt="Chasers Group home"></a>
+<a class="home" href="../index.html"><img src="../assets/brand/cg-lockup-dark.png" alt="Chasers Group home"></a>
 <div class="r"><a href="../index.html#calendar">Races</a><a href="../results.html">Results</a><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a></div>
 </div></header>
 
@@ -209,7 +213,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
 </div></section>
 
 <footer><div class="w">
-<a href="../index.html"><img src="../assets/cg-lockup.png" alt="Chasers · #ChasersGroup"></a>
+<a href="../index.html"><img src="../assets/brand/cg-lockup-dark.png" alt="Chasers · #ChasersGroup"></a>
 <nav><a href="../green-noida-half-marathon.html">Green Noida HM</a><a href="../chase-delhi-half-marathon.html">Chase Delhi HM</a><a href="../chase-10k-noida.html">Chase 10K Noida</a><a href="https://www.instagram.com/chasersgroup">Instagram @chasersgroup</a></nav>
 <span>© 2026 Chasers Group</span>
 </div></footer>
@@ -217,11 +221,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
 <script>
 (function(){
 var RACES=[
- {id:'gn',name:'Green Noida Half Marathon 2.0',short:'Green Noida HM',date:'2027-01-31',acc:'#D4F213',page:'../green-noida-half-marathon.html',reg:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434',dists:[[21.0975,'21.1K'],[10.5,'10.5K'],[5,'5K'],[2,'2K fun run']]},
- {id:'cd',name:'Chase Delhi Half Marathon 2027',short:'Chase Delhi HM',date:'2027-03-14',acc:'#FF8A00',page:'../chase-delhi-half-marathon.html',reg:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236',dists:[[21.0975,'21.1K'],[10,'10K'],[5,'5K'],[3,'3K fun run']]},
- {id:'c10',name:'Chase 10K Noida 3.0',short:'Chase 10K Noida',date:'2027-09-19',acc:'#19C6F5',page:'../chase-10k-noida.html',reg:'',dists:[[10,'10K'],[5,'5K'],[2,'2K fun run']]}
+ {id:'gn',name:'Green Noida Half Marathon 2.0',short:'Green Noida HM',date:'2027-01-31',acc:'#2E7D1F',page:'../green-noida-half-marathon.html',reg:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434',dists:[[21.0975,'21.1K'],[10.5,'10.5K'],[5,'5K'],[2,'2K fun run']]},
+ {id:'cd',name:'Chase Delhi Half Marathon 2027',short:'Chase Delhi HM',date:'2027-03-14',acc:'#C85A00',page:'../chase-delhi-half-marathon.html',reg:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236',dists:[[21.0975,'21.1K'],[10,'10K'],[5,'5K'],[3,'3K fun run']]},
+ {id:'c10',name:'Chase 10K Noida 3.0',short:'Chase 10K Noida',date:'2027-09-19',acc:'#0B78A8',page:'../chase-10k-noida.html',reg:'',dists:[[10,'10K'],[5,'5K'],[2,'2K fun run']]}
 ];
-var PH={base:'#6B7280',build:'#E30613',peak:'#D4F213',taper:'#19C6F5',race:'#F5F5F3'};
+var PH={base:'#6B7280',build:'#E30613',peak:'#6A9A00',taper:'#0B78A8',race:'#F5F5F3'};
 var PN={base:'Base',build:'Build',peak:'Peak',taper:'Taper',race:'Race week'};
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function $(i){return document.getElementById(i)}

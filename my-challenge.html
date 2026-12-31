@@ -7,51 +7,55 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/cg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#F5F5F3;color:#0B0B0C;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#F6F7F9;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 .w{max-width:1180px;margin:0 auto;padding:0 28px}
-.ls{font-family:'League Spartan',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.ls{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
 .card{background:#fff;border-radius:22px;padding:28px}
 .row{display:flex;flex-wrap:wrap;gap:16px}
-.lbl{margin:0;font-size:13px;font-weight:800;color:#5C5C62;text-transform:uppercase;letter-spacing:.05em}
-.num{font-family:'League Spartan',sans-serif;font-weight:900;font-size:40px;line-height:1;margin-top:6px}
-.bar{height:12px;border-radius:6px;background:#EDEDEA;overflow:hidden}.bar i{display:block;height:100%;background:#E30613;border-radius:6px;transition:width .3s}
-.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;text-decoration:none;border:0}
-.note{font-size:14px;color:#5C5C62;line-height:1.5;margin:10px 0 0}
+.lbl{margin:0;font-size:13px;font-weight:800;color:#5B6470;text-transform:uppercase;letter-spacing:.05em}
+.num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:40px;line-height:1;margin-top:6px}
+.bar{height:12px;border-radius:6px;background:#F6F7F9;overflow:hidden}.bar i{display:block;height:100%;background:#B3262F;border-radius:6px;transition:width .3s}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;text-decoration:none;border:0}
+.note{font-size:14px;color:#5B6470;line-height:1.5;margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:700px){.w{padding:0 16px}.card{padding:20px}.num{font-size:30px}#stats{gap:8px}.card.st{padding:14px 12px!important}.st .lbl{font-size:11px}.st .note{font-size:12px}.tiles{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:6px!important}.tiles button{height:54px!important}.tiles b{font-size:18px!important}}
+</style>
+<style id="cg-light">
+body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </style>
 </head>
 <body>
 
-<div id="demo" hidden style="background:#FFC23D;color:#0B0B0C;font-size:14px">
+<div id="demo" hidden style="background:#A87A00;color:#FFFFFF;font-size:14px">
 <div class="w" style="padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
 <b>Demo board · not live · sample runs filled in</b>
 <label style="display:flex;gap:8px;align-items:center">Try as
-<select id="dch" style="min-height:36px;border-radius:8px;border:1.5px solid #0B0B0C;font:inherit;padding:0 8px;background:#fff">
+<select id="dch" style="min-height:36px;border-radius:8px;border:1.5px solid #141A26;font:inherit;padding:0 8px;background:#fff">
 <option value="d30">Daily 3K · 30 days</option><option value="d80" selected>Daily 3K · 80 days</option><option value="w50">50K Weeks</option></select></label>
 <label style="display:flex;gap:8px;align-items:center">Pretend today is
-<input id="ddate" type="date" min="2026-12-20" max="2027-03-28" value="2027-01-18" style="min-height:36px;border-radius:8px;border:1.5px solid #0B0B0C;font:inherit;padding:0 8px;background:#fff"></label>
+<input id="ddate" type="date" min="2026-12-20" max="2027-03-28" value="2027-01-18" style="min-height:36px;border-radius:8px;border:1.5px solid #141A26;font:inherit;padding:0 8px;background:#fff"></label>
 </div>
 </div>
 
-<header style="background:#0B0B0C;color:#F5F5F3">
+<header style="background:#FFFFFF;color:#141A26">
 <nav class="w" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
-<a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/cg-mark.png" alt="" style="height:38px;width:auto;display:block"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:22px;line-height:1;letter-spacing:1px">CHASERS</span><span style="font-size:9px;font-weight:700;line-height:1;letter-spacing:3px">#CHASERSGROUP</span></span></a>
+<a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/brand/cg-lockup-dark.png" alt="Chasers #ChasersGroup" style="height:42px;width:auto;display:block"></a>
 <div style="display:flex;align-items:center;gap:16px;font-size:15px">
 <a href="challenges.html#rules" style="text-decoration:none">Rules</a>
 <span id="who" style="display:inline-flex;align-items:center;gap:10px;font-weight:700"></span>
 </div>
 </nav>
 <section class="w" style="padding-top:28px;padding-bottom:40px">
-<p id="hchal" style="margin:0 0 10px;font-size:15px;font-weight:700;color:#FF4D5A"></p>
+<p id="hchal" style="margin:0 0 10px;font-size:15px;font-weight:700;color:#B3262F"></p>
 <h1 id="hgreet" class="ls" style="margin:0;font-size:clamp(38px,6vw,76px);line-height:.95"></h1>
-<p id="hsub" style="margin:14px 0 0;font-size:18px;line-height:1.5;color:#D8D8DC;max-width:640px"></p>
+<p id="hsub" style="margin:14px 0 0;font-size:18px;line-height:1.5;color:#141A26;max-width:640px"></p>
 </section>
 </header>
 
@@ -61,7 +65,7 @@ button{font:inherit;cursor:pointer}
 <form id="gform" hidden novalidate style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
 <label for="gemail" style="font-size:14px;font-weight:700">The email you signed up with</label>
 <input id="gemail" type="email" autocomplete="email" required placeholder="you@example.com" style="min-height:54px;padding:0 16px;border-radius:12px;border:1.5px solid #D0D0CC;font:inherit;font-size:16px">
-<button type="submit" class="pill" style="background:#0B0B0C;color:#F5F5F3;align-self:flex-start">Email me my board link</button>
+<button type="submit" class="pill" style="background:#141A26;color:#FFFFFF;align-self:flex-start">Email me my board link</button>
 <p id="gout" role="status" style="margin:0;font-size:15px;font-weight:700"></p>
 </form>
 <p class="note">Not signed up yet? <a href="challenges.html#join" style="font-weight:800">Join the challenge</a></p>
@@ -72,9 +76,9 @@ button{font:inherit;cursor:pointer}
 
 <div id="stats" class="row"></div>
 
-<div id="today" class="card" style="background:#0B0B0C;color:#F5F5F3"></div>
+<div id="today" class="card" style="background:#FFFFFF;color:#141A26"></div>
 
-<div id="wagroup" hidden class="card" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:2px solid #25D366"><div><b style="font-size:18px">Your challenge WhatsApp group</b><p class="note" style="margin-top:4px">Daily reminders, running buddies and race alerts.</p></div><a href="#" target="_blank" rel="noopener" class="pill" style="background:#25D366;color:#0B0B0C">Join the group</a></div>
+<div id="wagroup" hidden class="card" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:2px solid #25D366"><div><b style="font-size:18px">Your challenge WhatsApp group</b><p class="note" style="margin-top:4px">Daily reminders, running buddies and race alerts.</p></div><a href="#" target="_blank" rel="noopener" class="pill" style="background:#25D366;color:#FFFFFF">Join the group</a></div>
 
 <div id="alert"></div>
 
@@ -87,22 +91,22 @@ button{font:inherit;cursor:pointer}
 <section class="card">
 <p class="lbl">How you finish</p>
 <div class="row" style="margin-top:14px;gap:12px">
-<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>1. Run on Strava</b><p class="note" style="margin-top:4px">Keep your activities visible to everyone.</p></div>
-<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>2. Tick it off here</b><p class="note" style="margin-top:4px">Today or yesterday. Older days lock at midnight.</p></div>
-<div style="flex:1 1 220px;border:2px solid #0B0B0C;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava. Approved finishers earn the <b style="color:#B8860B">Chasers finisher medal</b>.</p></div>
+<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>1. Run on Strava</b><p class="note" style="margin-top:4px">Keep your activities visible to everyone.</p></div>
+<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>2. Tick it off here</b><p class="note" style="margin-top:4px">Today or yesterday. Older days lock at midnight.</p></div>
+<div style="flex:1 1 220px;border:2px solid #141A26;border-radius:16px;padding:16px"><b>3. We check and approve</b><p class="note" style="margin-top:4px">After the challenge ends, the Chasers team matches your board with Strava. Approved finishers earn the <b style="color:#B8860B">Chasers finisher medal</b>.</p></div>
 </div>
 </section>
 
 </main>
 
-<footer style="background:#0B0B0C;color:#A8A8AE">
+<footer style="background:#FFFFFF;color:#5B6470">
 <div class="w" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px">
-<img src="assets/cg-lockup.png" alt="Chasers · #ChasersGroup" style="width:160px;height:auto;display:block">
+<img src="assets/brand/cg-lockup-dark.png" alt="Chasers · #ChasersGroup" style="width:160px;height:auto;display:block">
 <p style="margin:0;align-self:center">Questions? WhatsApp us · © 2026 Chasers Group</p>
 </div>
 </footer>
 
-<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0B0B0C;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#141A26;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9"></div>
 
 <script src="assets/challenge-config.js"></script>
 <script src="assets/challenge-pulse.js"></script>
