@@ -9,7 +9,7 @@
  *  - lets a runner ask for their board link again by email
  *  - lets a runner log in to the Chasers Group app with their email + last 4 digits of their contact number
  *  - lists every runner who has logged in to the app in the "App logins" tab
- *  - counts the phones that open the app link in the "App phones" tab (no names: a random number per phone)
+ *  - counts the phones that open the app link in the "App phones" tab (a random number per phone, plus the name and number if they gave them)
  *  - your team types "Yes" or "No" in the Approved column at the end
  *
  * After pasting: run setup() once, then Deploy > New deployment > Web app
@@ -64,6 +64,7 @@ function doPost(e) {
   try {
     if (b.action === 'signup') return out_(signup_(b));
     if (b.action === 'save') return out_(save_(b));
+    if (b.action === 'name') return out_(phoneSeen_(b.d, b.os, false, b.n, b.c));
     if (b.action === 'login') return out_(login_(b));
     return out_({ ok: false, error: 'Unknown action.' });
   } catch (x) {
@@ -413,9 +414,9 @@ function appSeen_(r, row, opened, homeScreen) {
   } catch (x) {}
 }
 
-/* ---------- phones that opened the app link: no names, one line per phone, at most one ping a day ---------- */
-const PHONE_HEAD = ['First opened', 'Last opened', 'Phone', 'On home screen', 'Days used', 'Random ID'];
-function phoneSeen_(id, os, homeScreen) {
+/* ---------- phones that opened the app link: one line per phone, with the name and number if they gave them ---------- */
+const PHONE_HEAD = ['First opened', 'Last opened', 'Phone', 'On home screen', 'Days used', 'Random ID', 'Name', 'Contact number'];
+function phoneSeen_(id, os, homeScreen, name, contact) {
   if (!/^[a-f0-9]{16}$/.test(String(id || ''))) return { ok: false };
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return { ok: false };
@@ -424,11 +425,17 @@ function phoneSeen_(id, os, homeScreen) {
     let sh = ss.getSheetByName('App phones');
     if (!sh) {
       sh = ss.insertSheet('App phones', ss.getSheets().length);
-      sh.getRange(1, 1, 1, PHONE_HEAD.length).setValues([PHONE_HEAD]).setFontWeight('bold');
-      sh.getRange(1, 8).setFormula('="Phones that opened the link: "&COUNTA(F2:F)').setFontWeight('bold');
-      sh.getRange(1, 9).setFormula('="Saved to home screen: "&COUNTIF(D2:D,"Yes")').setFontWeight('bold');
       sh.setFrozenRows(1);
     }
+    if (sh.getRange(1, 8).getValue() !== PHONE_HEAD[7]) {
+      sh.getRange(1, 1, 1, PHONE_HEAD.length).setValues([PHONE_HEAD]).setFontWeight('bold');
+      sh.getRange(1, 9).setValue('');
+      sh.getRange(1, 10).setFormula('="Phones that opened the link: "&COUNTA(F2:F)').setFontWeight('bold');
+      sh.getRange(1, 11).setFormula('="Saved to home screen: "&COUNTIF(D2:D,"Yes")').setFontWeight('bold');
+      sh.getRange(1, 12).setFormula('="Gave their name: "&COUNTA(G2:G)').setFontWeight('bold');
+    }
+    const nm = safe_(txt_(name, 40).replace(/[<>]/g, ''));
+    const tel = /^[6-9]\d{9}$/.test(String(contact || '')) ? String(contact) : '';
     const now = new Date(), at = findRow_(sh, 6, 'p' + id);
     if (at) {
       const old = sh.getRange(at, 1, 1, PHONE_HEAD.length).getValues()[0];
@@ -436,8 +443,10 @@ function phoneSeen_(id, os, homeScreen) {
       if (day(old[1]) !== day(now)) sh.getRange(at, 5).setValue((Number(old[4]) || 0) + 1);
       sh.getRange(at, 2).setValue(now);
       if (homeScreen) sh.getRange(at, 4).setValue('Yes');
+      if (nm) sh.getRange(at, 7).setValue(nm);
+      if (tel) sh.getRange(at, 8).setValue(tel);
     } else if (sh.getLastRow() < 5000) {
-      sh.appendRow([now, now, ['iPhone', 'Android'].indexOf(os) < 0 ? 'Other' : os, homeScreen ? 'Yes' : '', 1, 'p' + id]);
+      sh.appendRow([now, now, ['iPhone', 'Android'].indexOf(os) < 0 ? 'Other' : os, homeScreen ? 'Yes' : '', 1, 'p' + id].concat(nm || tel ? [nm, tel] : []));
     }
     SpreadsheetApp.flush();
     return { ok: true };

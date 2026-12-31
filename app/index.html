@@ -59,6 +59,17 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .opt i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:800}
 #cap.mini{left:12px!important;bottom:22px!important}
 @media (max-width:350px){.get>b{font-size:15px}.opt{gap:10px;padding:12px}.opt b{font-size:17px}.steps{gap:14px}}
+/* first visit: ask the name */
+#hi{position:fixed;inset:0;z-index:90;background:rgba(20,26,38,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(72px + env(safe-area-inset-top)) 20px 20px;overflow:auto}
+#hi[hidden]{display:none}
+#hi form{width:100%;max-width:380px;background:#fff;border-radius:22px;padding:24px 20px 14px;box-shadow:0 24px 60px rgba(20,26,38,.3)}
+#hi h2{margin:0;font-size:26px;line-height:1.12;letter-spacing:-.03em}
+#hi .p{margin-top:6px;font-size:14.5px}
+#hi label{margin-top:16px}
+#hi .btn{margin-top:14px}
+#hi .skip{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--mut);cursor:pointer}
+#hiEr{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--red)}#hiEr:empty{display:none}
+#hiEdit{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* events */
 #events{display:none}body.in-ev #home{display:none}body.in-ev #events{display:block}body.in-ev .back{display:inline-flex}body.in-ev .get{display:none}
 .evh{margin:6px 0 16px;font-size:28px;line-height:1.08;letter-spacing:-.03em}
@@ -102,8 +113,8 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 </div>
 
 <section id="home">
-<h1>Hi Chaser 👋</h1>
-<p class="sub">What are we chasing today?</p>
+<h1>Hi <span id="who">Chaser</span> 👋</h1>
+<p class="sub">What are we chasing today? <button type="button" id="hiEdit" hidden>Add your name</button></p>
 <div class="opts">
 <button type="button" class="opt ch" id="goChal">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg></span>
@@ -170,6 +181,20 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 </section>
 </main>
 
+<div id="hi" role="dialog" aria-modal="true" aria-labelledby="hiT" hidden>
+<form id="hiForm" novalidate>
+<h2 id="hiT">Welcome, Chaser! What's your name?</h2>
+<p class="p">So we can greet you, and message you about the challenge and our races. Only Team Chasers sees it.</p>
+<label for="hiName">Your name</label>
+<input id="hiName" type="text" autocomplete="name" autocapitalize="words" maxlength="40" placeholder="e.g. Rahul">
+<label for="hiTel">10-digit contact number <span style="font-weight:600;color:var(--mut)">(optional)</span></label>
+<input id="hiTel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="e.g. 98765 43210">
+<p id="hiEr" role="alert"></p>
+<button type="submit" class="btn">Let's go</button>
+<button type="button" class="skip" id="hiSkip">Skip</button>
+</form>
+</div>
+
 <script src="../assets/challenge-config.js"></script>
 <script>
 (function(){
@@ -184,7 +209,32 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     var t=get();$('login').hidden=!!t;$('board').hidden=!t;
     if(t){var hs=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;var src='../my-challenge.html?embed=1'+(hs?'&hs=1':'')+'&t='+encodeURIComponent(t);if(fr.getAttribute('src')!==src)fr.setAttribute('src',src)}
   }
-  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');if(v==='chal')board();window.scrollTo(0,0)}
+  // the name: asked once on the first visit, kept on this phone and sent to the team's sheet; logged-in runners are greeted by their sign-up name
+  function ls(k,v){try{return v===undefined?localStorage.getItem(k)||'':(localStorage.setItem(k,v),v)}catch(e){return ''}}
+  function phone(){var id=ls('cgPhone');if(!id){id=[].map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');ls('cgPhone',id)}return id}
+  function greet(){
+    var n=ls('cgName'),f=n.split(/\s+/)[0].slice(0,18);
+    $('who').textContent=f?f.charAt(0).toUpperCase()+f.slice(1):'Chaser';$('hiEdit').hidden=!!(n||get());
+  }
+  function sendName(){
+    var raw=ls('cgPending'),o;if(!raw||!API)return;try{o=JSON.parse(raw)}catch(e){return}
+    var ua=navigator.userAgent;
+    fetch(API,{method:'POST',body:JSON.stringify({action:'name',d:phone(),n:o.n,c:o.c,os:/iphone|ipad|ipod/i.test(ua)?'iPhone':/android/i.test(ua)?'Android':'Other'})})
+      .then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&ls('cgPending')===raw)localStorage.removeItem('cgPending')}).catch(function(){});
+  }
+  function ask(){$('hiName').value='';$('hiTel').value='';$('hiEr').textContent='';$('hi').hidden=false}
+  function shut(){$('hi').hidden=true;greet()}
+  $('hiForm').addEventListener('submit',function(e){
+    e.preventDefault();var n=$('hiName').value.replace(/<[^>]*>/g,'').replace(/[<>=@"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+    if(n.length<2||!/[^\d\s.,_-]/.test(n)){$('hiEr').textContent='Please type your name, or tap Skip.';$('hiName').focus();return}
+    var c=$('hiTel').value.replace(/\D/g,'');if(c.length===12&&c.slice(0,2)==='91')c=c.slice(2);else if(c.length===11&&c[0]==='0')c=c.slice(1);
+    if(c&&!/^[6-9]\d{9}$/.test(c)){$('hiEr').textContent='That number should have 10 digits. Check it, or leave it empty.';$('hiTel').focus();return}
+    ls('cgName',n);ls('cgPending',JSON.stringify({n:n,c:c}));document.activeElement.blur();shut();sendName();
+  });
+  $('hiSkip').addEventListener('click',function(){ls('cgNameSkip','1');shut()});
+  $('hiEdit').addEventListener('click',function(){ask();$('hiName').focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hi').hidden)$('hiSkip').click()});
+  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');if(v==='chal')board();else greet();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
   (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=Math.ceil((new Date(e.dataset.to)-Date.now())/864e5);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
@@ -219,12 +269,14 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   window.addEventListener('focus',function(){if(document.body.classList.contains('in-chal'))board()});
   view(location.hash==='#challenge'?'chal':location.hash==='#events'?'ev':'home');
 
+  if(!ls('cgName')&&!ls('cgNameSkip')&&!get()&&!location.hash)ask();
+  sendName();
+
   // install: show the banner only in the browser, not inside the installed app
   var inApp=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   // count phones that open the app (a random ID, no name), at most once a day; again when it is first opened from the home screen
   try{if(API){
-    var id=localStorage.getItem('cgPhone');
-    if(!id){id=[].map.call(crypto.getRandomValues(new Uint8Array(8)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');localStorage.setItem('cgPhone',id)}
+    var id=phone();
     var mark=new Date().toDateString()+(inApp?' app':''),ua=navigator.userAgent;
     if(localStorage.getItem('cgPhoneDay')!==mark)fetch(API+'?action=seen&d='+id+'&os='+(/iphone|ipad|ipod/i.test(ua)?'iPhone':/android/i.test(ua)?'Android':'Other')+(inApp?'&hs=1':'')).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)localStorage.setItem('cgPhoneDay',mark)}).catch(function(){});
   }}catch(e){}

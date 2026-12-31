@@ -362,6 +362,7 @@ if(DEMO){
     if(!key){gate(H('We couldn\'t open this board','Please message us on WhatsApp.'),false);return;}
     runner={name:res.name||'Chaser',strava:res.strava||'',approved:res.approved||'',bib:String(res.bib||'').replace(/\D/g,''),group:/^https:\/\/chat\.whatsapp\.com\//.test(res.group||'')?res.group:''};
     store_(TOKEN);
+    if(Q.has('embed')&&res.name)try{localStorage.setItem('cgName',String(res.name).trim().slice(0,40))}catch(e){}
     st.ch=key;st.t=res.today;load(res.data||{});
     $('gate').hidden=true;$('app').hidden=false;render();
     if(window.CGPulse)CGPulse.load(API).then(s=>{if(s&&s.ok&&typeof s.joined==='number'){STATS=s;render();}}).catch(()=>{});
