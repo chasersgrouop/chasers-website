@@ -12,7 +12,9 @@
     '#cap .fig{all:unset;cursor:pointer;display:block;width:84px;height:144px;position:relative;filter:drop-shadow(0 10px 18px rgba(20,26,38,.28));transition:transform .25s}' +
     '#cap .fig:hover{transform:translateY(-4px) scale(1.04)}' +
     '#cap .fig img{width:100%;height:100%;object-fit:contain;object-position:bottom}' +
-    '#cap .tease{position:absolute;left:78px;bottom:96px;white-space:nowrap;background:#141A26;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 10px 24px rgba(20,26,38,.25);opacity:0;transform:translateY(6px);transition:all .35s;pointer-events:none}' +
+    '#cap .tease{position:absolute;left:78px;bottom:96px;white-space:nowrap;background:#141A26;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 10px 24px rgba(20,26,38,.25);opacity:0;transform:translateY(6px);transition:all .35s;pointer-events:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}' +
+    '#cap .tx{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:13px;line-height:1}#cap .tx:hover{background:rgba(255,255,255,.35)}' +
+    '#cap.hi .tease{pointer-events:auto}' +
     '#cap.hi .tease{opacity:1;transform:none}' +
     '#cap .box{position:absolute;left:0;bottom:152px;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid #E6E8EC;border-radius:20px;box-shadow:0 24px 60px rgba(20,26,38,.22);overflow:hidden;opacity:0;transform:translateY(12px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}' +
     '#cap.open .box{opacity:1;transform:none;pointer-events:auto}' +
@@ -36,7 +38,8 @@
     '#cap .cw{position:relative;display:block;width:100%;height:100%;transform-origin:50% 100%}' +
     '#cap .cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}' +
     '#cap .tl{transform-origin:36% 16%;animation:capflap .38s ease-in-out infinite alternate}' +
-    '#cap.live .cw{animation:capstep .42s ease-in-out infinite alternate,capface 16s steps(1) infinite}' +
+    '#cap.live .fig{animation:caplean 16s ease-in-out infinite}' +
+    '#cap.live .cw{animation:capstep .42s ease-in-out infinite alternate}' +
     '#cap .fig{opacity:0;animation:none}#cap.in .fig{animation:capin 1.1s cubic-bezier(.2,1.3,.4,1) forwards}#cap.live .fig{opacity:1;animation:none}' +
     '@keyframes capin{0%{opacity:0;transform:translateX(-260px) rotate(-30deg) scale(.4)}55%{opacity:1;transform:translateX(18px) rotate(8deg) scale(1.12)}75%{transform:translateX(-6px) rotate(-3deg) scale(.97)}100%{opacity:1;transform:none}}' +
     '@keyframes capflap{from{rotate:-7deg}to{rotate:10deg}}' +
@@ -51,7 +54,23 @@
     '#cap.open,#cap.open .cw,#cap:hover,#cap:hover .cw{animation-play-state:paused}' +
     '@keyframes cappatrol{0%{transform:translateX(0)}42%{transform:translateX(var(--range))}50%{transform:translateX(var(--range)) translateY(-14px)}54%{transform:translateX(var(--range))}92%{transform:translateX(0)}96%{transform:translateY(-14px)}100%{transform:translateX(0)}}' +
     '@keyframes capstep{from{rotate:-4deg;translate:0 0}to{rotate:4deg;translate:0 -4px}}' +
-    '@keyframes capface{0%{scale:1 1}50%{scale:-1 1}100%{scale:1 1}}' +
+    '@keyframes caplean{0%,40%{rotate:5deg}46%,54%{rotate:0deg}58%,90%{rotate:-5deg}96%,100%{rotate:0deg}}' +
+    '#cap.open .fig,#cap:hover .fig{animation-play-state:paused}' +
+    '#cap.quick.in .fig{animation:none;opacity:1}#cap.quick.live .fig{animation:caplean 16s ease-in-out infinite}' +
+    '#capfx{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}' +
+    '#capfx .vx{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:conic-gradient(from 0deg,#2E7D1F,#0B78A8,#FFD54A,#C85A00,#B3262F,#FF5A5F,#2E7D1F);filter:blur(10px);opacity:0;animation:capvx 1.5s ease-out forwards}' +
+    '#capfx .vx2{width:240px;height:240px;margin:-120px 0 0 -120px;filter:blur(3px);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 60%,transparent 62%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 60%,transparent 62%);animation:capvx 1.5s ease-out forwards,capspin .25s linear infinite}' +
+    '#capfx .hero{position:absolute;left:50%;top:50%;width:200px;height:340px;margin:-170px 0 0 -100px;perspective:600px}' +
+    '#capfx .hero img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,213,74,.9));animation:capspinY 1.4s cubic-bezier(.3,0,.2,1) forwards}' +
+    '#capfx .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0,rgba(255,255,255,.85) 20%,rgba(255,255,255,0) 60%);opacity:0;animation:capflash .6s ease-out 1.25s forwards}' +
+    '#capfx .wave{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #FFD54A;opacity:0;animation:capwave .9s ease-out 1.3s forwards}' +
+    '#capfx .dim{position:absolute;inset:0;background:rgba(10,14,22,.55);opacity:0;animation:capdim 2.6s ease forwards}' +
+    '@keyframes capvx{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:.95}80%{opacity:.9;transform:scale(1.25) rotate(900deg)}100%{opacity:0;transform:scale(1.6) rotate(1080deg)}}' +
+    '@keyframes capspin{to{rotate:360deg}}' +
+    '@keyframes capspinY{0%{opacity:0;transform:scale(.2) rotateY(0)}20%{opacity:1}85%{transform:scale(1) rotateY(1800deg)}100%{opacity:1;transform:scale(1) rotateY(1800deg)}}' +
+    '@keyframes capflash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}' +
+    '@keyframes capwave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(30)}}' +
+    '@keyframes capdim{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}' +
     '@media (max-width:640px){#cap{--range:150px}}' +
     '@media (prefers-reduced-motion:reduce){#cap,#cap .cw,#cap .tl,#cap .fig{animation:none!important;opacity:1!important}}';
   document.head.appendChild(css);
@@ -63,7 +82,7 @@
       '<div class="hd"><img src="' + HEAD + '" alt=""><div><b>Chasers Captain</b><small>Usually helps in seconds</small></div><button class="x" type="button" aria-label="Close">×</button></div>' +
       '<div class="body" id="capbody"></div>' +
     '</div>' +
-    '<span class="tease">Need help, Chaser? 👋</span>' +
+    '<span class="tease"><span class="tt">Need help, Chaser? 👋</span><button class="tx" type="button" aria-label="Hide">×</button></span>' +
     '<span class="burst" aria-hidden="true"><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>' +
     '<button class="fig" type="button" aria-label="Ask Chasers Captain"><span class="cw"><img class="tl" src="/assets/brand/chasers-captain-tail.png" alt=""><img class="bd" src="/assets/brand/chasers-captain-body.png" alt="Chasers Captain"></span></button>';
   document.body.appendChild(root);
@@ -110,15 +129,38 @@
   }
   root.querySelector('.fig').addEventListener('click', function () { root.classList.contains('open') ? root.classList.remove('open') : open(); });
   root.querySelector('.x').addEventListener('click', function () { root.classList.remove('open'); });
+  root.querySelector('.tx').addEventListener('click', function (e) { e.stopPropagation(); root.classList.remove('hi'); try { sessionStorage.setItem('capTease', '1'); } catch (er) {} });
+  root.querySelector('.tt').addEventListener('click', function () { open(); });
   var cols = ['#2E7D1F','#0B78A8','#FFD54A','#C85A00','#B3262F','#3B6B35','#0E747D','#FF5A5F'];
   [].forEach.call(root.querySelectorAll('.burst b'), function (b, i) {
     var ang = i / 8 * Math.PI * 2, r = 70 + (i % 3) * 16;
     b.style.background = cols[i]; b.style.setProperty('--x', Math.round(Math.cos(ang) * r) + 'px'); b.style.setProperty('--y', Math.round(Math.sin(ang) * r) + 'px');
   });
-  function enter() {
+  function land() {
     if (root.classList.contains('in')) return;
     root.classList.add('in');
-    setTimeout(function () { root.classList.add('live'); root.classList.add('hi'); setTimeout(function () { root.classList.remove('hi'); }, 6000); }, 1300);
+    setTimeout(function () { root.classList.add('live'); var gone = false; try { gone = !!sessionStorage.getItem('capTease'); } catch (e) {} if (!gone) root.classList.add('hi'); }, 1300);
+  }
+  var entered = false;
+  function enter() {
+    if (entered) return; entered = true;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return; }
+    // Superhero entrance: spin in the middle of the screen in a colour whirlwind, flash, then fly to his corner
+    var fx = document.createElement('div');
+    fx.id = 'capfx';
+    fx.innerHTML = '<div class="dim"></div><div class="vx"></div><div class="vx vx2"></div><div class="hero"><img src="/assets/brand/chasers-captain.png" alt=""></div><div class="flash"></div><div class="wave"></div>';
+    document.body.appendChild(fx);
+    var hero = fx.querySelector('.hero');
+    setTimeout(function () {
+      var t = root.querySelector('.fig').getBoundingClientRect(), h = hero.getBoundingClientRect();
+      var dx = (t.left + t.width / 2) - (h.left + h.width / 2), dy = (t.top + t.height / 2) - (h.top + h.height / 2), sc = t.height / h.height;
+      var anim = hero.animate([
+        { transform: 'translate(0,0) scale(1) rotate(0)' },
+        { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 80) + 'px) scale(' + (0.5 + sc / 2) + ') rotate(-12deg)', offset: .5 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ') rotate(0)' }
+      ], { duration: 650, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+      anim.onfinish = function () { root.classList.add('quick'); land(); setTimeout(function () { fx.remove(); }, 400); };
+    }, 1750);
   }
   (function waitIntro() {
     var intro = document.getElementById('intro');
