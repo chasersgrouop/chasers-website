@@ -639,7 +639,8 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
   if(root.classList.contains('seen')||getComputedStyle(intro).display==='none'){go();}
   else{
     const end=()=>{if(intro.dataset.done)return;intro.dataset.done=1;intro.classList.add('bye');go();setTimeout(()=>intro.remove(),850)};
-    const start=()=>{if(intro.dataset.on)return;intro.dataset.on=1;requestAnimationFrame(()=>{intro.classList.add('play');setTimeout(end,1900)})};
+    const snd=new Audio('assets/video/chasers-sonic.mp3');snd.preload='auto';snd.volume=.8;
+    const start=()=>{if(intro.dataset.on)return;intro.dataset.on=1;requestAnimationFrame(()=>{intro.classList.add('play');try{const pr=snd.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}setTimeout(end,1900)})};
     const ready=()=>{if(document.visibilityState==='visible')start();else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')start()},{once:true})};
     if(document.readyState==='complete')setTimeout(ready,250);else window.addEventListener('load',()=>setTimeout(ready,250),{once:true});
     setTimeout(()=>{start()},4000);setTimeout(end,7000);intro.addEventListener('click',end)}
