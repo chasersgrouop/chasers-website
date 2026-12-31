@@ -374,9 +374,8 @@ plan();calc();
   if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}
 })();
 </script>
-<script>if(!/[?&]from=app/.test(location.search)){var ny=document.createElement('script');ny.src='/assets/newyear.js';document.body.appendChild(ny)}</script>
-<script src="/assets/captain.js?v=11" defer></script>
-<script src="/assets/chat.js?v=5" defer></script>
+<script>if(!/[?&]from=app/.test(location.search))['newyear.js','captain.js?v=11'].forEach(function(f){var e=document.createElement('script');e.src='/assets/'+f;document.body.appendChild(e)})</script>
+<script src="/assets/chat.js?v=6" defer></script>
 <script>
 (function(){
 var q=location.search,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
@@ -388,7 +387,7 @@ a.innerHTML=oldApp?'New: <b>Chasers Group app</b> with your Challenge board and 
 document.body.insertBefore(a,document.body.firstChild);var ab=document.getElementById('appbox');if(ab){ab.hidden=true;ab.style.display='none'}
 if(fromNew){
   document.documentElement.classList.add('in-app');
-  var st=document.createElement('style');st.textContent='html.in-app header,html.in-app footer,html.in-app .hero figure,#appbox.gone{display:none!important}html.in-app .hero{padding-top:18px!important}#cap.mini{left:12px!important;bottom:22px!important}';document.head.appendChild(st);
+  var st=document.createElement('style');st.textContent='html.in-app header,html.in-app footer,html.in-app .hero figure,#appbox.gone{display:none!important}html.in-app .hero{padding-top:18px!important}';document.head.appendChild(st);
   // keep the app on its two tools: other links open in the phone's browser
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(!l||l===a)return;
     var u=new URL(l.getAttribute('href'),location.href);

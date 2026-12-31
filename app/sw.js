@@ -4,7 +4,7 @@
 const CACHE = 'chasers-group-app-v2';
 const A = '/assets/';
 const CORE = ['/app/', '/app/manifest.webmanifest', '/app/icon-192.png', A + 'fonts/plus-jakarta-sans-latin.woff2', A + 'brand/cg-lockup-edge-sm.png', A + 'brand/chasers-captain-head.png',
-  A + 'challenge-config.js', A + 'captain.js?v=11', A + 'chat.js?v=5', A + 'photos/app-pack.jpg', A + 'photos/app-smile.jpg', A + 'photos/app-start.jpg', A + 'photos/app-stride.jpg', A + 'photos/ev-gn.jpg', A + 'photos/ev-cd.jpg'];
+  A + 'challenge-config.js', A + 'brand/chasers-captain-sm.png', A + 'chat.js?v=6', A + 'photos/app-pack.jpg', A + 'photos/app-smile.jpg', A + 'photos/app-start.jpg', A + 'photos/app-stride.jpg', A + 'photos/ev-gn.jpg', A + 'photos/ev-cd.jpg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => 0)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k.indexOf('chasers-group-app') === 0).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

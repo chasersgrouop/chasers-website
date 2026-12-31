@@ -67,7 +67,17 @@
     '#cgchat textarea{height:72px;resize:none}' +
     '#cgchat .send{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;height:44px;border-radius:999px;background:#25D366;color:#fff;font-weight:800;font-size:14.5px}' +
     '#cgchat .send:hover{background:#1EBE5B}' +
-    '@media (max-width:640px){#cgchat{right:10px}#cgchat .btn{padding:0;width:54px;justify-content:center}#cgchat .btn span{display:none}}';
+    '@media (max-width:640px){#cgchat{right:10px}#cgchat .btn{padding:0;width:54px;justify-content:center}#cgchat .btn span{display:none}}' +
+    // in the app the Captain himself is the help button: small, full figure, with a speech bubble that folds away while scrolling
+    (APP ? '#cgchat{pointer-events:none;right:8px;bottom:calc(10px + env(safe-area-inset-bottom))}' +
+    '#cgchat .btn.cp{display:flex;align-items:flex-end;gap:7px;width:auto;height:auto;padding:0;background:none;box-shadow:none;border-radius:16px;pointer-events:none}' +
+    '#cgchat .btn.cp:hover{transform:none}#cgchat .btn.cp:focus-visible{outline:3px solid #141A26;outline-offset:3px}' +
+    '#cgchat .cp img{display:block;height:92px;width:auto;pointer-events:auto;filter:drop-shadow(0 5px 8px rgba(20,26,38,.28));transform-origin:50% 100%;animation:cpin .5s cubic-bezier(.2,1.4,.4,1) both,cphi 7s 2s ease-in-out infinite}' +
+    '#cgchat .cp span.bb{display:block;position:relative;margin-bottom:46px;padding:9px 13px 10px;border-radius:14px 14px 3px 14px;background:#141A26;color:#fff;font-size:13.5px;line-height:1.2;font-weight:800;white-space:nowrap;pointer-events:auto;box-shadow:0 8px 20px rgba(20,26,38,.25);transition:opacity .2s,transform .2s;transform-origin:100% 100%}' +
+    '#cgchat.mv .cp .bb,#cgchat.open .cp .bb{opacity:0;transform:scale(.7);pointer-events:none}' +
+    '@keyframes cpin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes cphi{0%,8%,100%{transform:none}2%{transform:translateY(-7px) rotate(-3deg)}4%{transform:none}6%{transform:translateY(-4px) rotate(2deg)}}' +
+    '@media (prefers-reduced-motion:reduce){#cgchat .cp img{animation:none}}' +
+    '#cgchat .pnl{bottom:104px;max-height:min(560px,calc(100vh - 150px))}' : '');
   document.head.appendChild(css);
 
   var old = document.querySelector('.fab a[href*="wa.me"]');
@@ -82,7 +92,8 @@
       '<div class="hd"><img src="/assets/brand/chasers-captain-head.png" alt=""><div><b>Chasers Captain</b><small><i></i>Instant answers · team on WhatsApp</small></div><button class="x" type="button" aria-label="Close">×</button></div>' +
       '<div class="bd"></div>' +
     '</div>' +
-    '<button class="btn" type="button" aria-label="Need help? Chat with us">' + chatIcon + '<span>Need help?</span><i class="dot"></i></button>';
+    (APP ? '<button class="btn cp" type="button" aria-label="Need help? Ask the Chasers Captain"><span class="bb">Need help? Ask me!</span><img src="/assets/brand/chasers-captain-sm.png" alt="" width="58" height="92"></button>' :
+    '<button class="btn" type="button" aria-label="Need help? Chat with us">' + chatIcon + '<span>Need help?</span><i class="dot"></i></button>');
   document.body.appendChild(root);
   var body = root.querySelector('.bd');
 
@@ -98,8 +109,17 @@
     });
     root.style.bottom = (h ? h + 14 : 24) + 'px';
   }
-  lift(); setTimeout(lift, 1500); addEventListener('resize', lift);
-  var lt; addEventListener('scroll', function () { clearTimeout(lt); lt = setTimeout(lift, 250); }, { passive: true });
+  if (APP) {
+    // the bubble shows for a few seconds, then folds away so it never sits on the text; on the app home it pops up again now and then
+    var bt, hint = function (ms) { clearTimeout(bt); root.classList.toggle('mv', scrollY > 40); bt = setTimeout(function () { root.classList.add('mv'); }, ms); };
+    var home = function () { return location.pathname.indexOf('/app/') === 0 && !location.hash; };
+    hint(6000);
+    addEventListener('popstate', function () { if (home()) hint(5000); });
+    setInterval(function () { if (home() && !document.hidden && scrollY < 40 && !root.classList.contains('open')) hint(4500); }, 25000);
+    addEventListener('scroll', function () { if (scrollY > 40) root.classList.add('mv'); }, { passive: true });
+  }
+  else { lift(); setTimeout(lift, 1500); addEventListener('resize', lift);
+  var lt; addEventListener('scroll', function () { clearTimeout(lt); lt = setTimeout(lift, 250); }, { passive: true }); }
 
   function say(html, me) {
     var d = document.createElement('div');
@@ -128,7 +148,8 @@
   function open() {
     root.classList.add('open');
     if (window.CGCaptainClose) window.CGCaptainClose();
-    if (!started) { started = true; say('Hi Chaser! 👋 Pick a question for an instant answer, or chat with our team on WhatsApp.'); menu(); }
+    if (!started) { started = true; var nm = ''; try { nm = (localStorage.getItem('cgName') || '').split(/\s+/)[0].replace(/[<>&"]/g, '').slice(0, 18); } catch (e) {}
+      say(APP ? 'Hi ' + (nm || 'Chaser') + '! 👋 I\'m <b>Chasers Captain</b>. How can I help you?' : 'Hi Chaser! 👋 Pick a question for an instant answer, or chat with our team on WhatsApp.'); menu(); }
   }
   function close() { root.classList.remove('open'); }
   root.querySelector('.btn').addEventListener('click', function () { root.classList.contains('open') ? close() : open(); });
