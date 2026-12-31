@@ -58,7 +58,7 @@ h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .fc img{flex:none;align-self:stretch;width:104px;height:auto;min-height:122px;object-fit:cover;display:block;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
 .fd{display:flex;gap:6px;padding:10px 20px 0}.fd i{flex:1;height:4px;border-radius:4px;background:#E1E4E9;overflow:hidden}
 .fd i::after{content:"";display:block;width:100%;height:100%;border-radius:4px;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.fd i.on::after{transform:none}.fd.go i.on::after{animation:fill 5s linear}
+.fd i.on::after{transform:none}.fd.go i.on::after{animation:fill 2s linear forwards}
 @keyframes fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.fd.go i.on::after{animation:none}}
 .opt{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 36px;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:18px;padding:14px 16px;min-height:78px;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(20,26,38,.14);transition:transform .15s}
@@ -367,20 +367,27 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     if(x){var d=days(x.t);out.push({c:x.c,p:'start',go:'goEvents',k:x.n,b:d>1?d+' days to race day':d===1?'Race day is tomorrow!':'It\'s race day!',e:x.w.split(' · ')[1]+'. Entries are open.'})}
     out.push({c:'#2A3A5E',p:'stride',go:'pace',k:'Pace Plus',b:'What could you run next?',e:'Get your predicted finish time in 10 seconds.'});
     $('fr').innerHTML=out.map(function(o,i){return '<button type="button" class="fc" data-go="'+o.go+'" style="--c:'+o.c+'"><span><small>'+esc(o.k)+'</small><b>'+esc(o.b)+'</b><em>'+esc(o.e)+'</em></span><img src="../assets/photos/app-'+o.p+'.jpg" alt="" width="104" height="124"'+(i?' loading="lazy"':'')+'></button>'}).join('');
+    var c=$('fr').firstChild.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;$('fr').appendChild(c); // a copy of the first card at the end, so it runs in a circle
     $('fd').innerHTML=out.map(function(){return '<i></i>'}).join('');fi=0;$('fr').scrollLeft=0;dots();
   }
   function dots(){[].forEach.call($('fd').children,function(e,i){e.className=i===fi?'on':''})}
+  // a new card every 2 seconds (Abhishek, 1 Jan 2027); it waits while a finger is on the cards
   function move(){
     clearTimeout(ft);
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; // phones set to "Reduce Motion": change without sliding
     $('fd').className='fd go';
     ft=setTimeout(function(){
-      var f=$('fr'),n=f.children.length;
+      var f=$('fr'),n=$('fd').children.length;
       if(document.hidden||here()!=='home'||!$('hi').hidden||n<2)return move();
-      fi=(fi+1)%n;f.scrollTo({left:f.children[fi].offsetLeft-20,behavior:'smooth'});dots();move()},5000);
+      var to=fi+1,w=f.children[1].offsetLeft-f.children[0].offsetLeft;
+      if(calm){fi=to%n;f.scrollLeft=fi*w}
+      else{fi=to%n;f.scrollTo({left:to*w,behavior:'smooth'});if(!fi)setTimeout(function(){if(Math.round(f.scrollLeft/w)>=n)f.scrollLeft=0},900)}
+      dots();move()},calm?3000:2000);
   }
   $('fr').addEventListener('scroll',function(){clearTimeout(this.w);var f=this;this.w=setTimeout(function(){
-    var k=Math.round(f.scrollLeft/(f.clientWidth-30));if(k!==fi&&f.children[k]){fi=k;dots();move()}},120)},{passive:true});
+    var n=$('fd').children.length,k=Math.round(f.scrollLeft/(f.children[1].offsetLeft-f.children[0].offsetLeft));
+    if(k>=n){f.scrollLeft=0;k=0}
+    if(k!==fi){fi=k;dots();move()}},140)},{passive:true});
   $('fr').addEventListener('touchstart',function(){clearTimeout(ft);$('fd').className='fd'},{passive:true});
   $('fr').addEventListener('touchend',function(){setTimeout(move,3000)},{passive:true});
   $('fr').addEventListener('click',function(e){var b=e.target.closest('.fc');if(!b)return;b.dataset.go==='pace'?document.querySelector('.opt.pc').click():$(b.dataset.go).click()});
