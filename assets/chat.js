@@ -1,5 +1,5 @@
 /* Chasers chat: bottom-right help box. Standard questions are answered instantly here;
-   anything else goes to the Chasers team on WhatsApp (8750011755) with the message ready to send.
+   for anything else, a link opens WhatsApp to the Chasers team (8750011755).
    The Chasers Captain opens this same box, so there is one set of answers to keep up to date. */
 (function () {
   var NUM = '918750011755';
@@ -14,7 +14,7 @@
     { q: 'Bib collection', a: '<b>Green Noida HM</b>: Sat 30 Jan 2027, 10 AM to 6 PM, at NPX Tower, Sector 153, Noida. Report by 5:15 AM on race morning.<br><br><b>Chase Delhi HM</b>: bib collection details come on WhatsApp and email in race week.' },
     { q: "What's included?", a: 'A dry-fit race T-shirt, a chip-timed run, a finisher medal, race photos, refreshments, and Zumba and entertainment at the finish. Hydration and medical support run along the course.' },
     { q: "It's my first race", a: 'Perfect! Start with the <b>5K</b> or the <b>2K fun run</b> at Green Noida. There are pacers on the longer distances and a crowd cheering at the finish. <a href="/train/">Get a free training plan →</a>' },
-    { q: 'Group or corporate entry', a: 'Running as a company team? Use our <a href="/corporate-registration-gnhm-2/">corporate registration for Green Noida HM →</a><br>For a club or a big group, tap <b>Ask the team</b> below and tell us how many runners.' },
+    { q: 'Group or corporate entry', a: 'Running as a company team? Use our <a href="/corporate-registration-gnhm-2/">corporate registration for Green Noida HM →</a><br>For a club or a big group, tap <b>Chat with us on WhatsApp</b> below and tell us how many runners.' },
     { q: 'The 1 Jan challenge', a: 'Run 3 km a day for 30 or 80 days, or 50 km a week all the way to Chase Delhi. It\'s free. <a href="/challenges.html">Take the challenge →</a>' },
     { q: 'Find my results', a: 'Search your name or bib number on the <a href="/results.html">Results page</a>. Every Chasers race you\'ve run shows up in one profile.' },
     { q: 'Make my poster', a: 'Make your I AM CHASER poster in a minute: <a href="/poster/gnhm2/">Green Noida</a> · <a href="/poster/cdhm27/">Chase Delhi</a>' },
@@ -22,7 +22,7 @@
   ];
   if (BIZ) A = [
     { q: 'What events do you organise?', a: 'Corporate runs, township and RWA runs, cause runs, stadium runs and fitness days. We handle the route, permissions, timing, medals, T-shirts, crew and the race-day show.' },
-    { q: 'How does it work?', a: 'Tell us the date, place and number of people. We send a plan and a quote, then run everything on the day. Tap <b>Ask the team</b> below to start.' },
+    { q: 'How does it work?', a: 'Tell us the date, place and number of people. We send a plan and a quote, then run everything on the day. Tap <b>Chat with us on WhatsApp</b> below to start.' },
     { q: 'Sponsor a Chasers race', a: 'Put your brand in front of thousands of runners: <a href="/partners.html">see partner options →</a>' },
     { q: 'See our own races', a: '<a href="/#calendar">All Chasers races →</a>' }
   ];
@@ -49,7 +49,7 @@
     '#cgchat .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}' +
     '#cgchat .opts button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;background:#fff;color:#141A26;border:1px solid #D9DDE3}' +
     '#cgchat .opts button:hover{border-color:#141A26}' +
-    '#cgchat .opts .ask{background:#25D366;border-color:#25D366;color:#fff}' +
+    '#cgchat .opts .ask{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none}#cgchat .opts .ask svg{width:16px;height:16px}' +
     '#cgchat .frm{background:#fff;border:1px solid #ECEEF1;border-radius:14px;padding:12px;margin-top:4px;animation:cgin .3s ease}' +
     '#cgchat .frm p{margin:0 0 8px;font-size:13px;color:#5B6470}' +
     '#cgchat input,#cgchat textarea{width:100%;box-sizing:border-box;border:1px solid #D9DDE3;border-radius:12px;padding:10px 12px;font:500 14px inherit;font-family:inherit;margin-bottom:8px;background:#fff;color:#141A26}' +
@@ -106,35 +106,18 @@
       b.onclick = function () { o.remove(); say(it.q, true); setTimeout(function () { say(it.a); say('Anything else?'); menu(); }, 350); };
       o.appendChild(b);
     });
-    var ask = document.createElement('button');
-    ask.type = 'button'; ask.className = 'ask'; ask.textContent = 'Ask the team on WhatsApp';
-    ask.onclick = function () { o.remove(); say('I want to ask the team', true); setTimeout(form, 300); };
+    var ask = document.createElement('a');
+    ask.className = 'ask'; ask.href = 'https://wa.me/' + NUM; ask.target = '_blank'; ask.rel = 'noopener';
+    ask.innerHTML = waIcon + 'Chat with us on WhatsApp';
     o.appendChild(ask);
     body.appendChild(o);
     body.scrollTop = body.scrollHeight;
-  }
-  function form() {
-    var f = document.createElement('div');
-    f.className = 'frm';
-    f.innerHTML = '<p>Type your question. WhatsApp opens with it ready to send, and our team replies there.</p>' +
-      '<input type="text" placeholder="Your name" autocomplete="name">' +
-      '<textarea placeholder="Your question…"></textarea>' +
-      '<button class="send" type="button">' + waIcon + 'Send on WhatsApp</button>';
-    body.appendChild(f);
-    body.scrollTop = body.scrollHeight;
-    var ta = f.querySelector('textarea'); ta.focus();
-    f.querySelector('.send').onclick = function () {
-      var name = f.querySelector('input').value.trim(), msg = ta.value.trim();
-      if (!msg) { ta.focus(); ta.style.borderColor = '#B3262F'; return; }
-      var t = 'Hi Chasers team!\n' + msg + (name ? '\n\n— ' + name : '') + '\n\nPage: ' + location.href.split('?')[0].split('#')[0];
-      window.open('https://wa.me/' + NUM + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
-    };
   }
   var started = false;
   function open() {
     root.classList.add('open');
     if (window.CGCaptainClose) window.CGCaptainClose();
-    if (!started) { started = true; say('Hi Chaser! 👋 Pick a question for an instant answer, or ask our team.'); menu(); }
+    if (!started) { started = true; say('Hi Chaser! 👋 Pick a question for an instant answer, or chat with our team on WhatsApp.'); menu(); }
   }
   function close() { root.classList.remove('open'); }
   root.querySelector('.btn').addEventListener('click', function () { root.classList.contains('open') ? close() : open(); });
