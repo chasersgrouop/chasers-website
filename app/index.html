@@ -46,7 +46,21 @@ body.in-chal .back,body.in-ev .back{display:inline-flex}
 /* home */
 h1{margin:18px 0 2px;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 .sub{margin:0 0 14px;font-size:15px;color:var(--mut)}
-.opts{display:grid;gap:10px;padding-bottom:120px}
+.opts{display:grid;gap:10px}
+/* moving cards under the tabs */
+.fl{margin:16px -20px 0;padding-bottom:110px}
+.fr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;padding:0 20px;scroll-padding:0 20px}.fr::-webkit-scrollbar{display:none}
+.fc{flex:none;width:100%;scroll-snap-align:start;position:relative;display:flex;align-items:stretch;min-height:124px;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#F6F7F9;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.fc>span{flex:1;min-width:0;padding:14px 8px 14px 16px;display:flex;flex-direction:column;justify-content:center}
+.fc small{font-size:12.5px;font-weight:800;color:var(--c)}
+.fc b{margin-top:3px;font-size:20px;line-height:1.15;letter-spacing:-.025em}
+.fc em{margin-top:5px;font-style:normal;font-size:13.5px;line-height:1.35;color:var(--mut)}
+.fc img{flex:none;align-self:stretch;width:104px;height:auto;min-height:122px;object-fit:cover;display:block;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.fd{display:flex;gap:6px;padding:10px 20px 0}.fd i{flex:1;height:4px;border-radius:4px;background:#E1E4E9;overflow:hidden}
+.fd i::after{content:"";display:block;width:100%;height:100%;border-radius:4px;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.fd i.on::after{transform:none}.fd.go i.on::after{animation:fill 5s linear}
+@keyframes fill{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.fd.go i.on::after{animation:none}}
 .opt{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 36px;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:18px;padding:14px 16px;min-height:78px;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(20,26,38,.14);transition:transform .15s}
 .opt:active{transform:scale(.98)}
 .opt.ch{background:radial-gradient(420px 220px at 100% 0%,#D23A44 0%,#8F1D26 55%,#5E1219 100%)}
@@ -153,6 +167,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <span class="tx"><b>Your Events</b><span>Upcoming Chasers races</span></span><i aria-hidden="true">→</i>
 </button>
 </div>
+<div class="fl" aria-label="For you"><div class="fr" id="fr"></div><div class="fd" id="fd" aria-hidden="true"></div></div>
 </section>
 
 <section id="events" aria-label="Your events">
@@ -269,7 +284,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('hiSkip').addEventListener('click',function(){ls('cgNameSkip','1');shut()});
   $('hiEdit').addEventListener('click',function(){ask();$('hiName').focus()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hi').hidden)$('hiSkip').click()});
-  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res')results();if(v==='chal')board();else greet();window.scrollTo(0,0)}
+  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res')results();if(v==='chal')board();else greet();if(v==='home')cards();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
   (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=Math.ceil((new Date(e.dataset.to)-Date.now())/864e5);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
@@ -323,6 +338,36 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     return [{n:'Green Noida HM',c:'#1F5A14',t:'2027-01-31T05:30:00+05:30',w:'Sun 31 Jan 2027 · 21.1K, 10.5K, 5K, 2K',u:'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434'},
       {n:'Chase Delhi HM',c:'#9A4600',t:'2027-03-14T05:00:00+05:30',w:'Sun 14 Mar 2027 · 21.1K, 10K, 5K, 3K',u:'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236'}].filter(function(x){return new Date(x.t)>Date.now()})[0];
   }
+  // moving cards on the home screen: every number is real (challenge stats, the race date, the runner's own best time)
+  var ST=null,fi=0,ft=0;
+  function cards(){
+    var t=get(),x=next(),best=ls('cgBest'),out=[],day=Math.floor((Date.now()-Date.parse('2027-01-01T00:00:00+05:30'))/864e5)+1,ran=ST&&ST.ranToday>=5?ST.ranToday:0;
+    if(day<=80)out.push({c:'#B3262F',p:'pack',go:'goChal',k:t?'Day '+day+' of the challenge':'Chasers Challenge',
+      b:ran?ran+' Chasers ran today. Did you?':t?'Ran today? Tick it now.':ST&&ST.joined>=50?ST.joined+' Chasers. One challenge.':'Show up. Keep chasing.',
+      e:t?'Every tick takes you closer to your medal.':'In the challenge? Log in and tick your first run.'});
+    out.push(best?{c:'#0A6793',p:'smile',go:'goResults',k:'Your best',b:best+'. Time to beat it?',e:'See all your races and ranks.'}
+      :{c:'#0A6793',p:'smile',go:'goResults',k:'Ran with us before?',b:'How fast were you?',e:'Find your time and rank in seconds.'});
+    if(x){var d=Math.ceil((new Date(x.t)-Date.now())/864e5);out.push({c:x.c,p:'start',go:'goEvents',k:x.n,b:d>1?d+' days to race day':d===1?'Race day is tomorrow!':'It\'s race day!',e:x.w.split(' · ')[1]+'. Entries are open.'})}
+    out.push({c:'#2A3A5E',p:'stride',go:'pace',k:'Pace Plus',b:'What could you run next?',e:'Get your predicted finish time in 10 seconds.'});
+    $('fr').innerHTML=out.map(function(o){return '<button type="button" class="fc" data-go="'+o.go+'" style="--c:'+o.c+'"><span><small>'+esc(o.k)+'</small><b>'+esc(o.b)+'</b><em>'+esc(o.e)+'</em></span><img src="../assets/photos/app-'+o.p+'.jpg" alt="" width="104" height="124"></button>'}).join('');
+    $('fd').innerHTML=out.map(function(){return '<i></i>'}).join('');fi=0;$('fr').scrollLeft=0;dots();
+  }
+  function dots(){[].forEach.call($('fd').children,function(e,i){e.className=i===fi?'on':''})}
+  function move(){
+    clearTimeout(ft);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    $('fd').className='fd go';
+    ft=setTimeout(function(){
+      var f=$('fr'),n=f.children.length;
+      if(document.hidden||here()!=='home'||!$('hi').hidden||n<2)return move();
+      fi=(fi+1)%n;f.scrollTo({left:f.children[fi].offsetLeft-20,behavior:'smooth'});dots();move()},5000);
+  }
+  $('fr').addEventListener('scroll',function(){clearTimeout(this.w);var f=this;this.w=setTimeout(function(){
+    var k=Math.round(f.scrollLeft/(f.clientWidth-30));if(k!==fi&&f.children[k]){fi=k;dots();move()}},120)},{passive:true});
+  $('fr').addEventListener('touchstart',function(){clearTimeout(ft);$('fd').className='fd'},{passive:true});
+  $('fr').addEventListener('touchend',function(){setTimeout(move,3000)},{passive:true});
+  $('fr').addEventListener('click',function(e){var b=e.target.closest('.fc');if(!b)return;b.dataset.go==='pace'?document.querySelector('.opt.pc').click():$(b.dataset.go).click()});
+
   function card(id){
     var a=runs(id),best={},cnt={},km=0,name=a.map(function(r){return r.name}).sort(function(x,y){return y.length-x.length})[0]||'Chaser',far=0;
     var rows=a.map(function(r,i){
@@ -340,7 +385,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     var L=a[a.length-1],P=Object.keys(best).sort(function(x,y){return cnt[y]-cnt[x]||parseFloat(y)-parseFloat(x)})[0],st;
     if(a.length===1)st=[[tm(L.s),esc(L.d)+' time'],L.pacer?['Pacer','thank you!']:L.pos?[nth(L.pos),'of '+L.of+' runners']:[esc(L.d),'distance'],[tm(L.s/L.km),'per km']];
     else st=[[a.length,'races run'],[Math.round(km)+' km','raced'],P?[tm(best[P]),P+' best time']:['Pacer','thank you!']];
-    var x=next();
+    var x=next();ls('cgBest',P?P+' in '+tm(best[P]):'');
     $('resMe').innerHTML='<div class="me"><small>Chaser since '+esc(a[0].race.label.split(' ').slice(1).join(' '))+'</small><h2>'+esc(name)+'</h2><dl>'+st.map(function(s){return '<div><dt>'+s[1]+'</dt><dd>'+s[0]+'</dd></div>'}).join('')+'</dl></div>'+
       '<h3 class="rh">'+(a.length>1?'Your races':'Your race')+'</h3>'+rows.join('')+
       (x?'<div class="nx" style="--c:'+x.c+'"><div><b>'+(P?'Next: beat it at ':'Next chase: ')+x.n+'</b><span>'+x.w+'</span></div><a href="'+x.u+'" target="_blank" rel="noopener">Register ↗</a></div>':'')+
@@ -352,7 +397,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
     var b=e.target.closest('.hit');if(!b)return;var r=runs(b.dataset.id)[0];
     ls(ME,JSON.stringify({k:r.race.key,d:r.d,b:r.bib,n:r.name}));card(r.id);window.scrollTo(0,0)});
   $('resMe').addEventListener('click',function(e){if(e.target.id!=='resAgain')return;
-    try{localStorage.removeItem(ME)}catch(x){}
+    try{localStorage.removeItem(ME);localStorage.removeItem('cgBest')}catch(x){}
     $('resMe').hidden=true;$('resFind').hidden=false;$('resQ').value='';$('resList').innerHTML='';window.scrollTo(0,0);$('resQ').focus()});
   // a login link that points at the app: /app/?t=TOKEN
   var q=new URLSearchParams(location.search);
@@ -381,7 +426,8 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   });
   $('logout').addEventListener('click',function(e){e.preventDefault();set('');fr.removeAttribute('src');board()});
   window.addEventListener('focus',function(){if(document.body.classList.contains('in-chal'))board()});
-  view(here());
+  view(here());move();
+  if(API)fetch(API+'?action=stats').then(function(r){return r.json()}).then(function(s){if(s&&s.ok){ST=s;if(here()==='home'&&!fi)cards()}}).catch(function(){});
 
   if(!ls('cgName')&&!ls('cgNameSkip')&&!get()&&!location.hash)ask();
   sendName();

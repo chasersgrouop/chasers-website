@@ -291,7 +291,7 @@ ${race?`<span style="font-size:11px;font-weight:800;color:${race.c}">${race.n}</
 <div class="bar" style="margin:14px 0 6px;background:#2A2A2E"><i style="width:${Math.min(100,s.km/cur.km*100)}%"></i></div>
 <div class="bar" style="height:6px;margin-bottom:18px;background:#2A2A2E"><i style="width:${Math.min(100,s.days/cur.days*100)}%;background:#F5F5F3"></i></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">${days}</div>
-<p class="note" style="color:#A8A8AE">Enter today's or yesterday's km. A day counts as a run day from ${RUN_MIN} km. ${cur.km-s.km>0?`<b style="color:#F5F5F3">${Math.round((cur.km-s.km)*10)/10} km to go this ${cur.name==='Kick-off'?'kick-off':'week'}.</b>`:'<b style="color:#F5F5F3">Target hit. Nice.</b>'}</p>`;
+<p class="note" style="color:#5B6470">Enter today's or yesterday's km. A day counts as a run day from ${RUN_MIN} km. ${cur.km-s.km>0?`<b style="color:#141A26">${Math.round((cur.km-s.km)*10)/10} km to go this ${cur.name==='Kick-off'?'kick-off':'week'}.</b>`:'<b style="color:#F5F5F3">Target hit. Nice.</b>'}</p>`;
     tc.querySelectorAll('input[data-i]').forEach(inp=>inp.onchange=()=>{
       const i=+inp.dataset.i,old=st.km[i],v=Math.round(Math.max(0,Math.min(60,parseFloat(inp.value)||0))*10)/10;st.km[i]=v;
       toast(v?`${v} km logged for ${fmt(i)}.`:'Cleared.');render();
