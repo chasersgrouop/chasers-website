@@ -359,10 +359,10 @@ function drawTeam(){
     var s=opts(make('select','dist'),'Distance',FEES.map(function(f){return [f.code,f.code]}),r.cat);s.id='r'+r.k+'-cat';s.dataset.key='cat';s.setAttribute('aria-label','Distance for runner '+(i+1));
     top.append(who,s,make('b','fee'));c.append(top);
     if(open===i){
-      var b=make('div','body'),n=text(r,'name'),d=text(r,'dob','date'),p=text(r,'phone','tel','Uses yours if empty'),m=text(r,'email','email','Uses yours if empty');
+      var b=make('div','body'),n=text(r,'name'),d=text(r,'dob','date'),p=text(r,'phone','tel','Uses yours if empty'),m=text(r,'email','email','Runner\'s own email');
       n.maxLength=80;d.min='1920-01-01';d.max='2026-12-31';p.inputMode='numeric';p.maxLength=16;m.maxLength=120;
       b.append(field(r,'name','Full name',n),field(r,'dob','Date of birth',d),field(r,'gender','Gender',opts(make('select'),'Choose',GENDERS.map(function(g){return [g,g]}),r.gender)),
-        field(r,'size','T-shirt size',opts(make('select'),'Choose',SIZES.map(function(z){return [z,sizeName(z)]}),r.size)),field(r,'phone','Mobile (optional)',p),field(r,'email','Email (optional)',m));
+        field(r,'size','T-shirt size',opts(make('select'),'Choose',SIZES.map(function(z){return [z,sizeName(z)]}),r.size)),field(r,'phone','Mobile (optional)',p),field(r,'email','Email for their own confirmation (optional)',m));
       var a=make('div','ra'),x=make('button','link','Remove'),q=make('button','mini go',i<team.length-1?'Next runner':'Done');x.type=q.type='button';x.dataset.remove='';q.dataset.next='';if(team.length<=2)x.hidden=true;
       a.append(x,q);b.append(a);c.append(b);
     }
@@ -478,7 +478,7 @@ $('f1').addEventListener('submit',function(ev){
   busy('go1','Saving your details…');save();
   call({action:'start',token:rid,club:$('club').value,contact:c,insta:mode==='solo'?$('insta').value.trim():'',group:mode==='group',runners:list,agree:true,seen:total}).then(function(r){
     if(!r.ok){if(r.refresh)load();throw own(r.error)}
-    busy('go1');cur={token:rid,id:r.id,amount:r.amount,regs:r.regs,count:list.length,lines:lines(list.map(function(x){return x.cat})),club:$('club').value,name:c.name,t:Date.now()};
+    busy('go1');cur={token:rid,id:r.id,amount:r.amount,regs:r.regs,count:list.length,lines:lines(list.map(function(x){return x.cat})),mails:list.filter(function(x){return x.email&&x.email.toLowerCase()!==c.email.toLowerCase()}).length,club:$('club').value,name:c.name,t:Date.now()};
     if(r.paid)return done();put(LS,KEY,cur);pay();
   }).catch(function(x){busy('go1');$('m1').className='msg err';$('m1').textContent=x.own?x.message:'That didn\'t save. Check your internet and press the button again.'});
 });
@@ -532,7 +532,7 @@ $('f2').addEventListener('submit',function(ev){
 /* ---- step 3 ---- */
 function done(){
   put(LS,KEY,null);var d=get(SS,KEY)||{};put(SS,KEY,{club:cur.club,name:cur.count>1?d.name:'',phone:d.phone,email:d.email,mode:d.mode});
-  head('We\'ve got you, '+first()+'.',(cur.count>1?'All '+cur.count+' registrations':'Your '+cur.lines[0].code+' registration')+' and your payment proof are in. A confirmation is on its way to your email.');
+  head('We\'ve got you, '+first()+'.',(cur.count>1?'All '+cur.count+' registrations':'Your '+cur.lines[0].code+' registration')+' and your payment proof are in. A confirmation is on its way to your email'+(cur.mails?', and to each runner whose own email you added.':'.'));
   $('done-id').textContent=cur.id;$('regs').textContent='';$('regs').hidden=cur.count<2;
   if(cur.count>1)cur.regs.forEach(function(r){var l=make('li');l.append(make('b','',r.id),make('span','',r.name),make('i','',r.cat));$('regs').append(l)});
   $('tl').textContent='Paid';show(3);

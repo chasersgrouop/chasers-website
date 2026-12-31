@@ -7,7 +7,7 @@
  *  - takes one runner, or a group of up to 15 paid for in one go (one row per runner, same Booking No)
  *  - saves every registration from chasersgroup.com/register/chase-delhi/ in the "Registrations" tab
  *  - saves payment screenshots in the same Drive folder the Google Form used
- *  - emails the person who booked once their payment proof is in
+ *  - once the payment proof is in, emails the person who booked, and each group runner whose own email was given
  *
  * After pasting: run setup() once, then Deploy > New deployment > Web app
  * (Execute as: Me, Who has access: Anyone).
@@ -27,6 +27,8 @@ const HEAD = ['Timestamp', 'Reg No', 'Status', 'Club', 'Full Name', 'Contact Num
   'UPI Transaction No', 'Payment Screenshot', 'Paid At', 'Instagram', 'Declaration', 'Email Sent', 'Notes', 'Token'];
 const C = {}; HEAD.forEach((h, i) => C[h] = i + 1);
 const WAIT = 'Payment pending', CHECK = 'Check payment', OFF = 'Cancelled';
+const TODO = 'Pending', TODO_RUNNER = 'Runner email pending'; // values in the Email Sent column
+const KEEP = 15; // daily emails kept back for people who book; runner emails wait for the next day
 const MAX_GROUP = 15; // most runners in one booking
 const SIZES = ['34-XS', '36-S', '38-M', '40-L', '42-XL', '44-XXL', '46-XXXL'];
 const GENDERS = ['Male', 'Female', 'Other'];
@@ -184,7 +186,7 @@ function pay_(b) {
     rows.forEach(r => {
       sh.getRange(r, C['UPI Transaction No'], 1, 3).setValues([[utr, url, new Date()]]);
       sh.getRange(r, C['Status']).setValue(CHECK);
-      sh.getRange(r, C['Email Sent']).setValue('Pending');
+      sh.getRange(r, C['Email Sent']).setValue(TODO);
       if (twin) sh.getRange(r, C['Notes']).setValue('Same transaction number as ' + twinNo);
     });
     SpreadsheetApp.flush();
@@ -194,53 +196,84 @@ function pay_(b) {
 }
 
 /* ---------- email ---------- */
-function buildEmail_(list) { // every row of one booking
-  const r = list[0], many = list.length > 1;
-  const h = (row, k) => esc_(String(row[C[k] - 1]).replace(/^'/, '')), g = k => h(r, k);
-  const cell = 'padding:9px 0;font-size:15px;border-bottom:1px solid #E3E7F2;';
-  const line = (a, b) => `<tr><td style="${cell}color:#5C6788">${a}</td><td style="${cell}text-align:right;font-weight:700;color:#0A1640">${b}</td></tr>`;
-  const mine = many ? line('Group booking number', g('Booking No')) + line('Runners', list.length)
-    : line('Registration number', g('Reg No')) + line('Distance', g('Category')) + line('T-shirt', g('T-Shirt Size'));
-  const team = !many ? '' : `<p style="margin:26px 0 6px;font-size:18px;font-weight:800;color:#0A1640">Your runners</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">` +
-    list.map(x => `<tr><td style="${cell}font-weight:700;color:#0A1640;white-space:nowrap;padding-right:12px">${h(x, 'Reg No')}</td><td style="${cell}color:#3A4566">${h(x, 'Full Name')}</td><td style="${cell}text-align:right;color:#0A1640;white-space:nowrap">${h(x, 'Category')} · ${h(x, 'T-Shirt Size')}</td></tr>`).join('') +
-    `</table><p style="margin:12px 0 0;font-size:14px;line-height:1.55;color:#5C6788">Each runner needs their own registration number for bib collection, so please share this list with your group.</p>`;
-  return {
-    subject: `${r[C['Booking No'] - 1]}: your ${RACE} ${many ? 'group booking' : 'registration'}`,
-    html: `<div style="background:#EEF1F8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif"><table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">
+const WHEN = [['Race day', 'Sun 14 Mar 2027, Dwarka, Delhi'], ['Bib collection', 'Sat 13 Mar 2027, 9 AM to 6 PM, Dwarka']];
+const CELL = 'padding:9px 0;font-size:15px;border-bottom:1px solid #E3E7F2;';
+const line_ = (a, b) => `<tr><td style="${CELL}color:#5C6788">${a}</td><td style="${CELL}text-align:right;font-weight:700;color:#0A1640">${b}</td></tr>`;
+const clean_ = (row, k) => esc_(String(row[C[k] - 1]).replace(/^'/, ''));
+
+/** The look shared by both emails. */
+function frame_(title, text, lines, extra) {
+  return `<div style="background:#EEF1F8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif"><table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">
 <tr><td><img src="${SITE}/assets/poster-chase-delhi.jpg" width="560" alt="${RACE}, Sun 14 March 2027" style="width:100%;height:auto;display:block"></td></tr>
 <tr><td style="padding:28px 26px">
-<p style="margin:0;font-size:26px;font-weight:900;line-height:1.15;color:#0A1640">We've got your ${many ? 'group booking' : 'registration'}, ${g('Booked By')}.</p>
-<p style="margin:12px 0 20px;font-size:16px;line-height:1.55;color:#3A4566">Our team is matching your payment now. If something doesn't add up, we'll call or WhatsApp you.${many ? '' : ' Keep your registration number for bib collection.'}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-${mine}${line('Club', g('Club'))}${line('Amount', '₹' + g('Booking Total'))}${line('UPI transaction', g('UPI Transaction No'))}${line('Race day', 'Sun 14 Mar 2027, Dwarka, Delhi')}${line('Bib collection', 'Sat 13 Mar 2027, 9 AM to 6 PM, Dwarka')}
-</table>${team}
+<p style="margin:0;font-size:26px;font-weight:900;line-height:1.15;color:#0A1640">${title}</p>
+<p style="margin:12px 0 20px;font-size:16px;line-height:1.55;color:#3A4566">${text}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lines}</table>${extra || ''}
 <p style="margin:26px 0 0"><a href="${SITE}/poster/cdhm27/" style="display:inline-block;background:#FF8A00;color:#0A1640;text-decoration:none;font-weight:800;font-size:15px;padding:15px 26px;border-radius:999px">Make your race poster</a></p>
 <p style="margin:22px 0 0;font-size:14px;line-height:1.55;color:#5C6788">Something wrong in these details? <a href="${WHATSAPP}" style="color:#0A1640;font-weight:700">Message us on WhatsApp</a> or reply to this email.</p>
 </td></tr>
 <tr><td style="background:#0A1640;padding:20px 26px;text-align:center"><img src="${SITE}/assets/cg-lockup.png" width="120" alt="Chasers, #ChasersGroup" style="display:inline-block;height:auto"></td></tr>
-</table></div>`
+</table></div>`;
+}
+
+/** For one runner in a group: only their own details, no payment. */
+function buildRunnerEmail_(r) {
+  const g = k => clean_(r, k);
+  return {
+    subject: `${r[C['Reg No'] - 1]}: you're registered for ${RACE}`,
+    html: frame_(`You're on the list, ${g('Full Name')}.`,
+      `${g('Booked By')} registered you as part of a group booking. We're matching the payment now. Keep your registration number for bib collection.`,
+      line_('Registration number', g('Reg No')) + line_('Distance', g('Category')) + line_('T-shirt', g('T-Shirt Size')) + line_('Club', g('Club')) + WHEN.map(w => line_(w[0], w[1])).join(''))
   };
 }
 
-function sendEmail_(sh, token) {
-  const rows = rowsOf_(sh, token).filter(r => sh.getRange(r, C['Email Sent']).getValue() === 'Pending');
-  if (!rows.length) return;
-  const set = v => rows.forEach(r => sh.getRange(r, C['Email Sent']).setValue(v));
-  try {
-    if (MailApp.getRemainingDailyQuota() < 1) return; // stays "Pending"; the hourly job sends it
-    const list = rows.map(r => read_(sh, r)), m = buildEmail_(list);
-    MailApp.sendEmail({ to: list[0][C['Booked By Email'] - 1], subject: m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO });
-    set('Yes');
-  } catch (x) { set('Failed: ' + String(x.message || x).slice(0, 80)); }
+/** For the person who booked. */
+function buildEmail_(list) { // every row of one booking
+  const r = list[0], many = list.length > 1;
+  const h = clean_, g = k => h(r, k), cell = CELL, line = line_;
+  const mine = many ? line('Group booking number', g('Booking No')) + line('Runners', list.length)
+    : line('Registration number', g('Reg No')) + line('Distance', g('Category')) + line('T-shirt', g('T-Shirt Size'));
+  const team = !many ? '' : `<p style="margin:26px 0 6px;font-size:18px;font-weight:800;color:#0A1640">Your runners</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">` +
+    list.map(x => `<tr><td style="${cell}font-weight:700;color:#0A1640;white-space:nowrap;padding-right:12px">${h(x, 'Reg No')}</td><td style="${cell}color:#3A4566">${h(x, 'Full Name')}</td><td style="${cell}text-align:right;color:#0A1640;white-space:nowrap">${h(x, 'Category')} · ${h(x, 'T-Shirt Size')}</td></tr>`).join('') +
+    `</table><p style="margin:12px 0 0;font-size:14px;line-height:1.55;color:#5C6788">Each runner needs their own registration number for bib collection. Runners whose own email you added get it by email too. Please share this list with everyone else.</p>`;
+  return {
+    subject: `${r[C['Booking No'] - 1]}: your ${RACE} ${many ? 'group booking' : 'registration'}`,
+    html: frame_(`We've got your ${many ? 'group booking' : 'registration'}, ${g('Booked By')}.`,
+      `Our team is matching your payment now. If something doesn't add up, we'll call or WhatsApp you.${many ? '' : ' Keep your registration number for bib collection.'}`,
+      mine + line('Club', g('Club')) + line('Amount', '₹' + g('Booking Total')) + line('UPI transaction', g('UPI Transaction No')) + WHEN.map(w => line(w[0], w[1])).join(''), team)
+  };
 }
 
-/** Runs every hour: sends confirmations that waited for the daily email limit. */
+function mail_(to, m) { MailApp.sendEmail({ to: to, subject: m.subject, htmlBody: m.html, name: 'Chasers Group', replyTo: REPLY_TO }); }
+
+/** Emails the person who booked, then the group's runners. Whatever the daily limit stops stays marked for the hourly job. */
+function sendEmail_(sh, token) { sendBooker_(sh, token); sendRunners_(sh, token); }
+
+function sendBooker_(sh, token) {
+  const rows = rowsOf_(sh, token).filter(r => sh.getRange(r, C['Email Sent']).getValue() === TODO);
+  if (!rows.length || MailApp.getRemainingDailyQuota() < 1) return;
+  const list = rows.map(r => read_(sh, r)), by = list[0][C['Booked By Email'] - 1];
+  let ok = 'Yes';
+  try { mail_(by, buildEmail_(list)); } catch (x) { ok = 'Failed: ' + String(x.message || x).slice(0, 80); }
+  rows.forEach((r, i) => sh.getRange(r, C['Email Sent']).setValue(list[i][C['Email'] - 1] === by ? ok : TODO_RUNNER));
+}
+
+function sendRunners_(sh, token) {
+  rowsOf_(sh, token).forEach(r => {
+    const cell = sh.getRange(r, C['Email Sent']);
+    if (cell.getValue() !== TODO_RUNNER || MailApp.getRemainingDailyQuota() <= KEEP) return;
+    const v = read_(sh, r);
+    try { mail_(v[C['Email'] - 1], buildRunnerEmail_(v)); cell.setValue('Yes'); } catch (x) { cell.setValue('Failed: ' + String(x.message || x).slice(0, 80)); }
+  });
+}
+
+/** Runs every hour: sends what waited for the daily email limit, people who booked first. */
 function sendPendingEmails() {
   const sh = tab_('Registrations'), last = lastRow_(sh);
   if (last < 2) return;
-  const tokens = sh.getRange(2, C['Token'], last - 1, 1).getValues(), sent = {};
-  sh.getRange(2, C['Email Sent'], last - 1, 1).getValues().forEach((v, i) => {
-    const t = tokens[i][0];
-    if (v[0] === 'Pending' && t && !sent[t]) { sent[t] = true; sendEmail_(sh, t); }
-  });
+  const tokens = sh.getRange(2, C['Token'], last - 1, 1).getValues(), state = sh.getRange(2, C['Email Sent'], last - 1, 1).getValues();
+  const of = k => tokens.map((t, i) => state[i][0] === k ? t[0] : '').filter((t, i, a) => t && a.indexOf(t) === i);
+  const first = of(TODO), later = of(TODO_RUNNER);
+  first.forEach(t => sendBooker_(sh, t));
+  first.concat(later).forEach(t => sendRunners_(sh, t));
 }
