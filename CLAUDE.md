@@ -31,7 +31,8 @@ Do **not** regenerate pages from the old Claude Design canvas or with `_tools/ex
   - a video hero (`assets/video/hero-loop.mp4`, to be replaced with real footage) and a rotating strap
   - compact race cards in the hero
   - scroll reveals, a centred Back to top button and a race-colour Register bar
-  - the Chasers Captain helper (`assets/captain.js`, art in `assets/brand/chasers-captain*.png`): spins in with a colour burst, walks back and forth with a flapping headband, and opens a "How can I help you?" card with quick answers. Homepage only for now. Keep its race dates, prices and links in step with the site.
+  - the Chasers Captain helper (`assets/captain.js`, art in `assets/brand/chasers-captain*.png`): spins in with a colour burst, walks back and forth with a flapping headband, and opens a "How can I help you?" card with quick answers. On every page except `event-management.html`; on form and poster pages (`/register`, `/corporate-registration`, `/poster`, `/my-challenge`) it is a small round face button. Tapping him opens the help chat below.
+  - the help chat (`assets/chat.js`), bottom right on every page: instant answers to standard questions, then "Ask the team on WhatsApp", which opens WhatsApp to the team number 8750011755 with the message and page ready. The answers live only in `chat.js`; keep their race dates, prices and links in step with the site.
   - a small Register tab that stays under the menu while scrolling, and a travelling race-colour line on the strap and that tab
   - a New Year greeting on every page (`assets/newyear.js`), which switches itself off after 7 Jan 2027
 - `event-management.html` keeps its own existing theme (Abhishek, 31 Dec).
