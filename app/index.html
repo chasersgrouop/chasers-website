@@ -221,7 +221,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <input id="link" type="url" placeholder="Then paste the link from the email here">
 <button type="button" id="use" class="btn ghost">Open my board</button>
 </details>
-<p class="p" style="margin-top:20px">Not signed up yet? <a href="../challenges.html#join" target="_blank" rel="noopener">Join the challenge, it's free ↗</a></p>
+<p class="p" id="joinNote" style="margin-top:20px">Not signed up yet? <a href="../challenges.html#join" target="_blank" rel="noopener">Join the challenge, it's free ↗</a></p>
 </div>
 </div>
 <div id="board" hidden>
@@ -427,7 +427,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('logout').addEventListener('click',function(e){e.preventDefault();set('');fr.removeAttribute('src');board()});
   window.addEventListener('focus',function(){if(document.body.classList.contains('in-chal'))board()});
   view(here());move();
-  if(API)fetch(API+'?action=stats').then(function(r){return r.json()}).then(function(s){if(s&&s.ok){ST=s;if(here()==='home'&&!fi)cards()}}).catch(function(){});
+  if(API)fetch(API+'?action=stats').then(function(r){return r.json()}).then(function(s){if(s&&s.ok){ST=s;if(s.spotsLeft===0)$('joinNote').innerHTML='Not signed up? This challenge is full: all '+(+s.max)+' spots are taken. <a href="https://wa.me/918750011755?text='+encodeURIComponent('Hi Team Chasers, please tell me about the next challenge.')+'" target="_blank" rel="noopener">Ask about the next one ↗</a>';if(here()==='home'&&!fi)cards()}}).catch(function(){});
 
   if(!ls('cgName')&&!ls('cgNameSkip')&&!get()&&!location.hash)ask();
   sendName();
