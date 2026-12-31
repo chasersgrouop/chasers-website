@@ -2,7 +2,7 @@
 (function () {
   var IMG = window.CG_CAPTAIN_IMG || '/assets/brand/chasers-captain.png';
   var HEAD = '/assets/brand/chasers-captain-head.png';
-  var WA = 'https://wa.me/message/7CLF2CGXNVAXG1';
+  var WA = 'https://wa.me/918750011755';
   var GN = 'https://registrations.indiarunning.com/greennoidahalfmarathon20-52434';
   var CD = 'https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236';
 
@@ -131,10 +131,13 @@
   }
   var started = false;
   function open() {
+    // one help box for the whole site: the Captain opens the bottom-right chat when it is on the page
+    if (window.CGChat) { window.CGChat.open(); return; }
     root.classList.add('open');
     if (!started) { started = true; say('Hi Chaser! 👋 I\'m <b>Chasers Captain</b>. How can I help you?'); menu(); }
   }
   root.querySelector('.fig').addEventListener('click', function () { root.classList.contains('open') ? root.classList.remove('open') : open(); });
+  window.CGCaptainClose = function () { root.classList.remove('open'); };
   root.querySelector('.x').addEventListener('click', function () { root.classList.remove('open'); });
   root.querySelector('.tx').addEventListener('click', function (e) { e.stopPropagation(); root.classList.remove('hi'); try { sessionStorage.setItem('capTease', '1'); } catch (er) {} });
   root.querySelector('.tt').addEventListener('click', function () { open(); });
