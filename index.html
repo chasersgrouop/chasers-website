@@ -47,16 +47,28 @@ section{padding:88px 0}
 /* ---------- intro ---------- */
 #intro{display:none}
 .calm #intro *{animation-duration:.01s!important;animation-delay:0s!important}
+.calm #intro .ath,.calm #intro .ath *{animation:none!important}
 .js:not(.seen) #intro{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:#141A26;color:#fff;transition:clip-path .8s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
 #intro.bye{clip-path:inset(0 0 100% 0)}
 #intro .c{display:grid;justify-items:center;gap:22px;width:min(560px,86vw)}
 #intro img{height:92px;width:auto;opacity:0}
 #intro.play img{opacity:1;animation:ip .7s cubic-bezier(.2,1.4,.4,1) .1s both}
-#intro .tape{position:relative;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}
+#intro .tape{position:relative;width:100%;height:4px;margin-top:44px;border-radius:4px;background:rgba(255,255,255,.12)}
 #intro .tape i{position:absolute;inset:0;background:linear-gradient(90deg,#2E7D1F,#0B78A8,#C85A00,#B3262F);transform-origin:left;transform:scaleX(0)}
 #intro.play .tape i{transform:none;animation:tp 1s cubic-bezier(.6,0,.2,1) .35s both}
-#intro .tape b{position:absolute;top:-4px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
-#intro.play .tape b{left:calc(100% - 20px);animation:rn 1s cubic-bezier(.6,0,.2,1) .35s both}
+#intro .tape .pack{position:absolute;bottom:5px;left:-50px;opacity:0;width:var(--w);color:var(--c);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 60%,transparent))}
+#intro .ath{display:block;width:100%;height:auto;overflow:visible}
+#intro.play .tape .pack{left:var(--e);opacity:1;animation:pk 1.55s cubic-bezier(.45,.05,.3,1) var(--d) both}
+@keyframes pk{from{left:-50px;opacity:0}12%{opacity:1}to{left:var(--e);opacity:1}}
+#intro .run .la,#intro .run .lb,#intro .run .aa,#intro .run .ab{transform-box:view-box;transform-origin:13px 22px;animation:st .26s ease-in-out infinite alternate}
+#intro .run .lb{animation-direction:alternate-reverse}
+#intro .run .aa,#intro .run .ab{transform-origin:16px 13px}#intro .run .ab{animation-direction:alternate-reverse}
+@keyframes st{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#intro .cyc .wh{transform-box:fill-box;transform-origin:center;animation:sp2 .35s linear infinite}
+#intro .cyc .cr{animation:sp2 .45s linear infinite}
+@keyframes sp2{to{transform:rotate(360deg)}}
+#intro.play .tape .pack .ath{animation:bob .26s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
 #intro p{margin:0;font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:-.02em;opacity:0}
 #intro.play p{opacity:1;animation:ip .6s ease .8s both}
 #intro p em{font-style:normal;color:#FF6B76}
@@ -99,10 +111,11 @@ section{padding:88px 0}
 .btn.ev::after,.btn.red::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
 .btn.ev:hover::after,.btn.red:hover::after{left:120%}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .hb *{opacity:1!important;transform:none!important;transition:none!important}}
+.menu .mapp{display:flex!important;align-items:center;gap:10px;font-weight:800}.menu .mapp img{border-radius:6px}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="c"><img src="assets/cg-lockup.png" alt=""><div class="tape"><i></i><b class="dot"></b></div><p>What are you <em>chasing?</em></p><small>DELHI NCR · SINCE 2025</small></div></div>
+<div id="intro" aria-hidden="true"><div class="c"><img src="assets/cg-lockup.png" alt=""><div class="tape"><i></i><span class="pack" style="--c:#7BD06A;--d:.3s;--e:calc(100% - 138px);--w:38px"><svg class="ath run" viewBox="0 0 34 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-4 11"/><g class="la"><path d="M13 22l5 7-1 9"/></g><g class="lb"><path d="M13 22l-6 6-5-1"/></g><g class="aa"><path d="M16 13l5 5 5-2"/></g><g class="ab"><path d="M16 13l-6 3-3 5"/></g></g><circle cx="20" cy="5.5" r="3.8" fill="currentColor"/><path d="M15.5 4.5h9" stroke="#FFD54A" stroke-width="2" stroke-linecap="round"/></svg></span><span class="pack" style="--c:#4FB6E8;--d:.2s;--e:calc(100% - 60px);--w:56px"><svg class="ath cyc" viewBox="0 0 46 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle class="wh" cx="9" cy="30" r="7.5" stroke-dasharray="4 3"/><circle class="wh" cx="37" cy="30" r="7.5" stroke-dasharray="4 3"/><path d="M9 30l9-11h13l6 11M18 19l5 11 8-11M16 17h5"/><path d="M23 30l-2-13 9-3" stroke-width="3.4"/><path d="M30 14l5 3"/></g><circle cx="28" cy="8" r="3.7" fill="currentColor"/><g class="cr" style="transform-origin:23px 30px"><path d="M19 30h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></g></svg></span><span class="pack" style="--c:#FF9B3D;--d:.42s;--e:calc(100% - 190px);--w:38px"><svg class="ath run" viewBox="0 0 34 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-4 11"/><g class="la"><path d="M13 22l5 7-1 9"/></g><g class="lb"><path d="M13 22l-6 6-5-1"/></g><g class="aa"><path d="M16 13l5 5 5-2"/></g><g class="ab"><path d="M16 13l-6 3-3 5"/></g></g><circle cx="20" cy="5.5" r="3.8" fill="currentColor"/><path d="M15.5 4.5h9" stroke="#FFD54A" stroke-width="2" stroke-linecap="round"/></svg></span></div><p>What are you <em>chasing?</em></p><small>DELHI NCR · SINCE 2025</small></div></div>
 
 <style>
 .strip{background:var(--navy);color:#E6E7EA;font-size:13.5px}
@@ -138,10 +151,10 @@ header.open .menu{max-height:640px;box-shadow:0 24px 40px rgba(20,26,38,.12)}
 </style>
 <header id="hdr"><div class="w">
 <a class="logo" href="#top" aria-label="Chasers Group home"><img src="assets/brand/cg-lockup-edge.png" alt="Chasers #ChasersGroup" style="scale:1.1"></a>
-<nav aria-label="Main"><a href="#races">Races</a><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="#club">Be a Chaser</a><a href="poster/gnhm2/">Make your poster</a><a href="train/">Training</a><a href="#founder">Our story</a><a href="partners.html">Partners</a></nav>
+<nav aria-label="Main"><a href="#races">Races</a><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="#club">Be a Chaser</a><a href="poster/gnhm2/">Make your poster</a><a href="#app">Get the app</a><a href="#founder">Our story</a><a href="partners.html">Partners</a></nav>
 <div class="act"><a class="btn line sm" href="event-management.html">Organise your event</a><a class="btn red sm" href="#calendar">Register</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" id="burger"><span></span></button></div>
 </div>
-<div class="menu" id="menu"><a href="#races">Races</a><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="#club">Be a Chaser</a><a href="poster/gnhm2/">Make your poster</a><a href="train/">Training tools</a><a href="#founder">Our story</a><a href="partners.html">Partners</a><a href="event-management.html">Organise your event</a></div>
+<div class="menu" id="menu"><a href="app/?src=menu" class="mapp"><img src="app/icon-192.png" alt="" width="22" height="22">Get the Chasers Group app</a><a href="#races">Races</a><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="#club">Be a Chaser</a><a href="poster/gnhm2/">Make your poster</a><a href="train/">Training tools</a><a href="#founder">Our story</a><a href="partners.html">Partners</a><a href="event-management.html">Organise your event</a></div>
 </header>
 
 <style>
@@ -149,6 +162,26 @@ header.open .menu{max-height:640px;box-shadow:0 24px 40px rgba(20,26,38,.12)}
 .hb .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .hb::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 55% at 50% 42%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 55%,rgba(255,255,255,.78) 100%),linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 75%,rgba(255,255,255,.9))}
 .hb>.w{position:relative;z-index:2}
+.hsl{display:grid}.hsl>.sl{grid-area:1/1;min-width:0}
+.s2,.hdots{display:none}
+@media (min-width:861px){
+.s2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;justify-content:center;text-align:left;max-width:940px;margin:0 auto;padding:6px 0 10px}
+.hsl>.sl{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.s2{opacity:0;transform:translateX(60px);pointer-events:none;visibility:hidden}
+.hsl.two .s1{opacity:0;transform:translateX(-60px);pointer-events:none}
+.hsl.two .s2{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.s2ph img{display:block;height:min(360px,48vh);width:auto;border-radius:30px;border:8px solid #141A26;box-shadow:0 30px 60px rgba(20,26,38,.22);transform:rotate(-4deg)}
+.s2 .eyebrow{margin:0 0 10px}
+.s2h{margin:0;font-size:clamp(40px,4.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.02;color:var(--ink)}.s2h em{font-style:normal;color:var(--red)}
+.s2f{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.s2f span{font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid var(--c);color:var(--c);background:#fff}
+.s2go{display:flex;align-items:center;gap:22px;margin-top:24px;flex-wrap:wrap}
+.s2go .btn{min-height:54px;padding:0 24px 0 14px;font-size:16px}.s2go .btn img{border-radius:7px}
+.s2qr{display:flex;align-items:center;gap:12px;max-width:240px;font-size:13.5px;line-height:1.4;color:var(--soft);text-align:left}.s2qr img{border-radius:10px;background:#fff;border:1px solid var(--line);padding:4px}
+.hdots{display:flex;justify-content:center;gap:8px;margin:2px 0 16px}
+.hdots button{width:28px;height:6px;border-radius:6px;border:0;padding:0;background:rgba(20,26,38,.18);cursor:pointer;transition:background .3s,width .3s}
+.hdots button.on{width:46px;background:#141A26}
+}
+@media (prefers-reduced-motion:reduce){.hsl>.sl{transition:none}}
 @media (prefers-reduced-motion:reduce){.hb .bgv{display:none}}
 .strap{position:relative;display:inline-flex;align-items:center;gap:12px;max-width:100%;margin:0 auto 18px;padding:8px 8px 8px 16px;border-radius:999px;background:#141A26;color:#E6E8EE;font-size:14.5px;text-decoration:none;overflow:hidden;box-shadow:0 10px 28px rgba(20,26,38,.18)}
 .strap .rot{display:inline-block;vertical-align:top;overflow:hidden;height:1.5em;line-height:1.5em;min-width:225px;text-align:left}
@@ -207,10 +240,23 @@ header.open .menu{max-height:640px;box-shadow:0 24px 40px rgba(20,26,38,.12)}
 @media (max-width:900px){.hb .tks{grid-template-columns:1fr}.hb .strip{grid-template-columns:1fr 1fr}.hb .strip img{height:170px!important}}
 </style>
 <section class="hb" id="top"><video class="bgv" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-loop.jpg?v=2" aria-hidden="true"><source src="assets/video/hero-loop.mp4?v=2" type="video/mp4"></video><div class="w">
+<div class="hsl" id="hsl"><div class="sl s1">
 <a class="strap" href="#calendar"><i></i><span><b>Most people only think about getting fit.</b> <span class="rot" aria-live="polite"><span id="rot">You're already here.</span></span></span><em>Register →</em></a>
 <p class="eyebrow">#ChasersGroup · Delhi NCR</p>
 <h1>What are you <em>chasing?</em></h1><p class="goal" aria-live="polite">→ <b id="goal">A first 5K.</b></p>
 <p class="lead">Everyone is chasing something. Pick your race, show up at 5 AM, and find out what you're capable of.</p>
+</div>
+<div class="sl s2" aria-hidden="true">
+<div class="s2ph"><img src="assets/brand/app-screen.jpg" alt="" width="540" height="970" loading="lazy"></div>
+<div class="s2tx">
+<p class="eyebrow">New · free · no app store</p>
+<p class="s2h">All your chasing.<br>One free <em>app.</em></p>
+<div class="s2f"><span style="--c:#B3262F">Chasers Challenge</span><span style="--c:#0B78A8">My Results</span><span style="--c:#141A26">Pace Plus</span><span style="--c:#2E7D1F">Your Events</span></div>
+<div class="s2go"><a class="btn red" href="app/?src=hero" tabindex="-1"><img src="app/icon-192.png" alt="" width="26" height="26">Get the app</a>
+<div class="s2qr"><img src="assets/brand/app-qr.png" alt="" width="84" height="84" loading="lazy"><span>Scan with your phone camera to add it to your home screen.</span></div></div>
+</div></div>
+</div>
+<div class="hdots" id="hdots" role="tablist" aria-label="Hero slides"><button type="button" class="on" aria-label="What are you chasing" data-i="0"></button><button type="button" aria-label="The Chasers Group app" data-i="1"></button></div>
 <div class="tks"><div class="mc" style="--ev:#2E7D1F;--evt:#EAF4E1"><a class="mi" href="green-noida-half-marathon.html" aria-label="Green Noida Half Marathon race page"><img src="assets/brand/race-green-noida-2027.jpg" alt=""></a><a class="mt" href="green-noida-half-marathon.html"><b>Green Noida Half Marathon</b><span class="wh">Sun, 31 Jan 2027 · 5:30 AM</span><span class="p"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>NPX Tower, Sector 153, Noida</span><span class="ds"><i>21.1K</i><i>10.5K</i><i>5K</i><i>2K</i></span></a><div class="mr"><a class="mreg" href="https://registrations.indiarunning.com/greennoidahalfmarathon20-52434">Register</a><span class="cdl" data-cdl="2027-01-31T05:30:00+05:30">–</span></div></div><div class="mc" style="--ev:#C85A00;--evt:#FFEFDF"><a class="mi" href="chase-delhi-half-marathon.html" aria-label="Chase Delhi Half Marathon race page"><img src="assets/brand/race-chase-delhi-2027.jpg?v=2" alt=""></a><a class="mt" href="chase-delhi-half-marathon.html"><b>Chase Delhi Half Marathon</b><span class="wh">Sun, 14 Mar 2027 · 5:00 AM</span><span class="p"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Dwarka, Delhi</span><span class="ds"><i>21.1K</i><i>10K</i><i>5K</i><i>3K</i></span></a><div class="mr"><a class="mreg" href="https://registrations.indiarunning.com/chasedelhihalfmarathon2027-20236">Register</a><span class="cdl" data-cdl="2027-03-14T05:00:00+05:30">–</span></div></div></div>
 </div></section>
 
@@ -322,23 +368,38 @@ header.open .menu{max-height:640px;box-shadow:0 24px 40px rgba(20,26,38,.12)}
 </div></section>
 
 <style>
-.train{}
-.tg{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
-.tc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;text-decoration:none;transition:box-shadow .2s}
-.tc:hover{box-shadow:0 18px 40px rgba(20,26,38,.08)}
-.tc small{font-size:13px;font-weight:700;color:var(--red)}
-.tc h3{font-size:24px;margin:8px 0 10px}.tc p{margin:0;color:var(--soft)}
-.tc .eg{margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--tint);font-weight:700;font-size:15px}
-.tc i{display:inline-block;margin-top:20px;font-style:normal;font-weight:700;color:var(--red)}
-@media (max-width:760px){.tg{grid-template-columns:1fr}}
+.apbox{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;background:linear-gradient(135deg,#F6F7F9,#FFFFFF 60%);border:1px solid var(--line);border-radius:28px;padding:48px;overflow:hidden}
+.apl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.apl li{display:grid;grid-template-columns:10px 1fr;column-gap:14px;align-items:start}
+.apl li::before{content:"";grid-row:1/3;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--c)}
+.apl b{font-size:17px}.apl span{color:var(--soft);font-size:15.5px}
+.apgo{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.apgo .btn{min-height:54px;padding:0 24px 0 14px;font-size:16px}.apgo .btn img{border-radius:7px}
+.apqr{display:flex;align-items:center;gap:12px;max-width:230px;font-size:14px;color:var(--soft)}
+.apqr img{border-radius:10px;border:1px solid var(--line);background:#fff;padding:4px}
+.apweb{margin:18px 0 0;font-size:15px;color:var(--soft)}.apweb a{color:var(--ink);font-weight:700}
+.apph{display:flex;justify-content:center}
+.phone{width:min(280px,100%);border-radius:38px;padding:10px;background:#141A26;box-shadow:0 30px 60px rgba(20,26,38,.22);transform:rotate(3deg)}
+.phone img{display:block;width:100%;height:auto;border-radius:29px}
+@media (max-width:860px){.apbox{grid-template-columns:1fr;padding:30px 22px}.apqr{display:none}.phone{width:230px;transform:none}}
 </style>
-<section class="train" id="train"><div class="w">
-<p class="eyebrow">Free tools for Chasers</p><h2>Train for your race.</h2><p class="sub">A week-by-week plan counted down to race day, and your finish time and pace worked out km by km.</p>
-<div class="tg">
-<a class="tc" href="train/#plan"><small>Race plan</small><h3>Your plan to race day</h3><p>Pick your race, distance and level. Get your long run, weekly km and key session for every week until the start line.</p><i>Get my plan →</i></a>
-<a class="tc" href="train/#pace"><small>Time &amp; pace</small><h3>Predict your time, plan your pace</h3><p>Enter a recent race time. See what you could run at 5K, 10K and the half, your km splits, and which Chasers pacer bus to follow.</p><div class="eg">10K in 55:00 → Half in 2:01:21 → 2:00 pacer bus</div><i>Plan my pace →</i></a>
+<section class="appsec" id="app"><div class="w"><div class="apbox">
+<div class="aptx">
+<p class="eyebrow">New · free · no app store</p>
+<h2>All your chasing. One free app.</h2>
+<p class="sub">Save the Chasers Group app on your phone's home screen. It opens like any app.</p>
+<ul class="apl">
+<li style="--c:#B3262F"><b>Chasers Challenge</b><span>Log your daily runs and keep your streak.</span></li>
+<li style="--c:#0B78A8"><b>My Results</b><span>Every race you've run with us, your times and PBs.</span></li>
+<li style="--c:#141A26"><b>Pace Plus</b><span>Predict your finish time and plan your pace km by km.</span></li>
+<li style="--c:#2E7D1F"><b>Your Events</b><span>Our next races, with dates and entries.</span></li>
+</ul>
+<div class="apgo"><a class="btn red" href="app/?src=home"><img src="app/icon-192.png" alt="" width="26" height="26">Get the app</a>
+<div class="apqr"><img src="assets/brand/app-qr.png" alt="QR code to get the Chasers Group app" width="86" height="86" loading="lazy"><span>On a laptop? Scan with your phone camera.</span></div></div>
+<p class="apweb">Prefer your browser? <a href="train/">Use Pace Plus on the web →</a></p>
 </div>
-</div></section>
+<div class="apph"><div class="phone"><img src="assets/brand/app-screen.jpg" alt="The Chasers Group app home screen: Chasers Challenge, My Results, Pace Plus and Your Events" loading="lazy" width="540" height="970"></div></div>
+</div></div></section>
 
 <style>
 .svc{padding-top:0}
@@ -555,7 +616,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #2A3142;padding-top:22px;margin
 <footer><div class="w">
 <div><img src="assets/cg-lockup.png" alt="Chasers #ChasersGroup" loading="lazy"><p style="margin:16px 0 8px;max-width:300px;color:#fff;font-weight:700">Chase your goal. Inspire your journey.</p><p style="margin:0">Noida · Delhi NCR<br><a href="mailto:groupchasers@gmail.com" style="display:inline">groupchasers@gmail.com</a></p></div>
 <div><h4>Races</h4><a href="green-noida-half-marathon.html">Green Noida HM</a><a href="chase-delhi-half-marathon.html">Chase Delhi HM</a><a href="chase-10k-noida.html">Chase 10K Noida</a><a href="#calendar">2027 calendar</a></div>
-<div><h4>Chasers</h4><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="train/">Training tools</a><a href="poster/gnhm2/">Make your poster</a><a href="#faq">FAQ</a></div>
+<div><h4>Chasers</h4><a href="results.html">Results</a><a href="challenges.html">Challenge</a><a href="app/?src=footer">Get the app</a><a href="train/">Training tools</a><a href="poster/gnhm2/">Make your poster</a><a href="#faq">FAQ</a></div>
 <div><h4>Work with us</h4><a href="partners.html">Partners &amp; sponsors</a><a href="event-management.html">Event management</a><a href="https://wa.me/message/7CLF2CGXNVAXG1">WhatsApp us</a><a href="https://www.instagram.com/chasersgroup">Instagram</a></div>
 <p class="cp">© 2026 Chasers Group</p>
 </div></footer>
@@ -620,6 +681,16 @@ animation:cgline 3.2s ease-in-out infinite alternate}
     });
   };
   tick(); setInterval(tick, 1000);
+  { const h=document.getElementById('hsl'),dots=document.getElementById('hdots');
+    if(h&&dots){const bs=dots.querySelectorAll('button'),s2=h.querySelector('.s2'),s1=h.querySelector('.s1');let cur=0,t=null,hold=false;
+      const set=(n)=>{cur=n;h.classList.toggle('two',n===1);bs.forEach((b,k)=>b.classList.toggle('on',k===n));s2.setAttribute('aria-hidden',n!==1);s1.setAttribute('aria-hidden',n===1);s2.querySelector('.btn').tabIndex=n===1?0:-1};
+      const wide=()=>matchMedia('(min-width:861px)').matches,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const next=()=>{clearTimeout(t);if(!calm)t=setTimeout(()=>{if(!hold&&wide()&&!document.hidden)set(cur?0:1);next()},cur?6000:8000)};
+      bs.forEach(b=>b.addEventListener('click',()=>{set(+b.dataset.i);next()}));
+      h.addEventListener('mouseenter',()=>hold=true);h.addEventListener('mouseleave',()=>hold=false);
+      addEventListener('resize',()=>{if(!wide()&&cur)set(0)});
+      setTimeout(next,1500);}
+  }
   { const r=document.getElementById('rot');
     if(r){const d=Math.max(0,Math.ceil((new Date('2027-01-31T05:30:00+05:30')-Date.now())/864e5));
     const L=["You're already here.","One step left: get your bib.",`Green Noida is ${d} days away.`,"Entries up to 40% off."];let i=0;
