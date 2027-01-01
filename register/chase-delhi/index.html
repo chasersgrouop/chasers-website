@@ -8,7 +8,10 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Register: Chase Delhi Half Marathon 2027">
 <meta property="og:description" content="Sun 14 Mar 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K. Register yourself or up to 15 runners and pay once by UPI.">
-<meta property="og:image" content="https://chasersgroup.com/assets/poster-chase-delhi.jpg">
+<meta property="og:image" content="https://chasersgroup.com/assets/brand/race-chase-delhi-2027-share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Chase Delhi Half Marathon, 1st Edition, Sunday 14 March 2027, Dwarka, Delhi. 21.1K, 10K, 5K, 3K. Up to 40% off.">
 <meta property="og:url" content="https://chasersgroup.com/register/chase-delhi/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,13 +33,15 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:16px
 header img{height:46px;width:auto;display:block}
 header .lnk{font-size:14px;font-weight:700;color:var(--mut);text-decoration:none;padding:12px 0}
 .tri{height:6px;background:linear-gradient(90deg,#A55C12 0 33.3%,#fff 33.3% 66.6%,#138808 66.6% 100%)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding-top:48px;padding-bottom:88px;align-items:start}
+.top0{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:48px;align-items:center;padding-top:36px}
+.ban{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 22px 44px rgba(20,26,38,.18)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding-top:12px;padding-bottom:88px;align-items:start}
 h1{font-size:clamp(34px,4.6vw,56px)}
 .lead{margin:14px 0 0;font-size:17px;color:var(--mut);max-width:560px}
-aside{position:sticky;top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-aside img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 18px}
-aside dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
-aside dt{color:var(--mut)}aside dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.sum{position:sticky;top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.sum img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto 18px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
 .total{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .total.none{display:none}
 .total span{color:var(--mut);font-size:15px}.total b{font:900 34px/1 'Plus Jakarta Sans',sans-serif;color:var(--acc)}
@@ -77,9 +82,9 @@ details .in{padding:0 16px 16px;font-size:14.5px;color:var(--mut)}
 details ol{padding-left:20px;margin:10px 0 0}details li{margin-bottom:8px}details b{color:#141A26}
 .agree{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-top:14px;font-size:15px;cursor:pointer;padding:6px 0}
 .agree input{width:24px;height:24px;margin:0;accent-color:var(--acc)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:800 17px/1.1 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:#FFFFFF;text-align:center}
-.btn.ghost{background:transparent;border:1.5px solid #5468B8;color:#141A26}
-.btn.wide{width:100%}.btn[disabled]{opacity:.6;cursor:default}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:800 17px/1.1 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--acc);color:#FFFFFF;text-align:center}
+.cta.ghost{background:transparent;border:1.5px solid #5468B8;color:#141A26}
+.cta.wide{width:100%}.cta[disabled]{opacity:.6;cursor:default}
 .msg{margin:14px 0 0;font-size:15px;color:var(--mut)}.msg.err{color:var(--err);font-weight:600}
 .link{background:none;border:0;padding:12px 0;font:700 15px Inter,sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* pay */
@@ -116,8 +121,8 @@ footer .w{padding-top:22px;padding-bottom:28px;font-size:14px;color:var(--mut)}
 .step button{width:52px;height:50px;border:0;background:transparent;color:#141A26;font:700 24px/1 Inter,sans-serif;cursor:pointer}.step button:disabled{opacity:.35;cursor:default}
 .step output{min-width:40px;text-align:center;font:900 26px/1 'Plus Jakarta Sans',sans-serif}
 .tools{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;font-size:14px;color:var(--mut)}.tools>div,#every{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tools>div>span:first-child{margin-right:4px}
-.mini{min-height:44px;min-width:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#141A26;font:700 14px Inter,sans-serif;cursor:pointer}.mini:hover{border-color:#5468B8}
-.mini.go{background:#fff;border-color:#fff;color:var(--ink);padding:0 22px}
+.sbtn{min-height:44px;min-width:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#141A26;font:700 14px Inter,sans-serif;cursor:pointer}.sbtn:hover{border-color:#5468B8}
+.sbtn.go{background:#fff;border-color:#fff;color:var(--ink);padding:0 22px}
 #cnote:empty{display:none}
 .rn{scroll-margin:16px 0 96px}
 #team{display:grid;gap:8px;margin-top:16px}
@@ -129,21 +134,22 @@ footer .w{padding-top:22px;padding-bottom:28px;font-size:14px;color:var(--mut)}
 .who b{display:block;overflow-wrap:anywhere;line-height:1.3}.who small{display:block;font-size:13.5px;line-height:1.35;color:var(--mut)}.rn.need .who small{color:var(--err)}
 .top .fee{text-align:right;font-weight:800}
 select.dist{height:46px;padding:0 30px 0 12px;font-weight:700;background-color:var(--bg);background-position:right 11px center}
-.body{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 16px 16px;border-top:1px solid var(--line);margin-top:2px;padding-top:16px}
-#team .body :is(input,select){background-color:var(--bg)}.miss{border-color:var(--err)!important}
+.rbody{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 16px 16px;border-top:1px solid var(--line);margin-top:2px;padding-top:16px}
+#team .rbody :is(input,select){background-color:var(--bg)}.miss{border-color:var(--err)!important}
 .ra{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.ra .go{margin-left:auto}
 .addr{width:100%;min-height:54px;margin-top:8px;border-radius:16px;border:1.5px dashed #5468B8;background:none;color:#141A26;font:700 15px Inter,sans-serif;cursor:pointer}.addr:disabled{color:var(--mut);cursor:default}
 .lines{margin-top:16px;display:grid;gap:8px;font-size:15px}.lines:empty{display:none}.lines div{display:flex;justify-content:space-between;gap:12px}.lines p{margin:0;font-size:14px;color:var(--mut)}
 .regs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.regs li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.regs i{font-style:normal;font-weight:800;color:var(--acc)}.regs span{overflow-wrap:anywhere}
 .bar{display:none}
 .is-phone .laptop,.is-laptop .phone{display:none!important}
-@media (max-width:920px){.grid{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:64px}
-aside{position:static;order:-1;display:grid;grid-template-columns:92px 1fr;gap:0 18px;align-items:center;padding:14px 18px}
-aside img{margin:0}aside dl{display:block;font-size:15px}aside dt,aside .pick{display:none}aside dd{text-align:left}
-.lines{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.bar:not([hidden]){display:flex;position:fixed;inset:auto 0 0;z-index:9;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#EFF0F2;border-top:1px solid #5468B8}.bar span{display:block;font-size:14px;color:var(--mut)}.bar b{font:900 26px/1 'Plus Jakarta Sans',sans-serif;color:var(--acc)}.bar .btn{width:auto;min-height:50px}.has-bar footer{padding-bottom:84px}
+@media (max-width:920px){.top0{grid-template-columns:1fr;gap:24px;padding-top:16px}.ban{border-radius:16px}.paying .ban{display:none}.paying #cap{display:none!important}.sum dl{display:none!important}.sum:has(.total.none){display:none!important}
+.grid{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:64px}
+.sum{position:static;order:-1;display:grid;grid-template-columns:92px 1fr;gap:0 18px;align-items:center;padding:14px 18px}
+.sum img{margin:0}.sum dl{display:block;font-size:15px}.sum dt,.sum .pick{display:none}.sum dd{text-align:left}
+.lines{grid-column:1/-1;margin-top:0}
+.bar:not([hidden]){display:flex;position:fixed;inset:auto 0 0;z-index:9;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#EFF0F2;border-top:1px solid #5468B8}.bar span{display:block;font-size:14px;color:var(--mut)}.bar b{font:900 26px/1 'Plus Jakarta Sans',sans-serif;color:var(--acc)}.bar .cta{width:auto;min-height:50px}.has-bar footer{padding-bottom:84px}
 .total{grid-column:1/-1;margin-top:12px;padding-top:12px}.total b{font-size:28px}}
-@media (max-width:640px){.w{padding-left:18px;padding-right:18px}header .w{min-height:66px}header img{height:38px}form{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}.panel{padding:20px 18px}.scan{grid-template-columns:1fr;justify-items:center;text-align:center}.apps a{font-size:14px}.btn{width:100%}.prog li{font-size:13px}.mode,.regs{grid-template-columns:1fr}.top{grid-template-columns:minmax(0,1fr) 92px;gap:6px;padding:6px 10px 6px 4px}.top .fee{display:none}.who{gap:10px}.body{grid-template-columns:1fr;padding:16px 14px 14px}.gh h2{font-size:26px}}
+@media (max-width:640px){.w{padding-left:18px;padding-right:18px}header .w{min-height:66px}header img{height:38px}form{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}.panel{padding:20px 18px}.scan{grid-template-columns:1fr;justify-items:center;text-align:center}.apps a{font-size:14px}.cta{width:100%}.prog li{font-size:13px}.mode,.regs{grid-template-columns:1fr}.top{grid-template-columns:minmax(0,1fr) 92px;gap:6px;padding:6px 10px 6px 4px}.top .fee{display:none}.who{gap:10px}.rbody{grid-template-columns:1fr;padding:16px 14px 14px}.gh h2{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="cg-light">
@@ -158,12 +164,17 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </div></header>
 <div class="tri" aria-hidden="true"></div>
 
-<div class="w grid">
-<main>
+<div class="w top0">
+<img class="ban" src="../../assets/brand/race-chase-delhi-2027-share.jpg?v=2" width="1200" height="675" alt="Chase Delhi Half Marathon, 1st Edition: Sunday 14 March 2027, Dwarka, Delhi. 21.1K, 10K and 5K timed, 3K fun run. Up to 40% off.">
+<div>
 <h1 id="title">Register for Chase Delhi.</h1>
 <p class="lead" id="lead">Book for yourself or for up to 15 runners, and pay once by UPI.</p>
 <ol class="prog" id="prog"><li class="on">Your details</li><li>Payment</li><li>Done</li></ol>
+</div>
+</div>
 
+<div class="w grid">
+<main>
 <!-- 1. details -->
 <form id="f1" novalidate>
 <fieldset class="full"><legend>Who are you registering?</legend><div class="mode">
@@ -181,7 +192,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 <div class="full" data-f="insta" data-solo><label class="t" for="insta">Instagram handle <span class="opt">(optional)</span></label><input id="insta" name="insta" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="@yourhandle"><span class="hint">Only so we can tag you or collab on your reels and photos.</span></div>
 <section class="full grp" data-group hidden aria-labelledby="gh">
 <div class="gh"><h2 id="gh">Your runners</h2><div class="step"><button type="button" id="less" aria-label="One runner fewer">−</button><output id="cn" aria-label="Number of runners">2</output><button type="button" id="more" aria-label="One runner more">+</button></div></div>
-<div class="tools"><div id="quick"><span>How many?</span><button class="mini" type="button" data-n="5">5</button><button class="mini" type="button" data-n="10">10</button><button class="mini" type="button" data-n="15">15</button></div><div><span>Same distance for all?</span><span id="every"></span></div></div>
+<div class="tools"><div id="quick"><span>How many?</span><button class="sbtn" type="button" data-n="5">5</button><button class="sbtn" type="button" data-n="10">10</button><button class="sbtn" type="button" data-n="15">15</button></div><div><span>Same distance for all?</span><span id="every"></span></div></div>
 <p class="hint" id="cnote" role="status"></p>
 <div id="team"></div>
 <button class="addr" type="button" id="add">+ Add another runner</button>
@@ -202,7 +213,7 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 <label class="agree"><input type="checkbox" id="agree"><span id="agree-t">I have read, understood and agreed to all terms of this disclaimer. I participate in Chase Delhi Half Marathon 1st Edition 2027 entirely at my own risk and responsibility.</span></label>
 <p class="e">Please read and accept the declaration.</p>
 </div>
-<div class="full"><button class="btn wide" id="go1" type="submit">Continue to payment</button><p class="msg" id="m1" role="status" aria-live="polite"></p></div>
+<div class="full"><button class="cta wide" id="go1" type="submit">Continue to payment</button><p class="msg" id="m1" role="status" aria-live="polite"></p></div>
 </form>
 
 <!-- 2. payment -->
@@ -210,7 +221,7 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 <section class="panel phone">
 <h2>Pay <span data-amt></span></h2>
 <p class="sub"><span data-for></span>The amount and your booking number are already filled in.</p>
-<a class="btn wide" id="upi" style="margin-top:18px" href="#">Open UPI app</a>
+<a class="cta wide" id="upi" style="margin-top:18px" href="#">Open UPI app</a>
 <div class="apps" id="apps"></div>
 <div class="copy">
 <div><span>UPI ID</span><b data-vpa></b><button type="button" data-copy="vpa">Copy</button></div>
@@ -229,7 +240,7 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 <div class="full"><h2>Paid? Send us the proof</h2><p class="sub">Your registration is complete only after this step.</p></div>
 <div class="full" data-f="utr"><label class="t" for="utr">12-digit UPI transaction number</label><input id="utr" name="utr" inputmode="numeric" autocomplete="off" maxlength="16"><span class="hint">Your payment receipt calls it UTR, UPI Ref No. or UPI transaction ID.</span><p class="e">This number has exactly 12 digits.</p></div>
 <div class="full" data-f="shot"><span class="t">Payment screenshot</span><input type="file" id="file" accept="image/*" aria-label="Payment screenshot"><label class="drop" for="file" id="drop"></label><p class="e" id="shot-e">Add your payment screenshot.</p></div>
-<div class="full"><button class="btn wide" id="go2" type="submit">Submit registration</button><p class="msg" id="m2" role="status" aria-live="polite"></p>
+<div class="full"><button class="cta wide" id="go2" type="submit">Submit registration</button><p class="msg" id="m2" role="status" aria-live="polite"></p>
 <button class="link" type="button" id="back">Change my details</button></div>
 </form>
 </div>
@@ -243,19 +254,18 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 <div><b>Bib collection</b>Sat 13 Mar 2027, 9 AM to 6 PM, Dwarka.</div>
 <div><b>Race day</b>Sun 14 Mar 2027, Dwarka, Delhi.</div>
 </div>
-<div class="acts"><button class="btn" type="button" id="again">Make another booking</button><a class="btn ghost" href="../../poster/cdhm27/">Make my race poster</a></div>
+<div class="acts"><button class="cta" type="button" id="again">Make another booking</button><a class="cta ghost" href="../../poster/cdhm27/">Make my race poster</a></div>
 </div>
 </main>
 
-<aside aria-label="Your registration">
-<img src="../../assets/logo-chase-delhi.png" alt="Chase Delhi Half Marathon" style="background:radial-gradient(260px 160px at 80% 0%,#3A1A06,#1F0E04);border-radius:14px;padding:10px">
+<aside class="sum" aria-label="Your registration">
 <dl><dt>Date</dt><dd>Sun, 14 Mar 2027</dd><dt>Venue</dt><dd>Dwarka, Delhi</dd><dt class="pick">Club</dt><dd class="pick" id="sg">–</dd><dt class="pick">Runners</dt><dd class="pick" id="sn">1</dd></dl>
 <div class="lines" id="lines" aria-live="polite"></div>
 <div class="total none" id="total"><span id="tl">To pay</span><b id="ta">₹0</b></div>
 </aside>
 </div>
 
-<div class="bar" id="bar" hidden><div><span id="bn"></span><b id="ba"></b></div><button class="btn" type="submit" form="f1">Continue</button></div>
+<div class="bar" id="bar" hidden><div><span id="bn"></span><b id="ba"></b></div><button class="cta" type="submit" form="f1">Continue</button></div>
 <footer><div class="w">© 2026 Chasers Group</div></footer>
 
 <script src="../../assets/qrcode.js"></script>
@@ -306,7 +316,7 @@ function drawFees(){
     var l=make('label','cat'),i=radio('cat',f.code),b=make('span','b'),p=make('span','p',rs(f.fee));i.checked=f.code===on;
     if(f.was>f.fee)p.append(make('s','',rs(f.was)));
     b.append(make('span','k',f.code),make('span','n',f.label),p);l.append(i,b);$('cats').append(l);
-    var e=make('button','mini',f.code);e.type='button';e.dataset.every=f.code;$('every').append(e);
+    var e=make('button','sbtn',f.code);e.type='button';e.dataset.every=f.code;$('every').append(e);
   });
   if(mode==='group')drawTeam();side();
 }
@@ -363,11 +373,11 @@ function drawTeam(){
     var s=opts(make('select','dist'),'Distance',FEES.map(function(f){return [f.code,f.code]}),r.cat);s.id='r'+r.k+'-cat';s.dataset.key='cat';s.setAttribute('aria-label','Distance for runner '+(i+1));
     top.append(who,s,make('b','fee'));c.append(top);
     if(open===i){
-      var b=make('div','body'),n=text(r,'name'),d=text(r,'dob','date'),p=text(r,'phone','tel','Uses yours if empty'),m=text(r,'email','email','Runner\'s own email');
+      var b=make('div','rbody'),n=text(r,'name'),d=text(r,'dob','date'),p=text(r,'phone','tel','Uses yours if empty'),m=text(r,'email','email','Runner\'s own email');
       n.maxLength=80;d.min='1920-01-01';d.max='2026-12-31';p.inputMode='numeric';p.maxLength=16;m.maxLength=120;
       b.append(field(r,'name','Full name',n),field(r,'dob','Date of birth',d),field(r,'gender','Gender',opts(make('select'),'Choose',GENDERS.map(function(g){return [g,g]}),r.gender)),
         field(r,'size','T-shirt size',opts(make('select'),'Choose',SIZES.map(function(z){return [z,sizeName(z)]}),r.size)),field(r,'phone','Mobile (optional)',p),field(r,'email','Email for their own confirmation (optional)',m));
-      var a=make('div','ra'),x=make('button','link','Remove'),q=make('button','mini go',i<team.length-1?'Next runner':'Done');x.type=q.type='button';x.dataset.remove='';q.dataset.next='';if(team.length<=2)x.hidden=true;
+      var a=make('div','ra'),x=make('button','link','Remove'),q=make('button','sbtn go',i<team.length-1?'Next runner':'Done');x.type=q.type='button';x.dataset.remove='';q.dataset.next='';if(team.length<=2)x.hidden=true;
       a.append(x,q);b.append(a);c.append(b);
     }
     box.append(c);paint(c,r);
@@ -382,7 +392,7 @@ function paint(c,r){ // name, status and fee on one runner's line
 }
 function openRunner(i,id){
   open=i;drawTeam();var c=$('team').children[i];if(!c)return;
-  c.scrollIntoView({block:'nearest',behavior:calm()});var e=(id&&$(id))||c.querySelector('.body input');if(e)e.focus({preventScroll:true});
+  c.scrollIntoView({block:'nearest',behavior:calm()});var e=(id&&$(id))||c.querySelector('.rbody input');if(e)e.focus({preventScroll:true});
 }
 $('team').addEventListener('click',function(ev){
   var c=ev.target.closest('.rn'),b=ev.target.closest('button');if(!c||!b)return;var i=+c.dataset.i;
@@ -489,6 +499,7 @@ $('f1').addEventListener('submit',function(ev){
 function show(n){
   $('f1').hidden=n!==1;$('s2').hidden=n!==2;$('s3').hidden=n!==3;
   all('#prog li').forEach(function(l,i){l.classList.toggle('on',i<n);i===n-1?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
+  document.body.classList.toggle('paying',n>1);
   side();window.scrollTo(0,0);
 }
 
