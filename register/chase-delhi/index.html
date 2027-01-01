@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register · Chase Delhi Half Marathon 2027 | Chasers Group</title>
-<meta name="description" content="Register yourself or up to 15 runners for Chase Delhi Half Marathon, Sun 14 Mar 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K. Pay by UPI.">
+<meta name="description" content="Register yourself or up to 15 runners for Chase Delhi Half Marathon, Sun 14 Mar 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K. Pay online.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Register: Chase Delhi Half Marathon 2027">
-<meta property="og:description" content="Sun 14 Mar 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K. Register yourself or up to 15 runners and pay once by UPI.">
+<meta property="og:description" content="Sun 14 Mar 2027, Dwarka, Delhi. 21K, 10K, 5K and 3K. Register yourself or up to 15 runners and pay once online.">
 <meta property="og:image" content="https://chasersgroup.com/assets/brand/race-chase-delhi-2027-share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
@@ -141,6 +141,7 @@ select.dist{height:46px;padding:0 30px 0 12px;font-weight:700;background-color:v
 .lines{margin-top:16px;display:grid;gap:8px;font-size:15px}.lines:empty{display:none}.lines div{display:flex;justify-content:space-between;gap:12px}.lines p{margin:0;font-size:14px;color:var(--mut)}
 .regs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.regs li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.regs i{font-style:normal;font-weight:800;color:var(--acc)}.regs span{overflow-wrap:anywhere}
 .bar{display:none}
+.rzp :is(.phone,.laptop,#f2),#s2:not(.rzp) #rz{display:none!important}
 .is-phone .laptop,.is-laptop .phone{display:none!important}
 @media (max-width:920px){.top0{grid-template-columns:1fr;gap:24px;padding-top:16px}.ban{border-radius:16px}.paying .ban{display:none}.paying #cap{display:none!important}.sum dl{display:none!important}.sum:has(.total.none){display:none!important}
 .grid{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:64px}
@@ -168,7 +169,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 <img class="ban" src="../../assets/brand/race-chase-delhi-2027-share.jpg?v=2" width="1200" height="675" alt="Chase Delhi Half Marathon, 1st Edition: Sunday 14 March 2027, Dwarka, Delhi. 21.1K, 10K and 5K timed, 3K fun run. Up to 40% off.">
 <div>
 <h1 id="title">Register for Chase Delhi.</h1>
-<p class="lead" id="lead">Book for yourself or for up to 15 runners, and pay once by UPI.</p>
+<p class="lead" id="lead">Book for yourself or for up to 15 runners, and pay once online.</p>
 <ol class="prog" id="prog"><li class="on">Your details</li><li>Payment</li><li>Done</li></ol>
 </div>
 </div>
@@ -212,12 +213,21 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 </ol></div></details>
 <label class="agree"><input type="checkbox" id="agree"><span id="agree-t">I have read, understood and agreed to all terms of this disclaimer. I participate in Chase Delhi Half Marathon 1st Edition 2027 entirely at my own risk and responsibility.</span></label>
 <p class="e">Please read and accept the declaration.</p>
+<p class="hint" style="margin-top:12px">By registering you also accept our <a href="../../terms.html" target="_blank" rel="noopener">terms</a>, <a href="../../privacy.html" target="_blank" rel="noopener">privacy policy</a> and <a href="../../refund-policy.html" target="_blank" rel="noopener">refund policy</a>: 50% refund if you cancel by 4 March, free bib transfer until 7 March.</p>
 </div>
 <div class="full"><button class="cta wide" id="go1" type="submit">Continue to payment</button><p class="msg" id="m1" role="status" aria-live="polite"></p></div>
 </form>
 
 <!-- 2. payment -->
 <div id="s2" hidden>
+<section class="panel" id="rz">
+<h2>Pay <span data-amt></span></h2>
+<p class="sub"><span data-for></span>Pay by UPI, card or netbanking. Your place is confirmed as soon as the payment goes through.</p>
+<button class="cta wide" type="button" id="rzgo" style="margin-top:18px" disabled>Getting your payment ready…</button>
+<p class="msg" id="m3" role="status" aria-live="polite"></p>
+<p class="hint" style="margin-top:14px">Payments are handled by Razorpay. We never see your card number or UPI PIN.</p>
+<button class="link" type="button" id="back3">Change my details</button>
+</section>
 <section class="panel phone">
 <h2>Pay <span data-amt></span></h2>
 <p class="sub"><span data-for></span>The amount and your booking number are already filled in.</p>
@@ -250,7 +260,8 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 <div class="id" id="done-id"></div>
 <ul class="regs" id="regs" hidden></ul>
 <div class="next">
-<div><b>We check your payment</b>Our team matches your transaction. If something doesn't add up, we'll call or WhatsApp you.</div>
+<div id="paidby" hidden><b>Payment received</b><span id="payid"></span></div>
+<div id="checking"><b>We check your payment</b>Our team matches your transaction. If something doesn't add up, we'll call or WhatsApp you.</div>
 <div><b>Bib collection</b>Sat 13 Mar 2027, 9 AM to 6 PM, Dwarka.</div>
 <div><b>Race day</b>Sun 14 Mar 2027, Dwarka, Delhi.</div>
 </div>
@@ -266,7 +277,7 @@ I, the undersigned participant, hereby declare that I am voluntarily participati
 </div>
 
 <div class="bar" id="bar" hidden><div><span id="bn"></span><b id="ba"></b></div><button class="cta" type="submit" form="f1">Continue</button></div>
-<footer><div class="w">© 2026 Chasers Group</div></footer>
+<footer><div class="w" style="display:flex;flex-wrap:wrap;gap:6px 22px">© 2027 Chasers Group <a href="../../terms.html">Terms</a><a href="../../refund-policy.html">Refunds and transfers</a><a href="../../privacy.html">Privacy</a><a href="../../delivery-policy.html">Delivery</a><a href="../../contact.html">Contact us</a></div></footer>
 
 <script src="../../assets/qrcode.js"></script>
 <script src="../../assets/registration-config.js?v=2"></script>
@@ -278,9 +289,10 @@ var RACE={code:'CDHM',day:'2027-03-14',max:15,vpa:'yespay.bizsbiz281656@yesbankl
 /* Shown until the sheet answers. The sheet's Fees tab always wins, and the server sets the amount. */
 var FEES=[{code:'21K',label:'Timed run',was:1600,fee:960,age:18},{code:'10K',label:'Timed run',was:1400,fee:840,age:18},{code:'5K',label:'Timed run',was:1200,fee:720,age:12},{code:'3K',label:'Fun run, no chip',was:800,fee:560,age:12}];
 var SIZES=['34-XS','36-S','38-M','40-L','42-XL','44-XXL','46-XXXL'],GENDERS=['Male','Female','Other'];
-var KEY='cg-reg2-'+RACE.code,HEAD=['Register for Chase Delhi.','Book for yourself or for up to '+RACE.max+' runners, and pay once by UPI.'];
+var KEY='cg-reg2-'+RACE.code,HEAD=['Register for Chase Delhi.','Book for yourself or for up to '+RACE.max+' runners, and pay once online.'];
 var $=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var cur=null,shot=null,ready=false,tried=false,rid=newId(),mode='solo',team=[],open=0,uid=0;
+var TEST=/[?&]test=1\b/.test(location.search); // the sheet uses Razorpay test keys only on this address
+var cur=null,rz=false,shot=null,ready=false,tried=false,rid=newId(),mode='solo',team=[],open=0,uid=0;
 function newId(){var a=new Uint8Array(16);crypto.getRandomValues(a);return [].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
 function rs(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function store(n){try{return window[n]}catch(e){return null}}
@@ -295,8 +307,8 @@ function own(t){var e=new Error(t);e.own=true;return e} // a message written for
 function call(b){
   if(window.CG_REG_DEMO)return window.CG_REG_DEMO(b);
   if(!RACE.api)return Promise.reject(new Error('closed'));
-  var read=b.action==='config';
-  return fetch(RACE.api+(read?'?action=config':''),read?undefined:{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json()});
+  var read=b.action==='config';if(TEST)b.test=true;
+  return fetch(RACE.api+(read?'?action=config'+(TEST?'&test=1':''):''),read?undefined:{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json()});
 }
 
 /* ---- phone or laptop ---- */
@@ -427,7 +439,7 @@ function load(){
   var draft=get(SS,KEY)||{};
   call({action:'config'}).then(function(r){
     if(!r||!r.ok)throw new Error();
-    if(r.fees&&r.fees.length)FEES=r.fees;if(r.max)RACE.max=r.max;
+    rz=!!r.razorpay;if(r.fees&&r.fees.length)FEES=r.fees;if(r.max)RACE.max=r.max;
     drawFees();
     if(r.open===false||!r.clubs.length)return shut('Registration on this page is closed right now. Message us on WhatsApp and we\'ll help.');
     ready=true;drawClubs(r.clubs,$('club').value||draft.club);
@@ -492,8 +504,8 @@ $('f1').addEventListener('submit',function(ev){
   busy('go1','Saving your details…');save();
   call({action:'start',token:rid,club:$('club').value,contact:c,insta:mode==='solo'?$('insta').value.trim():'',group:mode==='group',runners:list,agree:true,seen:total}).then(function(r){
     if(!r.ok){if(r.refresh)load();throw own(r.error)}
-    busy('go1');cur={token:rid,id:r.id,amount:r.amount,regs:r.regs,count:list.length,lines:lines(list.map(function(x){return x.cat})),mails:list.filter(function(x){return x.email&&x.email.toLowerCase()!==c.email.toLowerCase()}).length,club:$('club').value,name:c.name,t:Date.now()};
-    if(r.paid)return done();put(LS,KEY,cur);pay();
+    busy('go1');cur={token:rid,id:r.id,amount:r.amount,regs:r.regs,count:list.length,lines:lines(list.map(function(x){return x.cat})),mails:list.filter(function(x){return x.email&&x.email.toLowerCase()!==c.email.toLowerCase()}).length,club:$('club').value,name:c.name,phone:c.phone,email:c.email,rz:rz,t:Date.now()};
+    if(r.paid){cur.ok=r.confirmed;return done()}put(LS,KEY,cur);pay();
   }).catch(function(x){busy('go1');$('m1').className='msg err';$('m1').textContent=x.own?x.message:'That didn\'t save. Check your internet and press the button again.'});
 });
 function show(n){
@@ -509,9 +521,10 @@ function first(){return cur.name.split(' ')[0]}
 function note(){return cur.id+' '+(cur.count>1?cur.count+' runners':cur.lines[0].code)}
 function upi(scheme){return scheme+'?pa='+RACE.vpa+'&pn='+encodeURIComponent(RACE.payee)+'&mc='+RACE.mc+'&am='+Number(cur.amount).toFixed(2)+'&cu=INR&tn='+encodeURIComponent(note())}
 function pay(){
-  head('One step left, '+first()+'.',(cur.count>1?'Your group booking number is ':'Your registration number is ')+cur.id+'. Pay '+rs(cur.amount)+(cur.count>1?' for '+allOf()+' runners':'')+', then send us the proof below.');
+  head('One step left, '+first()+'.',(cur.count>1?'Your group booking number is ':'Your registration number is ')+cur.id+'. Pay '+rs(cur.amount)+(cur.count>1?' for '+allOf()+' runners':'')+(cur.rz?' to confirm it.':', then send us the proof below.'));
   all('[data-amt]').forEach(function(e){e.textContent=rs(cur.amount)});all('[data-vpa]').forEach(function(e){e.textContent=RACE.vpa});all('[data-note]').forEach(function(e){e.textContent=note()});
   all('[data-for]').forEach(function(e){e.textContent=cur.count>1?'One payment for '+allOf()+' runners. ':''});
+  $('s2').classList.toggle('rzp',!!cur.rz);if(cur.rz){show(2);return cur.res?confirmPay():ready3()}
   $('upi').textContent='Open UPI app · '+rs(cur.amount);$('upi').href=upi('upi://pay');
   $('apps').textContent='';if(ios)[['GPay','gpay://upi/pay'],['PhonePe','phonepe://pay'],['Paytm','paytmmp://pay']].forEach(function(a){var e=make('a','',a[0]);e.href=upi(a[1]);$('apps').append(e)});
   var q=qrcode(0,'M');q.addData(upi('upi://pay'));q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
@@ -523,7 +536,49 @@ $('s2').addEventListener('click',function(ev){
   function old(){var a=make('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{if(document.execCommand('copy'))ok()}catch(e){}a.remove()}
   try{navigator.clipboard.writeText(t).then(ok,old)}catch(e){old()}
 });
-$('back').addEventListener('click',function(){cur=null;put(LS,KEY,null);head(HEAD[0],HEAD[1]);show(1)});
+$('back').onclick=$('back3').onclick=function(){cur=null;put(LS,KEY,null);head(HEAD[0],HEAD[1]);show(1)};
+
+/* ---- step 2 with Razorpay ---- */
+var order=null;
+function say(t,bad){$('m3').className='msg'+(bad?' err':'');$('m3').textContent=t||''}
+function button3(t,on){$('rzgo').textContent=t;$('rzgo').disabled=!on}
+function script(){ // Razorpay's own payment window
+  if(window.Razorpay)return Promise.resolve();
+  return new Promise(function(ok,no){var s=make('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=function(){s.remove();no(new Error('script'))};document.head.append(s)});
+}
+function settled(r){if(!r.paid)return false;cur.ok=r.confirmed;if(r.regs)cur.regs=r.regs;done();return true}
+function ready3(quiet){ // asks the sheet for an order; also notices a payment that already went through
+  var me=cur;order=null;if(!quiet)say('');button3(quiet?'Checking…':'Getting your payment ready…');$('back3').hidden=false;
+  return Promise.all([call({action:'order',token:cur.token}),script()]).then(function(a){
+    var r=a[0];if(cur!==me||settled(r))return;
+    if(r.off){cur.rz=false;put(LS,KEY,cur);return pay()}
+    if(!r.ok)throw own(r.error);
+    order=r;button3('Pay '+rs(r.amount/100),true);
+  }).catch(function(x){if(cur!==me)return;button3('Try again',true);say(x.own?x.message:'The payment window didn\'t load. Check your internet and press Try again.',true)});
+}
+$('rzgo').addEventListener('click',function(){
+  if(!order)return ready3();
+  var me=cur;say('');
+  new window.Razorpay({key:order.key,order_id:order.order,amount:order.amount,currency:'INR',name:'Chasers Group',
+    description:'Chase Delhi Half Marathon · '+note(),image:'https://chasersgroup.com/assets/cg-mark.png',
+    prefill:{name:cur.name,email:cur.email||'',contact:cur.phone?'+91'+cur.phone:''},theme:{color:'#C85A00'},
+    handler:function(x){if(cur!==me)return;cur.res={order:x.razorpay_order_id,payment:x.razorpay_payment_id,signature:x.razorpay_signature};put(LS,KEY,cur);confirmPay()},
+    modal:{confirm_close:true,ondismiss:function(){
+      if(cur!==me||cur.res)return;
+      ready3(true).then(function(){if(cur===me&&order)say('Payment not finished. Your details are saved, so press Pay when you\'re ready. If money has left your account, don\'t pay again: wait five minutes and check your email.')});
+    }}}).open();
+});
+function confirmPay(n){ // the money is paid: keep asking the sheet until it has booked it
+  var me=cur;n=n||1;$('back3').hidden=true;button3('Confirming your payment…');say('Payment received. Keep this page open for a moment.');
+  call({action:'paid',token:cur.token,order:cur.res.order,payment:cur.res.payment,signature:cur.res.signature}).then(function(r){
+    if(cur!==me||settled(r))return;if(!r.wait&&r.error&&!/^Something went wrong/.test(r.error))throw own(r.error);throw new Error('wait');
+  }).catch(function(x){
+    if(cur!==me)return;
+    if(x.own){button3('Payment '+cur.res.payment);return say(x.message+' Your number is '+cur.id+'.',true)}
+    if(n<5)return setTimeout(function(){if(cur===me)confirmPay(n+1)},n*2000);
+    button3('Payment received');say('Your payment '+cur.res.payment+' went through. Don\'t pay again. Our sheet is slow right now, so your confirmation will come by email in a few minutes. Your number is '+cur.id+'.');
+  });
+}
 
 /* the screenshot is shrunk on the runner's phone so it uploads quickly */
 $('file').addEventListener('change',function(){
@@ -548,7 +603,8 @@ $('f2').addEventListener('submit',function(ev){
 /* ---- step 3 ---- */
 function done(){
   put(LS,KEY,null);var d=get(SS,KEY)||{};put(SS,KEY,{club:cur.club,name:cur.count>1?d.name:'',phone:d.phone,email:d.email,mode:d.mode});
-  head('We\'ve got you, '+first()+'.',(cur.count>1?(cur.count===2?'Both':'All '+cur.count)+' registrations':'Your '+cur.lines[0].code+' registration')+' and your payment proof are in. A confirmation is on its way to your email'+(cur.mails?', and to each runner whose own email you added.':'.'));
+  head((cur.ok?'You\'re in, ':'We\'ve got you, ')+first()+'.',(cur.count>1?(cur.count===2?'Both':'All '+cur.count)+' registrations':'Your '+cur.lines[0].code+' registration')+(cur.ok?(cur.count>1?' are':' is')+' confirmed':cur.rz?' and your payment are in':' and your payment proof are in')+'. A confirmation is on its way to your email'+(cur.mails?', and to each runner whose own email you added.':'.'));
+  $('paidby').hidden=!cur.ok;$('checking').hidden=!!cur.ok;$('payid').textContent=rs(cur.amount)+(cur.res?' · Payment ID '+cur.res.payment:'');
   $('done-id').textContent=cur.id;$('regs').textContent='';$('regs').hidden=cur.count<2;
   if(cur.count>1)cur.regs.forEach(function(r){var l=make('li');l.append(make('b','',r.id),make('span','',r.name),make('i','',r.cat));$('regs').append(l)});
   $('tl').textContent='Paid';show(3);
