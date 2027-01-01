@@ -193,7 +193,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
 <section id="results" aria-label="My results">
 <div id="resFind">
 <h2 class="evh">Find your results.</h2>
-<p class="p" style="margin-top:6px">Type your name, or your bib number from any past Chasers race.</p>
+<p class="p" style="margin-top:6px">Type your name, or your bib number from any past Chasers race. When you tap “This is me”, our team can see that you checked your result.</p>
 <form id="resForm"><input id="resQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" placeholder="Name or bib number" aria-label="Your name or bib number"><button type="submit">Find</button></form>
 <div id="resList" aria-live="polite"></div>
 <p class="p" id="resHelp" style="font-size:14px;margin-top:18px"></p>
@@ -296,7 +296,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('hiSkip').addEventListener('click',function(){ls('cgNameSkip','1');shut()});
   $('hiEdit').addEventListener('click',function(){ask();$('hiName').focus()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('hi').hidden)$('hiSkip').click()});
-  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res')results();if(v==='chal')board();else greet();if(v==='home')cards();window.scrollTo(0,0)}
+  function view(v){document.body.classList.toggle('in-chal',v==='chal');document.body.classList.toggle('in-ev',v==='ev');document.body.classList.toggle('in-res',v==='res');if(v==='res'){results();seenRes()}if(v==='chal')board();else greet();if(v==='home')cards();window.scrollTo(0,0)}
   $('goEvents').addEventListener('click',function(){history.pushState({v:'ev',pushed:1},'','#events');view('ev')});
   (function tick(){[].forEach.call(document.querySelectorAll('.cd'),function(e){var d=days(e.dataset.to);e.textContent=d>1?d+' days to go':d===1?'Tomorrow!':'Race day'});setTimeout(tick,6e4)})();
   $('goChal').addEventListener('click',function(){history.pushState({v:'chal',pushed:1},'','#challenge');view('chal')});
@@ -325,6 +325,13 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
       $('resHelp').innerHTML='Can\'t find yourself? We have official times for: '+d.races.map(function(c){return esc(c.short)+' Ed. '+c.ed}).join(', ')+'. Runs without timing are not listed. <a href="https://wa.me/918750011755?text='+encodeURIComponent('Hi Team Chasers, I can\'t find my race result in the app. My name and bib: ')+'" target="_blank" rel="noopener">Ask the team on WhatsApp ↗</a>';
       showMine();
     }).catch(function(){R=null;$('resList').innerHTML='<p class="rq">We could not load the results. Check your internet and tap Find to try again.</p>'});
+  }
+  // tells the team's sheet ("Results check" tab) that this phone opened My Results, and who tapped "This is me"; at most once a day per runner
+  function seenRes(){
+    if(!API)return;var me=ls(ME),ua=navigator.userAgent,o={},mark=new Date().toDateString()+me;if(ls('cgResDay')===mark)return;
+    try{o=JSON.parse(me||'{}')}catch(e){}
+    fetch(API,{method:'POST',body:JSON.stringify({action:'results',d:phone(),os:/iphone|ipad|ipod/i.test(ua)?'iPhone':/android/i.test(ua)?'Android':'Other',n:o.n||'',r:o.k||'',b:o.b||''})})
+      .then(function(r){return r.json()}).then(function(r){if(r&&r.ok)ls('cgResDay',mark)}).catch(function(){});
   }
   function runs(id){return R.rows.filter(function(r){return r.id===id}).sort(function(a,b){return a.race.date<b.race.date?-1:1})}
   function showMine(){
@@ -420,7 +427,7 @@ details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:700}
   $('resForm').addEventListener('submit',function(e){e.preventDefault();if(!R)return results();list();$('resQ').blur()});
   $('resList').addEventListener('click',function(e){
     var b=e.target.closest('.hit');if(!b)return;var r=runs(b.dataset.id)[0];
-    ls(ME,JSON.stringify({k:r.race.key,d:r.d,b:r.bib,n:r.name}));card(r.id);window.scrollTo(0,0)});
+    ls(ME,JSON.stringify({k:r.race.key,d:r.d,b:r.bib,n:r.name}));seenRes();card(r.id);window.scrollTo(0,0)});
   $('resMe').addEventListener('click',function(e){if(e.target.id!=='resAgain')return;
     try{localStorage.removeItem(ME);localStorage.removeItem('cgBest')}catch(x){}
     $('resMe').hidden=true;$('resFind').hidden=false;$('resQ').value='';$('resList').innerHTML='';window.scrollTo(0,0);$('resQ').focus()});

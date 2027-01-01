@@ -10,6 +10,7 @@
  *  - lets a runner log in to the Chasers Group app with their email + last 4 digits of their contact number
  *  - lists every runner who has logged in to the app in the "App logins" tab
  *  - counts the phones that open the app link in the "App phones" tab (a random number per phone, plus the name and number if they gave them)
+ *  - lists the phones that open My Results in the app in the "Results check" tab, with the runner's name once they tap "This is me"
  *  - your team types "Yes" or "No" in the Approved column at the end
  *
  * After pasting: run setup() once, then Deploy > New deployment > Web app
@@ -65,6 +66,7 @@ function doPost(e) {
     if (b.action === 'signup') return out_(signup_(b));
     if (b.action === 'save') return out_(save_(b));
     if (b.action === 'name') return out_(phoneSeen_(b.d, b.os, false, b.n, b.c));
+    if (b.action === 'results') return out_(resultsSeen_(b));
     if (b.action === 'login') return out_(login_(b));
     return out_({ ok: false, error: 'Unknown action.' });
   } catch (x) {
@@ -449,6 +451,47 @@ function phoneSeen_(id, os, homeScreen, name, contact) {
       if (tel) sh.getRange(at, 8).setValue(tel);
     } else if (sh.getLastRow() < 5000) {
       sh.appendRow([now, now, ['iPhone', 'Android'].indexOf(os) < 0 ? 'Other' : os, homeScreen ? 'Yes' : '', 1, 'p' + id].concat(nm || tel ? [nm, tel] : []));
+    }
+    SpreadsheetApp.flush();
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+/* ---------- My Results in the app: one line per phone, with the runner's name once they tap "This is me" ---------- */
+const RES_TAB = 'Results check';
+const RES_RACES = { gn1: 'Green Noida HM, Ed. 1', c10k1: 'Chase 10K Noida, Ed. 1', c10k2: 'Chase 10K Noida, Ed. 2' }; // add new races here
+const RES_HEAD = ['First checked', 'Last checked', 'Runner (tapped "This is me")', 'Race', 'Past bib', 'Name given in the app', 'Contact number', 'Phone', 'Days checked', 'Random ID'];
+function resultsSeen_(b) {
+  if (!/^[a-f0-9]{16}$/.test(String(b.d || ''))) return { ok: false };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false };
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet(), id = 'p' + b.d, now = new Date();
+    let sh = ss.getSheetByName(RES_TAB);
+    if (!sh) {
+      sh = ss.insertSheet(RES_TAB, ss.getSheets().length);
+      sh.getRange(1, 1, 1, RES_HEAD.length).setValues([RES_HEAD]).setFontWeight('bold');
+      sh.getRange(1, 12).setFormula('="Phones that checked results: "&COUNTA(J2:J)').setFontWeight('bold');
+      sh.getRange(1, 13).setFormula('="Runners we can name: "&COUNTIF(C2:C,"?*")').setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    const t = (v, max) => safe_(txt_(v, max).replace(/[<>]/g, ''));
+    const me = [t(b.n, 60), t(RES_RACES[b.r] || b.r, 40), t(b.b, 12)], known = me[0] || me[2];
+    // the name and number this phone gave on its first visit
+    const ph = ss.getSheetByName('App phones'), pr = ph ? findRow_(ph, 6, id) : 0;
+    const gave = pr ? ph.getRange(pr, 7, 1, 2).getValues()[0] : ['', ''];
+    const os = ['iPhone', 'Android'].indexOf(b.os) < 0 ? 'Other' : b.os;
+    const at = findRow_(sh, 10, id);
+    if (at) {
+      const old = sh.getRange(at, 1, 1, RES_HEAD.length).getValues()[0];
+      const day = d => Utilities.formatDate(new Date(d), 'Asia/Kolkata', 'yyyy-MM-dd');
+      const n = (Number(old[8]) || 0) + (day(old[1]) !== day(now) ? 1 : 0);
+      sh.getRange(at, 2).setValue(now);
+      if (known) sh.getRange(at, 3, 1, 3).setValues([me]);
+      if (gave[0] || gave[1]) sh.getRange(at, 6, 1, 2).setValues([[safe_(String(gave[0])), gave[1]]]);
+      sh.getRange(at, 9).setValue(n);
+    } else if (sh.getLastRow() < 5000) {
+      sh.appendRow([now, now].concat(me, [safe_(String(gave[0])), gave[1], os, 1, id]));
     }
     SpreadsheetApp.flush();
     return { ok: true };
