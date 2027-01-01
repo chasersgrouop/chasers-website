@@ -157,6 +157,30 @@ select.dist{height:46px;padding:0 30px 0 12px;font-weight:700;background-color:v
 body{background:#FFFFFF;color:#141A26;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </style>
+<style>
+.evi{margin-top:28px}
+.evs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #E6E8EC;border-radius:18px;box-shadow:0 10px 24px rgba(20,26,38,.06)}
+.evs>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 12px;border-left:1px solid #E6E8EC}.evs>div:first-child{border-left:0}
+.evs b{font-size:16px}.evs small{font-size:13px;color:#5B6470}
+.about{margin-top:30px;background:#fff;border:1px solid #E6E8EC;border-radius:20px;padding:28px 30px 18px}
+.about h2{margin:0 0 14px;font-size:28px;letter-spacing:-.02em}
+.about h3{margin:26px 0 8px;font-size:18px;color:#C85A00}
+.about p,.about li{font-size:15.5px;line-height:1.6;color:#2A3140}.about p{margin:0 0 10px}.about .big{font-size:17px}
+.about ul{margin:0;padding-left:20px}.about a{color:#C85A00;font-weight:700}
+.about table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}
+.about th{text-align:left;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#5B6470;padding:8px 10px;border-bottom:2px solid #E6E8EC}
+.about td{padding:9px 10px;border-bottom:1px solid #EEF0F2}.about .fees td:last-child{font-weight:800}
+.about .off{display:inline-block;background:#FFEFDF;color:#7A3D00;border-radius:10px;padding:8px 12px}
+.about .note{font-size:13.5px;color:#5B6470}
+.pods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 8px}.pods>div{border:1px solid #E6E8EC;border-radius:14px;padding:12px 14px}.pods b{display:block;margin-bottom:6px}.pods span{display:block;font-size:14.5px;color:#2A3140;padding:2px 0}
+.abx{position:relative;max-height:330px;overflow:hidden;transition:max-height .5s ease}
+.abx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.about.open .abx{max-height:none}.about.open .abx::after{display:none}
+.abm{display:block;margin:6px auto 0;border:0;background:#FFF5EB;color:#C85A00;font:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer}
+.selh{margin:34px 0 0;text-align:center;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em}
+.paying .evi{display:none}
+@media (max-width:700px){.evs{grid-template-columns:1fr}.evs>div{flex-direction:row;justify-content:flex-start;text-align:left;border-left:0;border-top:1px solid #E6E8EC;padding:14px 16px}.evs>div:first-child{border-top:0}.evs small{margin-left:auto}.about{padding:22px 18px 14px}.pods{grid-template-columns:1fr}.about td,.about th{padding:8px 6px;font-size:14px}}
+</style>
 </head>
 <body>
 <header><div class="w">
@@ -174,6 +198,57 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 </div>
 </div>
 
+<div class="w evi" id="evi">
+<div class="evs">
+<div><span style="color:#C85A00"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><b>Dwarka, Delhi</b></div>
+<div><span style="color:#C85A00"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Sun, 14 Mar 2027</b><small>Warm-up 5:10 AM</small></div>
+<div><span style="color:#C85A00"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><path d="M12.6 7.4 9 9.2l-1.6 3.2 1.8.9 1.2-2.4 1.4-.6-1.6 5.4-3.4 3.6 1.5 1.4 3.9-4 1.4 1.6V22h2v-5.8l-2-2.4.8-2.6.8 1.2 3 1.2.8-1.8-2.6-1.2-1.6-2.6a2 2 0 0 0-2.3-.6Z"/></svg></span><b>21.1K · 10K · 5K · 3K</b></div>
+</div>
+<section class="about" aria-labelledby="abh">
+<h2 id="abh">About the event</h2>
+<div class="abx" id="abx">
+<p class="big">Get ready to chase the clock in <b>DELHI!</b><br><b>Chase Delhi Half Marathon</b>, curated by Chasers Group.</p>
+<p><b>Location:</b> Dwarka, Delhi<br><b>Sunday, 14 March 2027</b> · Zumba warm-up 5:10 AM · Half marathon flag-off 5:30 AM<br>Flat, fast Dwarka roads: chase your half marathon PB.</p>
+
+<h3>Run categories and registration fee</h3>
+<table class="fees"><tr><th>Category</th><th>Fee</th></tr>
+<tr><td>Half Marathon · timed</td><td>₹1,600</td></tr><tr><td>10K · timed</td><td>₹1,400</td></tr><tr><td>5K · timed</td><td>₹1,200</td></tr><tr><td>3K fun walk/run</td><td>₹800</td></tr></table>
+<p class="off"><b>40% off till 28 Feb</b> · <b>30% off till 5 Mar</b></p>
+<p>Whether you're chasing a PB, running your first timed race, or just soaking in the community energy, there's a run here for <b>you</b>.</p>
+
+<h3>Race inclusions</h3>
+<p><b>Half Marathon, 10K and 5K:</b> premium Dri-Fit performance T-shirt, timing bib with live tracking, hydration support before, during and after the run, exclusive Chaser finisher medal, on-site medical and physio support, post-run refreshments, race-day photos you can easily find and download, and a digital finisher certificate.</p>
+<p><b>3K fun run:</b> premium Dri-Fit T-shirt, participation bib (not timed), full hydration support, a Chaser medal for every finisher, medical and physio support, post-run treats, event photos you can easily find and download, and a participation certificate.</p>
+
+<h3>Why run Chase Delhi?</h3>
+<ul><li>Our debut in the capital: be on the very first start line.</li><li>Wide, flat Dwarka roads, made for a half marathon PB.</li><li>A fun but focused race for first-timers and speedsters alike.</li><li>Speed, community and stamina, in one electrifying morning.</li></ul>
+<p class="big">The clock is ticking. Your training starts now. Make this run your milestone.</p>
+
+<h3>Start times, cut-offs and minimum age</h3>
+<table class="sch"><tr><th>Category</th><th>Start</th><th>Cut-off</th><th>Min. age</th></tr>
+<tr><td>Zumba warm-up</td><td>5:10 AM</td><td>–</td><td>–</td></tr>
+<tr><td>Half Marathon · timed</td><td>5:30 AM</td><td>3 hours</td><td>18 years</td></tr>
+<tr><td>10K · timed</td><td>5:45 AM</td><td>1 hour 30 min</td><td>18 years</td></tr>
+<tr><td>5K · timed</td><td>6:00 AM</td><td>No cut-off</td><td>12 years</td></tr>
+<tr><td>3K fun run · not timed</td><td>8:00 AM</td><td>No cut-off</td><td>12 years</td></tr></table>
+<p class="note">Minimum age is as on race day.</p>
+
+<h3>Race expo (bib collection)</h3>
+<p><b>Saturday, 13 March 2027</b> · 9:00 AM to 6:00 PM · Dwarka, Delhi (exact place shared in race week)</p>
+
+<h3>Podium finishers</h3>
+<p>Results and timings for podium finishers are declared by age and gender categories for the distances below. The 3K fun run has no age or gender categories.</p>
+<div class="pods"><div><b>Half Marathon and 10K</b><span>18 to 30 years</span><span>31 to 40 years</span><span>41 to 50 years</span><span>51 years and above</span></div>
+<div><b>5K</b><span>12 to 17 years</span><span>18 to 30 years</span><span>31 to 40 years</span><span>41 to 50 years</span><span>51 years and above</span></div></div>
+<p class="note">Age is counted in full years: someone aged 30 years and some days is in the 18 to 30 category, and so on.</p>
+
+<h3>Questions?</h3>
+<p>Email <a href="mailto:groupchasers@gmail.com">groupchasers@gmail.com</a> or <a href="https://wa.me/message/7CLF2CGXNVAXG1">chat with us on WhatsApp</a>.</p>
+</div>
+<button type="button" class="abm" id="abm" aria-expanded="false" aria-controls="abx">Show more ↓</button>
+</section>
+<h2 class="selh">Select your category</h2>
+</div>
 <div class="w grid">
 <main>
 <!-- 1. details -->
@@ -183,7 +258,7 @@ h1,h2{text-transform:none!important;letter-spacing:-.03em!important}
 <label class="chip"><input type="radio" name="mode" id="mode-group" value="group"><span>A group, 2 to 15 runners</span></label></div></fieldset>
 <div class="full" data-f="club"><label class="t" for="club">Your running club</label>
 <select id="club" name="club"><option value="">Loading clubs…</option></select><p class="e">Pick your running club.</p></div>
-<fieldset class="full" data-f="cat" data-solo><legend>Your distance</legend><div class="cats" id="cats"></div><p class="e">Pick a distance.</p></fieldset>
+<fieldset class="full" data-f="cat" data-solo><legend>Your category</legend><div class="cats" id="cats"></div><p class="e">Pick a distance.</p></fieldset>
 <div class="full" data-f="name"><label class="t" for="name" id="name-l">Full name</label><input id="name" name="name" autocomplete="name" maxlength="80"><p class="e">Add your full name.</p></div>
 <div data-f="phone"><label class="t" for="phone" id="phone-l">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="10 digits"><p class="e">Add a 10-digit Indian mobile number.</p></div>
 <div data-f="email"><label class="t" for="email" id="email-l">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"><p class="e">Add a valid email. Your confirmation goes there.</p></div>
@@ -623,5 +698,6 @@ var p=get(LS,KEY);if(p&&p.token&&Date.now()-p.t<3*864e5){cur=p;rid=p.token;pay()
 <script src="/assets/newyear.js" defer></script>
 <script src="/assets/captain.js?v=11" defer></script>
 <script src="/assets/chat.js?v=4" defer></script>
+<script>(function(){var a=document.querySelector('.about'),b=document.getElementById('abm');if(!a||!b)return;b.addEventListener('click',function(){var o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less ↑':'Show more ↓';if(!o)a.scrollIntoView({block:'start',behavior:'smooth'})})})();</script>
 </body>
 </html>
