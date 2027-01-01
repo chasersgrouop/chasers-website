@@ -164,11 +164,15 @@ function start_(b) {
 
     const rows = rowsOf_(sh, token), old = rows.map(r => read_(sh, r)); // same person went back to change details
     const p = PropertiesService.getScriptProperties();
-    const next = key => { const n = (+p.getProperty(key) || 0) + 1; p.setProperty(key, String(n)); return n; };
-    const ids = runners.map((f, i) => old[i] ? old[i][C['Reg No'] - 1] : PREFIX + String(next('last')).padStart(4, '0'));
+    // never reuse a number that is already in the sheet, even if the saved counter is lost or reset
+    const top = (col, mark) => [main, sh].reduce((m, t) => t.getLastRow() < 2 ? m : t.getRange(2, C[col], t.getLastRow() - 1, 1).getValues()
+      .reduce((x, r) => { const v = String(r[0]), d = v.slice(mark.length); return v.indexOf(mark) === 0 && /^\d+$/.test(d) ? Math.max(x, +d) : x; }, m), 0);
+    const next = (key, used) => { const n = Math.max(+p.getProperty(key) || 0, used) + 1; p.setProperty(key, String(n)); return n; };
+    const usedNo = top('Reg No', PREFIX), usedGroup = top('Booking No', PREFIX + 'G');
+    const ids = runners.map((f, i) => old[i] ? old[i][C['Reg No'] - 1] : PREFIX + String(next('last', usedNo)).padStart(4, '0'));
     // one runner pays with their own number; a group gets one booking number, CDHM-G001
     const kept = old.map(r => r[C['Booking No'] - 1]).filter(x => x.indexOf(PREFIX + 'G') === 0)[0];
-    const booking = runners.length === 1 ? ids[0] : kept || PREFIX + 'G' + String(next('group')).padStart(3, '0');
+    const booking = runners.length === 1 ? ids[0] : kept || PREFIX + 'G' + String(next('group', usedGroup)).padStart(3, '0');
     room_(sh, runners.length);
     let end = lastRow_(sh);
     const out = runners.map((f, i) => {
